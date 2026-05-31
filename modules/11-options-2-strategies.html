@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Options II — Basic Strategies — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <span class="dlh-eyebrow">Part 3 · Module 11</span>
+          <h1>Options II — Basic Strategies</h1>
+          <p class="dlh-lead">In Module 10 you met the four building blocks: buying and selling <span class="dlh-term" data-term="call">calls</span> and <span class="dlh-term" data-term="put">puts</span>. On their own they're a bit like raw ingredients. This module shows you how to combine them — and combine them with simply owning a stock — to build trades with a deliberately <em>shaped</em> risk and reward. We'll cover three classic recipes you can actually picture.</p>
+
+          <!-- ====== MAIN CONTENT GOES HERE ====== -->
+
+          <h2>1. Why combine options at all?</h2>
+          <p>A single option is powerful but blunt. Buying a lone call gives you big upside and a capped loss, but you pay a chunky <span class="dlh-term" data-term="premium">premium</span> and the stock has to move a lot just to break even. Selling a lone call earns income but leaves you dangerously exposed if the stock rockets.</p>
+
+          <p>The trick the pros use is <strong>combination</strong>. Stack two or more positions together — or pair an option with shares you already own — and the individual payoffs add up into a new combined shape. Suddenly you can cap a loss, fund one trade with another, or earn steady income while still holding your stock. Each piece you add is called a <strong>leg</strong>, and the whole package is a <span class="dlh-term" data-term="spread-strategy">strategy</span>.</p>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span>
+            A standard <span class="dlh-term" data-term="option">option</span> contract controls <strong>100 shares</strong>. So a $3 premium really means $3 × 100 = $300, and "owning the stock" in these examples means owning 100 shares. We'll quote everything per-share to keep the math clean, but remember to multiply by 100 in real life.
+          </div>
+
+          <p>Below is your sandbox for the whole module. It lets you stack up to four positions and instantly see the <strong>combined</strong> profit/loss line at expiry. As you read each section, click its matching preset button — <span class="dlh-pill b">Covered call</span>, <span class="dlh-pill b">Protective put</span>, <span class="dlh-pill b">Bull call spread</span> — and watch how the payoff line changes shape.</p>
+
+          <div id="w-sandbox"></div>
+
+          <h2>2. The covered call — renting out your shares</h2>
+          <p>This is the most popular options strategy among ordinary investors, and the gentlest. You already <strong>own 100 shares</strong> of a stock, and you <strong>sell a call</strong> on it to collect income.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Think of a house you own outright. Instead of letting it sit empty, you rent it out. Every month a tenant pays you rent — guaranteed income, just for owning the place. The catch: while it's rented, you can't sell the house to a buyer who shows up offering a premium. You've traded away some flexibility in exchange for steady cash. A <span class="dlh-term" data-term="covered-call">covered call</span> is exactly that: you rent out your shares for the option premium, but you give up some of your upside in return.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A covered call means owning 100 shares of a stock <em>and</em> selling one call against them. Because you'd sell a call, you're the <span class="dlh-term" data-term="writer">writer</span> — you collect the premium now and take on the obligation to deliver your shares at the <span class="dlh-term" data-term="strike">strike</span> price if the buyer <span class="dlh-term" data-term="exercise">exercises</span>. It's called "covered" because you already own the shares you might have to deliver, so you're not exposed to unlimited loss the way a naked call seller would be. It's an <strong>income</strong> strategy, best used on a stock you're happy to hold and wouldn't mind selling at the strike.
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            You own the stock at <strong>$100</strong>. You sell a <strong>$105 call</strong> and collect a <strong>$3</strong> premium. That $3 is yours to keep no matter what happens.
+            <ul>
+              <li><strong>Stock stays at $100:</strong> the call expires worthless, you keep your shares <em>and</em> the $3. Pure income.</li>
+              <li><strong>Stock rises to $105 or above:</strong> your shares get "called away" — sold at $105. You gained $5 of price plus the $3 premium = <strong>$8</strong>. Nice, but if the stock ran to $120 you'd still only get $105 + $3; you <em>missed</em> the extra upside.</li>
+              <li><strong>Stock falls to $97:</strong> you're down $3 on the shares, but the $3 premium cushions it exactly — you're flat. Below $97 you lose money, just $3 less than if you'd held the shares alone.</li>
+            </ul>
+            <strong>Breakeven:</strong> $100 − $3 = $97. &nbsp; <strong>Max gain:</strong> $8 (capped at the strike). &nbsp; <strong>Max loss:</strong> large — the stock can fall all the way to $0, softened by the $3.
+          </div>
+
+          <p>Click the <span class="dlh-pill b">Covered call</span> preset in the sandbox. Notice the payoff line rises, then goes <strong>flat</strong> above the strike — that flat ceiling is your capped upside, the price of the rent you collected.</p>
+
+          <h2>3. The protective put — insurance on your shares</h2>
+          <p>Now the opposite worry. You own a stock, you're sitting on a gain, and you're nervous about a crash. A <span class="dlh-term" data-term="protective-put">protective put</span> lets you keep holding while buying a safety net.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            It's car insurance. You keep driving (you keep owning the stock and all its upside), but you pay a premium for a policy that pays out if something terrible happens. If you never crash, the premium is just a cost — slightly annoying, but the peace of mind was worth it. If you <em>do</em> crash, the policy caps your loss at a known amount instead of a catastrophe.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A protective put means owning the stock <em>and</em> buying a put on it. The put gives you the right to <em>sell</em> your shares at the strike, no matter how far the stock falls — so the strike acts as a floor under your position. You pay a premium for this protection, which slightly lowers your gains on the way up. It's a <strong>downside-protection</strong> strategy: you stay fully invested but cap how much you can lose.
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            You own the stock at <strong>$100</strong> and buy a <strong>$95 put</strong> for a <strong>$2</strong> premium.
+            <ul>
+              <li><strong>Stock crashes to $70:</strong> ordinarily a $30 disaster. But your put lets you sell at $95, so your real loss is just $5 (from $100 to $95) plus the $2 premium = <strong>$7</strong>. The floor held.</li>
+              <li><strong>Stock rises to $130:</strong> the put expires unused — that $2 was the cost of insurance you didn't need. You still gained $30 − $2 = $28. Full upside, minus the premium.</li>
+            </ul>
+            <strong>Breakeven:</strong> $100 + $2 = $102 (the stock must rise past the premium you paid). &nbsp; <strong>Max loss:</strong> $7, fixed and known. &nbsp; <strong>Max gain:</strong> unlimited, minus the $2.
+          </div>
+
+          <p>Load the <span class="dlh-pill b">Protective put</span> preset. The payoff line slopes down as the stock falls, then hits a hard <strong>floor</strong> and goes flat — that floor is your insurance kicking in. No matter how far the stock drops past the strike, your loss stops there.</p>
+
+          <h2>4. The bull call spread — a cheaper, capped bet</h2>
+          <p>The first two strategies paired an option with shares. This one uses <em>two options together</em> and no stock at all. It's a way to bet on a moderate rise while spending less than a lone call — and accepting a ceiling in exchange.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Think of buying a lottery-ish ticket, then selling off the "extreme jackpot" portion to someone else to fund it. You keep the realistic, near-term winnings and give away the moon-shot tail you didn't really expect anyway. You spend less up front, and in return you agree your prize is capped. That's a <span class="dlh-term" data-term="spread-strategy">spread</span>: one leg you buy, one leg you sell, working together.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A bull call spread is buying one call and selling another call at a <em>higher</em> strike, both with the same expiry. The call you sell brings in premium that partly pays for the call you buy, so the spread is cheaper than the lone call. In return, the sold call caps your profit above its strike. The result is a position with <strong>defined risk and defined reward</strong> — you know your worst and best case before you enter. "Bull" because you profit when the stock goes up.
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            You <strong>buy a $100 call for $5</strong> and <strong>sell a $110 call for $2</strong>. Your net cost is $5 − $2 = <strong>$3</strong>.
+            <ul>
+              <li><strong>Stock ends at or below $100:</strong> both calls expire worthless. You lose your $3 — and that's the most you can lose.</li>
+              <li><strong>Stock ends at $103:</strong> your $100 call is worth $3, exactly covering your cost. You break even.</li>
+              <li><strong>Stock ends at $110 or above:</strong> your bought call gains, but the call you sold caps you. The strikes are $10 apart, so the spread is worth at most $10. Subtract your $3 cost → max profit <strong>$7</strong>, and it never grows beyond that no matter how high the stock flies.</li>
+            </ul>
+            <strong>Net cost:</strong> $3. &nbsp; <strong>Max loss:</strong> $3 (the premium paid). &nbsp; <strong>Max gain:</strong> $10 − $3 = $7. &nbsp; <strong>Breakeven:</strong> $100 + $3 = $103.
+          </div>
+
+          <p>Click the <span class="dlh-pill b">Bull call spread</span> preset. The payoff is <strong>capped on both ends</strong>: a flat floor at your max loss, a slope up in the middle, then a flat ceiling at your max gain. A neat little box of defined risk.</p>
+
+          <h2>5. Three shapes, side by side</h2>
+          <p>Each strategy carves a different silhouette out of the same raw options. Here's the cheat sheet:</p>
+
+          <div class="dlh-table-wrap"><table class="dlh-table">
+            <thead><tr><th>Strategy</th><th>What you do</th><th>Why</th><th>Breakeven</th><th>Max gain</th><th>Max loss</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Covered call</strong></td>
+                <td>Own 100 shares + sell a call</td>
+                <td>Earn income; willing to cap upside</td>
+                <td>$97 (cost − premium)</td>
+                <td>$8 (capped at strike)</td>
+                <td>Large (stock → $0, less $3)</td>
+              </tr>
+              <tr>
+                <td><strong>Protective put</strong></td>
+                <td>Own the stock + buy a put</td>
+                <td>Insure against a crash; stay invested</td>
+                <td>$102 (cost + premium)</td>
+                <td>Unlimited (− $2)</td>
+                <td>$7 (floored at strike)</td>
+              </tr>
+              <tr>
+                <td><strong>Bull call spread</strong></td>
+                <td>Buy a call + sell a higher call</td>
+                <td>Cheap, capped bet on a moderate rise</td>
+                <td>$103 (low strike + net cost)</td>
+                <td>$7 (strike width − cost)</td>
+                <td>$3 (premium paid)</td>
+              </tr>
+            </tbody>
+          </table></div>
+
+          <figure class="dlh-fig">
+            <svg viewBox="0 0 640 200" role="img" aria-label="Three payoff silhouettes: flat-then-capped, floored, and capped on both ends">
+              <!-- baseline helper -->
+              <g font-size="12" fill="var(--ink-soft)" text-anchor="middle">
+                <text x="105" y="186">Covered call</text>
+                <text x="320" y="186">Protective put</text>
+                <text x="535" y="186">Bull call spread</text>
+              </g>
+              <!-- zero lines -->
+              <g stroke="var(--ink-faint)" stroke-width="1" stroke-dasharray="4 4">
+                <line x1="20" y1="110" x2="210" y2="110"/>
+                <line x1="225" y1="110" x2="415" y2="110"/>
+                <line x1="430" y1="110" x2="620" y2="110"/>
+              </g>
+              <!-- covered call: rises then flat ceiling -->
+              <polyline fill="none" stroke="var(--brand)" stroke-width="3" points="25,150 120,70 205,70"/>
+              <!-- protective put: slopes down to a floor, then up -->
+              <polyline fill="none" stroke="var(--good)" stroke-width="3" points="230,140 300,140 410,55"/>
+              <!-- bull call spread: flat floor, slope, flat ceiling -->
+              <polyline fill="none" stroke="var(--brand)" stroke-width="3" points="435,150 490,150 560,65 615,65"/>
+            </svg>
+            <figcaption>The three signatures: a covered call rises then flattens (capped upside); a protective put has a flat floor then climbs (capped loss); a bull call spread is boxed in on both ends (defined risk and reward).</figcaption>
+          </figure>
+
+          <p>Notice the symmetry. The covered call sells away your <em>upside</em> for cash today. The protective put spends cash today to buy away your <em>downside</em>. The bull call spread does a bit of both — sells a sliver of upside to cheapen a bet — leaving a tidy box. Once you can read these shapes, most "exotic-sounding" strategies are just more legs stacked on the same idea.</p>
+
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            Strategies add <strong>complexity and cost</strong>, not just cleverness. Every leg has its own premium <em>and</em> its own trading fees, and they stack up — a two-leg spread is two commissions and two bid-ask spreads to cross. More moving parts means more ways to get the mechanics wrong.
+          </div>
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            A covered call can <strong>force you to sell a winner</strong>: if your stock soars past the strike, your shares get called away and you watch the rest of the rally from the sidelines. And whenever you <em>sell</em> an option you face <strong>assignment</strong> — being forced to buy or sell at the strike at the worst possible moment, often without warning near expiry.
+          </div>
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            "Defined risk" still means real risk. A protective put or a bull call spread can lose its <em>entire</em> premium if the trade goes against you — a 100% loss on the money you put in, even though the dollar amount was capped. None of this is financial advice. <strong>Paper-trade these strategies first</strong>, with fake money, until the payoff shapes are second nature — then risk real money only with what you can afford to lose.
+          </div>
+
+          <!-- Recap -->
+          <div class="dlh-recap">
+            <h3>🎒 Recap — what to carry forward</h3>
+            <ul>
+              <li>Single options are building blocks; combining legs (or pairing one with stock you own) shapes risk and reward on purpose. Each leg's payoff adds into the combined line.</li>
+              <li><strong>Covered call</strong> = own 100 shares + sell a call. Income now, capped upside. Example: own at $100, sell a $105 call for $3 → breakeven $97, max gain $8, large downside cushioned by $3.</li>
+              <li><strong>Protective put</strong> = own the stock + buy a put. Insurance against a crash. Example: own at $100, buy a $95 put for $2 → max loss $7, breakeven $102, upside unlimited minus the premium.</li>
+              <li><strong>Bull call spread</strong> = buy a call + sell a higher call, same expiry. Cheap, capped, defined-risk bet. Example: buy $100 call for $5, sell $110 call for $2 → cost $3, max loss $3, max gain $7, breakeven $103.</li>
+              <li>Watch the silhouettes in the sandbox: flat-then-capped, floored, or boxed on both ends.</li>
+              <li>More legs = more premiums and fees stacking, possible forced selling, assignment risk, and you can still lose the whole premium. Paper-trade first.</li>
+            </ul>
+          </div>
+
+          <!-- Self-check: a quiz container (and/or flashcards container) -->
+          <div id="dlh-quiz"></div>
+
+          <!-- Module footer (mark complete + notes + prev/next) is injected by app.js -->
+          <div id="dlh-module-foot"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/modules-data.js"></script>
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: "options-2" });
+
+    DLH.widgets.mountTradeSandbox("w-sandbox");
+
+    DLH.quiz.mount("dlh-quiz", [
+      {
+        q: "What two positions make up a covered call?",
+        options: [
+          "Buy a call and buy a put",
+          "Own 100 shares of a stock and sell a call against them",
+          "Sell a put and sell a call",
+          "Buy a stock and buy a call"
+        ],
+        answer: 1,
+        explain: "A covered call is owning 100 shares plus selling a call against them to collect income, which caps your upside at the strike."
+      },
+      {
+        q: "You own a stock at $100 and sell a $105 call for $3. What is your maximum gain per share?",
+        options: ["$3", "$5", "$8", "Unlimited"],
+        answer: 2,
+        explain: "Above $105 your shares are called away at $105, so you make $5 of price plus the $3 premium = $8, and no more."
+      },
+      {
+        q: "Why would you buy a protective put on a stock you already own?",
+        options: [
+          "To earn income from the premium",
+          "To cap your downside if the stock crashes, while keeping your upside",
+          "To force the stock to rise",
+          "To avoid paying any premium"
+        ],
+        answer: 1,
+        explain: "The put acts as insurance — a floor under your position — so a crash is capped, though you pay a premium that trims your gains."
+      },
+      {
+        q: "You own a stock at $100 and buy a $95 put for $2. If the stock crashes to $70, what is your loss per share?",
+        options: ["$30", "$7", "$2", "$0"],
+        answer: 1,
+        explain: "The put lets you sell at $95, so you lose $5 on the shares plus the $2 premium = $7, no matter how far below $95 it falls."
+      },
+      {
+        q: "A bull call spread: buy a $100 call for $5, sell a $110 call for $2. What is the max loss and breakeven?",
+        options: [
+          "Max loss $3, breakeven $103",
+          "Max loss $5, breakeven $105",
+          "Max loss $7, breakeven $100",
+          "Max loss $10, breakeven $110"
+        ],
+        answer: 0,
+        explain: "Net cost is $5 − $2 = $3 (the max loss), and you break even when the bought call is worth $3, i.e. at $100 + $3 = $103."
+      },
+      {
+        q: "Which of these is a REAL risk that comes specifically from selling an option leg?",
+        options: [
+          "Your shares can never be called away",
+          "You can be assigned — forced to buy or sell at the strike, possibly at a bad time",
+          "Options strategies have no fees",
+          "You are guaranteed to keep all your upside"
+        ],
+        answer: 1,
+        explain: "Selling an option means you can be assigned and forced to honor the contract at the strike, often near expiry and at an inconvenient moment."
+      }
+    ]);
+  </script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beyond Vanilla — Index, Currency & Exotic Options — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <span class="dlh-eyebrow">Part 4 · Module 21</span>
+          <h1>Beyond Vanilla — Index, Currency & Exotic Options</h1>
+          <p class="dlh-lead">So far, every option you've met has been "vanilla": a plain call or put on a single stock. But options live on far more than one company's shares — and some are engineered into wonderfully strange shapes. This module is a guided tour. First we widen the lens to other underlyings (whole indices, currencies, even futures), then we step into the world of <em>exotics</em> — and we'll be very honest about why that world is specialist territory, not a beginner's playground.</p>
+
+          <!-- ====== MAIN CONTENT ====== -->
+
+          <h2>Part A — Options on other underlyings</h2>
+
+          <p>An <span class="dlh-term" data-term="option">option</span> is just "the right, but not the obligation, to buy or sell something at a set price." Nothing in that sentence says the "something" has to be a single stock. Swap the underlying, and the same machinery covers entire markets at once, foreign currencies, and even other derivatives.</p>
+
+          <h3>1. Index options — insuring a whole portfolio</h3>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Think of a single-stock option as insuring <em>one car</em>. An <span class="dlh-term" data-term="index">index</span> option is insuring <em>the whole fleet</em> in one policy. Instead of buying a put on every company you own, you buy one put on the market index — and if the market as a whole drops, the policy pays out.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            An <strong>index option</strong> is an option whose underlying is a stock-market index, such as the S&amp;P 500, rather than a single share. Because you can't actually deliver "500 different stocks" on exercise, index options are <strong>cash-settled</strong>: on exercise the holder simply receives the cash difference between the index level and the strike. On the CBOE, one contract is on 100 times the index, so a call holder receives (Index − Strike) × 100 in cash (adapted from Hull, ch. 16).
+          </div>
+
+          <p>Their most famous use is <span class="dlh-term" data-term="portfolio-insurance">portfolio insurance</span>: buying index puts to protect a whole portfolio against a market fall. You keep all your stocks (and all their upside), but if the market tanks, the puts pay you back the difference, like a deductible-free safety net under your fleet.</p>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            You manage a well-diversified $500,000 portfolio that moves roughly in step with the market (its "beta" is about 1.0). The index today is 1,000, so your portfolio is worth about 500 times the index. You want protection against losing more than 10% over the next three months. You buy <strong>five</strong> three-month index put contracts at a strike of <strong>900</strong> (one contract per each 100 × index dollars). Now suppose the index falls to 880, a 12% drop. Your portfolio sinks to about $440,000. But the puts pay 5 × (900 − 880) × 100 = <strong>$10,000</strong>, lifting you back to your insured floor of <strong>$450,000</strong> (adapted from Hull, ch. 16). You sacrificed the up-front <span class="dlh-term" data-term="premium">premium</span>, but your downside was capped, exactly like an insurance deductible.
+          </div>
+
+          <h3>2. Currency options — the importer's and exporter's friend</h3>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A <strong>currency option</strong> gives the holder the right to exchange one currency for another at a set exchange rate. A European call on euros, for example, might grant the right to buy €1,000,000 with US dollars at 1.2000 dollars per euro; if the rate at maturity is 1.2500, the payoff is 1,000,000 × (1.2500 − 1.2000) = <strong>$50,000</strong> (adapted from Hull, ch. 16).
+          </div>
+
+          <p>Currency options are an everyday hedging tool for importers and exporters. A US company expecting to <em>receive</em> British pounds in three months can buy puts on the pound: this guarantees a floor exchange rate while still letting it benefit if the pound rises. Unlike a forward (which locks the rate completely and costs nothing up front), an option is a kind of insurance — it has a premium, but it only protects your downside and leaves your upside open. Most currency options trade <span class="dlh-term" data-term="otc">over-the-counter</span> so the terms can be tailored to a corporate treasurer's exact needs.</p>
+
+          <h3>3. Futures options — a quick mention</h3>
+
+          <p>Finally, you can have options <em>on futures</em>: the underlying isn't a stock or currency, but a futures contract. Exercising a futures call hands you a long position in the future (plus the cash difference), and they're widely traded on commodities and rates. We mention them only so you know they exist — the intuition is identical, just one layer further out.</p>
+
+          <h2>Part B — Exotics: a guided tour</h2>
+
+          <p>Everything above was still a recognisable call or put — just on a new underlying. <span class="dlh-term" data-term="exotic-option">Exotic options</span> are different animals: their payoff rules are customised, sometimes dramatically. They're built in the OTC market for clients who want a payoff a plain vanilla option can't give. Here are the four you're most likely to hear named.</p>
+
+          <h3>4. Barrier options — switch on or off at a level</h3>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            A normal option is a lamp that's always on. A <span class="dlh-term" data-term="barrier-option">barrier option</span> is a lamp wired to a tripwire: cross a price level and it switches <em>off</em> (knock-out) — or only <em>then</em> switches on (knock-in).
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A <strong>barrier option</strong> is one whose payoff depends on whether the underlying's price touches a set barrier level during the option's life. A <em>knock-out</em> ceases to exist if the price reaches the barrier; a <em>knock-in</em> only comes into existence if the price reaches it (adapted from Hull, ch. 25).
+          </div>
+
+          <p>Why want one? Because they're <strong>cheaper than the equivalent vanilla option</strong> — you're accepting the risk the option might vanish (or never appear), so you pay less for it. If you're fairly confident the barrier won't be hit, a barrier option gives you similar protection at a discount.</p>
+
+          <h3>5. Asian options — pay on the average</h3>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            An <span class="dlh-term" data-term="asian-option">Asian option</span>'s payoff is based on the <strong>average</strong> price of the underlying over a period, not its single price at expiry.
+          </div>
+
+          <p>Averaging is a feature, not a bug. It <strong>smooths out spikes and resists manipulation</strong>: one freak price print on the last day can't make or break the payoff. That's exactly what a corporate treasurer wants when hedging, say, the average exchange rate paid across a year of monthly purchases. Averaging also makes Asians cheaper than vanillas, because an average wobbles less than a final price.</p>
+
+          <h3>6. Lookback options — pay on the best price</h3>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A <strong>lookback option</strong>'s payoff is based on the <em>best</em> price the underlying reached over its life — for a call, the highest price you "looked back" and saw.
+          </div>
+
+          <p>It's the option you'd design if you could buy hindsight: you effectively get the most favourable price the market ever offered, never having to time the peak yourself. That dream payoff is expensive — lookbacks cost considerably more than vanillas, because you're being handed the best moment for free.</p>
+
+          <h3>7. Binary (digital) options — all or nothing</h3>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            A binary option is a light switch, not a dimmer. Either the condition is met and you get a fixed lump sum, or it isn't and you get nothing. There's no in-between.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A <strong>binary</strong> (or <strong>digital</strong>) option pays a <em>fixed</em> amount if some condition is satisfied at expiry (e.g. the price ends above the strike) and pays nothing otherwise. The payoff doesn't grow with how far in-the-money you are — it's all-or-nothing.
+          </div>
+
+          <p>People use them to bet on a clean yes/no event, or as building blocks inside bigger structured products. But this is also where the most danger lives, as the reality check below explains.</p>
+
+          <h3>The exotics at a glance</h3>
+
+          <div class="dlh-table-wrap"><table class="dlh-table">
+            <thead><tr><th>Exotic</th><th>Payoff depends on…</th><th>Why someone wants it</th><th>vs. vanilla price</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Barrier</strong></td>
+                <td>Whether price <em>touches</em> a level (knock-in / knock-out)</td>
+                <td>Cheaper protection if you doubt the barrier is hit</td>
+                <td><span class="dlh-pill g">cheaper</span></td>
+              </tr>
+              <tr>
+                <td><strong>Asian</strong></td>
+                <td>The <em>average</em> price over a period</td>
+                <td>Smooths spikes; resists manipulation; good for averaged exposures</td>
+                <td><span class="dlh-pill g">cheaper</span></td>
+              </tr>
+              <tr>
+                <td><strong>Lookback</strong></td>
+                <td>The <em>best</em> price reached over the life</td>
+                <td>Hindsight built in — never have to time the peak</td>
+                <td><span class="dlh-pill w">pricier</span></td>
+              </tr>
+              <tr>
+                <td><strong>Binary / digital</strong></td>
+                <td>Whether a condition is met (yes/no)</td>
+                <td>Clean all-or-nothing bet; building block for structured products</td>
+                <td><span class="dlh-pill b">fixed payout</span></td>
+              </tr>
+            </tbody>
+          </table></div>
+
+          <figure class="dlh-fig">
+            <svg viewBox="0 0 640 220" role="img" aria-label="A binary option payoff: zero below the strike, then a flat fixed payout above it">
+              <line x1="40" y1="180" x2="610" y2="180" stroke="var(--ink-faint)" stroke-width="1.5"/>
+              <line x1="320" y1="190" x2="320" y2="40" stroke="var(--ink-faint)" stroke-width="1" stroke-dasharray="4 3"/>
+              <text x="320" y="205" text-anchor="middle" font-size="11" fill="var(--ink-soft)">strike</text>
+              <line x1="40" y1="180" x2="320" y2="180" stroke="var(--brand)" stroke-width="3"/>
+              <line x1="320" y1="80" x2="610" y2="80" stroke="var(--brand)" stroke-width="3"/>
+              <line x1="320" y1="180" x2="320" y2="80" stroke="var(--brand)" stroke-width="3" stroke-dasharray="3 3"/>
+              <text x="180" y="172" text-anchor="middle" font-size="11" fill="var(--ink-soft)">nothing</text>
+              <text x="465" y="72" text-anchor="middle" font-size="11" fill="var(--ink-soft)">fixed payout</text>
+              <text x="325" y="32" text-anchor="middle" font-size="12" fill="var(--ink)">Binary option: all-or-nothing payoff</text>
+            </svg>
+            <figcaption>A vanilla call's payoff slopes upward; a binary's jumps to a flat fixed amount the instant it's in-the-money.</figcaption>
+          </figure>
+
+          <h2>Reality check — handle exotics with extreme care</h2>
+
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            This is specialist territory, not a beginner's playground. Exotics are <strong>complex, often illiquid, and traded over-the-counter</strong> — which means there's no exchange standing behind the trade, so you carry <strong>counterparty risk</strong> (if the dealer fails, your payoff may not arrive). They are also genuinely <strong>hard to price and hedge</strong>: their payoffs depend on the whole price path, not just the ending price, so the pricing models are far more delicate than Black–Scholes — and a small modelling error gets expensive fast. Worst of all, <strong>binary options are heavily associated with retail scams</strong>: countless online "platforms" have used them to fleece ordinary investors, and several regulators have banned their sale to retail clients outright. If you ever see "binary options" advertised to everyday people, treat it as a red flag. None of this is financial advice — but the honest summary is that exotics belong to professionals with the models, the desks, and the risk controls to handle them.
+          </div>
+
+          <!-- Recap -->
+          <div class="dlh-recap">
+            <h3>🎒 Recap — what to carry forward</h3>
+            <ul>
+              <li><strong>Options aren't just on single stocks.</strong> The same call/put logic works on indices, currencies, and even futures.</li>
+              <li><strong>Index options</strong> are cash-settled and power <strong>portfolio insurance</strong> — buy index puts to set a floor under a whole portfolio (e.g. five 900-strike puts protect a $500k portfolio at a $450k floor).</li>
+              <li><strong>Currency options</strong> let importers/exporters lock a worst-case exchange rate while keeping favourable upside — insurance, not a binding forward.</li>
+              <li><strong>Exotics</strong> customise the payoff: <strong>barriers</strong> switch on/off at a level (cheaper), <strong>Asians</strong> pay on the average (smooths spikes), <strong>lookbacks</strong> pay on the best price (pricier), <strong>binaries</strong> pay a fixed all-or-nothing amount.</li>
+              <li><strong>Be careful.</strong> Exotics are illiquid, OTC (counterparty risk), and hard to price and hedge — small model errors are costly. Binary options in particular are a notorious retail-scam vehicle.</li>
+            </ul>
+          </div>
+
+          <!-- Self-check: quiz -->
+          <div id="dlh-quiz"></div>
+
+          <!-- Module footer (mark complete + notes + prev/next) is injected by app.js -->
+          <div id="dlh-module-foot"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/modules-data.js"></script>
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: "beyond-vanilla" });
+
+    DLH.quiz.mount("dlh-quiz", [
+      {
+        q: "Why are index options usually cash-settled rather than physically settled?",
+        options: [
+          "Because indices have no price",
+          "Because delivering all the stocks in an index (e.g. 500 of them) would be wildly impractical",
+          "Because cash settlement is required by law for all options",
+          "Because index options can never be exercised"
+        ],
+        answer: 1,
+        explain: "You can't realistically hand over 500 different shares, so the holder just receives the cash difference between the index level and the strike."
+      },
+      {
+        q: "A $500,000 portfolio (beta ≈ 1.0) is protected with five 900-strike index puts when the index is 1,000. The index falls to 880. Roughly what happens?",
+        options: [
+          "The portfolio is wiped out entirely",
+          "The puts pay about $10,000, lifting the portfolio back to its $450,000 insured floor",
+          "The puts pay nothing because the index rose",
+          "The puts double the portfolio's value"
+        ],
+        answer: 1,
+        explain: "5 × (900 − 880) × 100 = $10,000, which tops the ~$440,000 portfolio back up to the insured $450,000 floor."
+      },
+      {
+        q: "How does a currency option differ from a currency forward for a company hedging foreign exchange?",
+        options: [
+          "An option is free; a forward has a premium",
+          "An option locks the rate completely; a forward leaves it open",
+          "An option costs a premium but only caps the downside while keeping favourable upside; a forward locks the rate completely and costs nothing up front",
+          "There is no difference at all"
+        ],
+        answer: 2,
+        explain: "An option is insurance: you pay a premium for a worst-case rate but keep the upside; a forward binds you to one rate with no premium."
+      },
+      {
+        q: "Why is a barrier option typically CHEAPER than the equivalent vanilla option?",
+        options: [
+          "Because it always pays more",
+          "Because you accept the risk it knocks out (or never knocks in) at the barrier",
+          "Because barriers are illegal and discounted",
+          "Because it has no expiry date"
+        ],
+        answer: 1,
+        explain: "You take on the chance the option disappears or never activates, so you pay less for it than a plain vanilla."
+      },
+      {
+        q: "An Asian option's payoff is based on the AVERAGE price over a period. What's the main advantage of that?",
+        options: [
+          "It guarantees the highest possible payoff",
+          "It smooths out spikes and resists last-minute price manipulation",
+          "It never costs anything",
+          "It pays a fixed lump sum"
+        ],
+        answer: 1,
+        explain: "Averaging means one freak price print can't swing the payoff, which resists manipulation and suits averaged exposures."
+      },
+      {
+        q: "Which statement about exotic options is the most accurate reality check?",
+        options: [
+          "They are simple, liquid, and ideal for beginners",
+          "They are exchange-traded with no counterparty risk",
+          "They are complex, often illiquid, OTC (so carry counterparty risk), hard to price and hedge — and binary options are notorious for retail scams",
+          "They are always cheaper and safer than vanilla options"
+        ],
+        answer: 2,
+        explain: "Exotics are specialist tools: illiquid, OTC, hard to model — and binaries in particular are heavily associated with retail scams."
+      }
+    ]);
+  </script>
+</body>
+</html>

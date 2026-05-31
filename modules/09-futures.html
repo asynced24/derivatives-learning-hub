@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Futures — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <span class="dlh-eyebrow">Part 3 · Module 9</span>
+          <h1>Futures</h1>
+          <p class="dlh-lead">Last module you met the forward — a private handshake deal to lock in a price for later. A future is that same idea, cleaned up, standardized, and moved onto a public exchange so anyone can trade it. In this module we'll see exactly what the exchange changes, meet the clearinghouse that removes counterparty risk, and walk a day-by-day margin example so you can feel how a futures account actually breathes.</p>
+
+          <!-- ====== MAIN CONTENT GOES HERE ====== -->
+
+          <h2>1. A future is a standardized forward</h2>
+          <p>Everything you learned about <span class="dlh-term" data-term="forward">forwards</span> still applies — a future is an agreement today to buy or sell something at a set price on a future date. The difference is entirely about packaging.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            A forward is like ordering a custom-built sofa: you and the maker agree on the exact size, fabric, and delivery day, just for you. Lovely — but if you later change your mind, that one-of-a-kind sofa is hard to pass on to someone else. A future is like a flat-pack sofa sold off the shelf at a big store: every unit is identical, so there's a busy resale market for it. You didn't get to customize it, but you can buy or sell one in seconds because it's exactly the same as everyone else's.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A <span class="dlh-term" data-term="future">future</span> is a standardized forward that trades on an <em>exchange</em> — a public, regulated marketplace where buyers and sellers meet. <em>Standardized</em> means the exchange — not the two traders — fixes the contract details in advance: the contract size (how much of the <span class="dlh-term" data-term="underlying">underlying</span> one contract controls), the quality or grade, and the allowed delivery dates. Because every contract for a given product is identical, they're interchangeable, which makes them easy to trade with strangers instead of a single hand-picked partner.
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            One crude-oil future on an exchange might be fixed at exactly 1,000 barrels of a specified grade, delivered in a specified month. You can't say "I'd like 1,372 barrels of my neighbor's slightly different oil next Thursday" — that's forward territory. With futures you buy whole standard contracts, and because yours is identical to thousands of others, you can sell it on a moment's notice at a clearly quoted price.
+          </div>
+
+          <h2>2. The clearinghouse — why you don't need to trust your counterparty</h2>
+          <p>Forwards have a nagging weakness: the deal is only as good as the person on the other side. If they go bust before delivery, you're stuck. Exchanges solve this with a single, powerful piece of machinery.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Think of an online marketplace's escrow service. When you buy from a stranger, you don't hand cash directly to them and pray — the marketplace sits in the middle, holds the money, and guarantees the swap. You never have to know or trust the seller, because you're really dealing with the trusted middle. A clearinghouse is that escrow service for every futures trade.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            The exchange's <span class="dlh-term" data-term="clearinghouse">clearinghouse</span> steps into the middle of every trade and becomes the buyer to every seller and the seller to every buyer. It legally guarantees both sides. So you don't have to trust — or even know — who took the other side of your contract; you're effectively facing the clearinghouse. This removes the <span class="dlh-term" data-term="counterparty-risk">counterparty risk</span> that plagues private forwards, where one party simply walking away can leave the other with nothing.
+          </div>
+
+          <figure class="dlh-fig">
+            <svg viewBox="0 0 640 200" role="img" aria-label="A clearinghouse sitting between a buyer and a seller, guaranteeing both sides">
+              <rect x="24" y="76" width="150" height="62" rx="10" fill="var(--brand)" fill-opacity=".14" stroke="var(--brand)"/>
+              <text x="99" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Buyer</text>
+              <text x="99" y="122" text-anchor="middle" font-size="11" fill="var(--ink-soft)">(goes long)</text>
+
+              <rect x="245" y="66" width="150" height="82" rx="12" fill="var(--good)" fill-opacity=".16" stroke="var(--good)"/>
+              <text x="320" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Clearinghouse</text>
+              <text x="320" y="120" text-anchor="middle" font-size="11" fill="var(--ink-soft)">guarantees both sides</text>
+
+              <rect x="466" y="76" width="150" height="62" rx="10" fill="var(--brand)" fill-opacity=".14" stroke="var(--brand)"/>
+              <text x="541" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Seller</text>
+              <text x="541" y="122" text-anchor="middle" font-size="11" fill="var(--ink-soft)">(goes short)</text>
+
+              <line x1="174" y1="107" x2="241" y2="107" stroke="var(--ink-soft)" stroke-width="2" marker-end="url(#fa)"/>
+              <line x1="466" y1="107" x2="399" y2="107" stroke="var(--ink-soft)" stroke-width="2" marker-end="url(#fa)"/>
+              <text x="320" y="178" text-anchor="middle" font-size="12" fill="var(--ink-soft)">Neither side has to trust — or know — the other.</text>
+              <defs>
+                <marker id="fa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="var(--ink-soft)"/></marker>
+              </defs>
+            </svg>
+            <figcaption>The clearinghouse becomes the counterparty to everyone, so a stranger defaulting is the clearinghouse's problem, not yours.</figcaption>
+          </figure>
+
+          <h2>3. Margin — a good-faith deposit, not the full price</h2>
+          <p>Here's something that surprises beginners: to take on a futures contract worth tens of thousands of dollars, you don't put up tens of thousands. You post a small deposit.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            It's like the security deposit on a rental. You don't pay the full value of the apartment to move in — you leave a refundable deposit that shows you're good for it. If you cause damage, the landlord draws from that deposit and asks you to top it back up. Futures margin works the same way, except it's settled <em>every single day</em> rather than at the end.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <span class="dlh-term" data-term="margin">Margin</span> is the good-faith deposit you post to hold a futures position, not the full value of the contract. The amount you must put up to open the position is the <strong>initial margin</strong>. There's also a lower threshold called the <strong>maintenance margin</strong> — a floor your account balance must stay above. Margin is what gives futures their <span class="dlh-term" data-term="leverage">leverage</span>: a small deposit controls a large position, which magnifies both gains and losses.
+          </div>
+
+          <h2>4. Mark-to-market — settling up every single day</h2>
+          <p>A forward sits quietly until its end date; no money moves in between. Futures are the opposite. They settle continuously, day by day, so gains and losses never get a chance to pile up unpaid.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <span class="dlh-term" data-term="mark-to-market">Mark-to-market</span> means that at the end of each trading day, the exchange looks at how the price moved and settles that day's gain or loss <em>in cash</em>, moving money into or out of your margin account. Win today and cash lands in your account; lose today and cash is pulled out. If your balance ever drops below the maintenance margin, you get a <span class="dlh-term" data-term="margin-call">margin call</span>: a demand to add cash to bring the account back up to the initial margin, usually fast. Ignore it and your position is closed out automatically.
+          </div>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span>
+            Daily settlement is the clearinghouse's secret weapon. By collecting losses every day instead of waiting until the end, it never lets anyone build up a debt big enough to walk away from. That's a large part of how it can credibly guarantee both sides.
+          </div>
+
+          <h2>5. Worked example — three days in a margin account</h2>
+          <p>Let's make this concrete. You buy one contract that controls <strong>100 units</strong> of something. You go <span class="dlh-term" data-term="long">long</span>, so you profit when the price rises. The exchange requires:</p>
+          <div class="dlh-card">
+            <ul>
+              <li><strong>Initial margin:</strong> $1,000 (what you post to open)</li>
+              <li><strong>Maintenance margin:</strong> $700 (the floor your balance can't fall below)</li>
+              <li>Each $1 move in price = $100 to your account (because 1 contract = 100 units)</li>
+            </ul>
+          </div>
+          <p>You start the day you open with $1,000 in the account. Watch the balance breathe as the price moves:</p>
+
+          <div class="dlh-table-wrap"><table class="dlh-table">
+            <thead><tr><th>Day</th><th>Price move that day</th><th>Mark-to-market cash flow</th><th>Balance after settling</th><th>What happens</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Open</strong></td><td>—</td><td>Post $1,000</td><td>$1,000</td><td>Position opened</td></tr>
+              <tr><td><strong>1</strong></td><td>−$2 (price falls)</td><td>−$200</td><td>$800</td><td>Above the $700 floor — fine</td></tr>
+              <tr><td><strong>2</strong></td><td>−$2 (falls again)</td><td>−$200</td><td>$600</td><td><span class="dlh-pill w">Margin call</span> — below $700 floor</td></tr>
+              <tr><td><strong>2 (after call)</strong></td><td>add cash</td><td>+$400</td><td>$1,000</td><td>Topped back up to initial margin</td></tr>
+              <tr><td><strong>3</strong></td><td>+$5 (price rises)</td><td>+$500</td><td>$1,500</td><td>Gain paid in cash — you're up</td></tr>
+            </tbody>
+          </table></div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            On Day 1 the price drops $2, so you lose $2 × 100 = $200; it's pulled from your account, leaving $800 — still above the $700 floor, so nothing happens. On Day 2 it drops another $2, taking you to $600. That's below the maintenance margin, so you get a <strong>margin call</strong>: you must add $400 to restore the $1,000 initial margin. On Day 3 the price rebounds $5, so $5 × 100 = $500 in cash is credited, lifting you to $1,500. Notice the whole position only ever required a few hundred to a thousand dollars in your account — yet you were riding the full ups and downs of 100 units. That's leverage at work, and the margin call is the system forcing you to keep your deposit honest.
+          </div>
+
+          <h2>6. Settlement, and who actually uses futures</h2>
+          <p>When a future finally reaches its delivery date, it ends in one of two ways.</p>
+          <div class="dlh-2col">
+            <div class="dlh-card">
+              <span class="dlh-pill b">Physical settlement</span>
+              <p>The actual thing changes hands — a truckload of corn, barrels of oil — delivered to whoever still holds the contract at expiry.</p>
+            </div>
+            <div class="dlh-card">
+              <span class="dlh-pill g">Cash settlement</span>
+              <p>No goods move. The contract is simply settled in cash for the final price difference — common when delivering the underlying is impractical (like a stock index).</p>
+            </div>
+          </div>
+          <p>In practice, <strong>most traders close out their position before delivery</strong> by making the opposite trade — if you're long, you sell an identical contract, and the two cancel. Almost nobody ends up with a literal truck of corn in their driveway. As for who trades futures: <span class="dlh-term" data-term="hedger">hedgers</span> — producers and consumers like farmers, airlines, and oil refiners — use them to lock in prices and tame a real-world risk; <span class="dlh-term" data-term="speculator">speculators</span> use them to bet on price moves and provide the liquidity that makes the market hum. The mechanics of <span class="dlh-term" data-term="settlement">settlement</span> are the same for both.</p>
+
+          <h2>7. Forward vs. future, side by side</h2>
+          <p>You've now seen both. Here's the whole comparison in one place:</p>
+          <div class="dlh-table-wrap"><table class="dlh-table">
+            <thead><tr><th>&nbsp;</th><th>Forward</th><th>Future</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Where it trades</strong></td><td>Privately, over-the-counter (<span class="dlh-term" data-term="otc">OTC</span>)</td><td>On a public exchange</td></tr>
+              <tr><td><strong>Terms</strong></td><td>Custom — sized and dated to fit the two parties</td><td>Standardized by the exchange — identical, interchangeable</td></tr>
+              <tr><td><strong>Counterparty risk</strong></td><td>Yes — you rely on the other side not defaulting</td><td>Removed — the clearinghouse guarantees both sides</td></tr>
+              <tr><td><strong>Cash flow before the end</strong></td><td>None — nothing moves until the delivery date</td><td>Daily mark-to-market settles gains/losses, backed by margin</td></tr>
+              <tr><td><strong>Liquidity</strong></td><td>Low — hard to exit a one-off custom deal</td><td>High — easy to buy or sell because contracts are uniform</td></tr>
+            </tbody>
+          </table></div>
+
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            Futures are <strong>heavily leveraged</strong>, and that cuts both ways far harder than most beginners expect. Because you control a large position with a small deposit, a modest price move <em>against</em> you can wipe out your entire margin and trigger a margin call demanding <em>more</em> money — quickly, and possibly more than once. Your losses are <strong>not</strong> capped at what you put in: if the market gaps hard against you, you can owe more than your original deposit. This is genuinely advanced, fast-moving territory, and it is <strong>not</strong> where a beginner should start. None of this is financial advice — treat futures as something to understand long before you'd ever consider trading.
+          </div>
+
+          <!-- Recap -->
+          <div class="dlh-recap">
+            <h3>🎒 Recap — what to carry forward</h3>
+            <ul>
+              <li>A <strong>future</strong> is a <strong>standardized forward</strong> that trades on an <strong>exchange</strong> — fixed size, quality, and delivery dates make every contract interchangeable and easy to trade.</li>
+              <li>The <strong>clearinghouse</strong> sits in the middle of every trade and guarantees both sides, removing the <strong>counterparty risk</strong> that plagues forwards.</li>
+              <li><strong>Margin</strong> is a good-faith deposit, not the full price: <strong>initial margin</strong> to open, <strong>maintenance margin</strong> as the floor.</li>
+              <li><strong>Mark-to-market</strong> settles gains and losses in cash every day; fall below the maintenance floor and you get a <strong>margin call</strong> to top up.</li>
+              <li>Some futures settle <strong>physically</strong>, many settle in <strong>cash</strong>, and most traders close out before delivery. Hedgers manage risk; speculators bet and add liquidity.</li>
+              <li>Futures are <strong>highly leveraged</strong> — losses can exceed your deposit. Advanced; not a beginner's starting point.</li>
+            </ul>
+          </div>
+
+          <!-- Self-check: flashcards then quiz -->
+          <div id="dlh-cards"></div>
+          <div id="dlh-quiz"></div>
+
+          <!-- Module footer (mark complete + notes + prev/next) is injected by app.js -->
+          <div id="dlh-module-foot"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/modules-data.js"></script>
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: "futures" });
+
+    DLH.quiz.mountFlashcards("dlh-cards", [
+      { front: "Future", back: "A standardized forward that trades on an exchange, with a clearinghouse guaranteeing both sides." },
+      { front: "Standardized", back: "Contract size, quality, and delivery dates are fixed by the exchange, so contracts are interchangeable." },
+      { front: "Clearinghouse", back: "The middle party that guarantees every trade, removing counterparty risk." },
+      { front: "Initial margin", back: "The good-faith deposit you post to open a futures position." },
+      { front: "Maintenance margin", back: "The floor your account balance must stay above, or you get a margin call." },
+      { front: "Mark-to-market", back: "Settling each day's gain or loss in cash, in or out of your margin account." },
+      { front: "Margin call", back: "A demand to add cash when your balance falls below the maintenance margin." }
+    ]);
+
+    DLH.quiz.mount("dlh-quiz", [
+      {
+        q: "What makes a future different from a forward?",
+        options: [
+          "A future can never lose money",
+          "A future is a standardized contract that trades on an exchange",
+          "A future has no delivery date",
+          "A future is always settled physically"
+        ],
+        answer: 1,
+        explain: "A future is simply a forward that the exchange has standardized and listed for public trading — same core idea, different packaging."
+      },
+      {
+        q: "What does the clearinghouse do?",
+        options: [
+          "Sets the price of the underlying each morning",
+          "Sits in the middle of every trade and guarantees both sides",
+          "Lends you the full value of the contract",
+          "Decides which traders are allowed to hedge"
+        ],
+        answer: 1,
+        explain: "The clearinghouse becomes counterparty to both sides and guarantees the trade, so you don't have to trust or even know who's on the other side."
+      },
+      {
+        q: "Initial margin is best described as…",
+        options: [
+          "The full purchase price of the contract",
+          "A good-faith deposit you post to open the position",
+          "A fee the exchange keeps permanently",
+          "The profit you're guaranteed to make"
+        ],
+        answer: 1,
+        explain: "Margin is a refundable good-faith deposit, not the full contract value — which is exactly what gives futures their leverage."
+      },
+      {
+        q: "Under mark-to-market, when do gains and losses get settled?",
+        options: [
+          "Only on the final delivery date",
+          "Every day, in cash, into or out of your margin account",
+          "Once a year for tax purposes",
+          "Never — futures only settle at expiry"
+        ],
+        answer: 1,
+        explain: "Futures settle daily: each day's gain or loss is moved in cash, which is what stops losses from quietly piling up."
+      },
+      {
+        q: "In the worked example, your balance hit $600 against a $700 maintenance margin. What happens?",
+        options: [
+          "Nothing — $600 is fine",
+          "The exchange sends you a profit",
+          "You get a margin call to add cash back up toward the initial margin",
+          "Your position automatically doubles"
+        ],
+        answer: 2,
+        explain: "Falling below the maintenance margin triggers a margin call — a demand to top the account back up, here by adding cash to restore the $1,000 initial margin."
+      },
+      {
+        q: "Which statement about futures is TRUE?",
+        options: [
+          "Your losses can never exceed your initial deposit",
+          "Most traders take physical delivery of the goods",
+          "Leverage means a small move against you can wipe out your margin and you can lose more than you deposited",
+          "Futures are the safest, most beginner-friendly derivative"
+        ],
+        answer: 2,
+        explain: "Because futures are heavily leveraged, a small adverse move can erase your margin and even leave you owing more than you put in — this is advanced territory."
+      }
+    ]);
+  </script>
+</body>
+</html>

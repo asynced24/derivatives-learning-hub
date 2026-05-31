@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volatility, Smiles &amp; the VIX — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <span class="dlh-eyebrow">Part 4 · Module 20</span>
+          <h1>Volatility, Smiles &amp; the VIX</h1>
+          <p class="dlh-lead">Volatility is the secret engine of every option's price — the one input you can't look up, the one traders fight over. In this module you'll meet its two faces (backward and forward), discover the famous "smile" that quietly proves Black–Scholes is imperfect, and learn what the VIX — Wall Street's "fear gauge" — is really measuring.</p>
+
+          <!-- ====== MAIN CONTENT ====== -->
+
+          <h2>1. Two faces of volatility: looking back vs. looking forward</h2>
+
+          <p>You've met <span class="dlh-term" data-term="volatility">volatility</span> before — it's just a measure of how much a price swings around. A sleepy utility stock that drifts a percent here and there is low-volatility; a biotech that lurches 8% on every trial result is high-volatility. So far, so familiar. But there's a twist that turns out to matter enormously: volatility has <em>two</em> versions, and they answer different questions.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Think about the weather. <strong>Historical</strong> volatility is like reading last month's rainfall log — a measured fact about what already happened. <strong>Implied</strong> volatility is like the chance of rain on tomorrow's forecast — not a fact yet, but the market's best collective guess about turbulence still to come. One is a record; the other is a bet. They usually rhyme, but they're not the same thing, and the gap between them is where a lot of the action lives.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <span class="dlh-term" data-term="historical-volatility">Historical volatility</span> (also called <em>realized</em> volatility) is computed <strong>backward</strong> from a stock's past returns: take the daily percentage moves, measure how spread out they are, and annualize it. <span class="dlh-term" data-term="implied-volatility">Implied volatility</span> (from Module 18) runs the opposite direction — it's backed <strong>out</strong> of an option's market price by asking, "what volatility, fed into <span class="dlh-term" data-term="black-scholes">Black–Scholes</span>, reproduces the price people are actually paying?" Historical looks in the rear-view mirror; implied looks through the windshield.
+          </div>
+
+          <p>That forward-looking quality is exactly why traders care so much about implied vol. A number that has already happened can't surprise you. A number that's the crowd's wager on the future <em>can</em> — and the rest of this module is about how strange and revealing that number turns out to be.</p>
+
+          <h2>2. The puzzle: one stock, but many volatilities?</h2>
+
+          <p>Here's where things get interesting. Black–Scholes makes a clean, tidy assumption: a stock has <strong>one</strong> volatility. A single σ that describes how much it swings, full stop. If that were true, then every option on that stock — no matter its <span class="dlh-term" data-term="strike">strike</span> price — should imply the <em>same</em> volatility when you back it out. One stock, one number. Neat.</p>
+
+          <p>So let's test it. Take all the real, live option prices on a stock, run each one backward through Black–Scholes, and write down the implied volatility for each strike. If the model were perfect, you'd get a flat line — the same vol everywhere. Instead, you get something curved.</p>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            Hull demonstrates this with a currency option (adapted from Hull, ch. 19). The Australian dollar trades at $0.60; a 1-year European call struck at $0.59 sells in the market for $0.0236. Run that price backward through the model and it implies a volatility of <strong>14.5%</strong>. By <span class="dlh-term" data-term="put-call-parity">put–call parity</span>, the matching put must trade at about $0.0419 — and when you back <em>that</em> out, it also implies 14.5%. Reassuring: calls and puts at the same strike agree. But here's the catch — quote options at <em>different</em> strikes (deep out-of-the-money, at-the-money, deep in-the-money) and each spits out a <strong>different</strong> implied vol. The model promised one number per stock; the market hands you a whole curve.
+          </div>
+
+          <p>Plot those implied vols against strike price and a shape appears. For currencies it looks like a valley — lowest in the middle, rising on both sides — which is why it earned the name <span class="dlh-term" data-term="volatility-smile">volatility smile</span>. For stocks it's lopsided, sloping down from left to right (more on that shortly). Either way, the message is the same: <strong>the market refuses to price options with a single volatility.</strong></p>
+
+          <figure class="dlh-fig">
+            <svg viewBox="0 0 640 300" role="img" aria-label="A volatility smile and skew: implied volatility on the vertical axis plotted against strike price on the horizontal axis">
+              <!-- axes -->
+              <line x1="60" y1="250" x2="610" y2="250" stroke="var(--ink-faint)" stroke-width="1.5"/>
+              <line x1="60" y1="250" x2="60" y2="40" stroke="var(--ink-faint)" stroke-width="1.5"/>
+              <!-- axis labels -->
+              <text x="335" y="285" text-anchor="middle" font-size="12" fill="var(--ink-soft)">Strike price →</text>
+              <text x="20" y="150" text-anchor="middle" font-size="12" fill="var(--ink-soft)" transform="rotate(-90 20 150)">Implied volatility →</text>
+              <!-- at-the-money marker -->
+              <line x1="335" y1="250" x2="335" y2="60" stroke="var(--ink-faint)" stroke-width="1" stroke-dasharray="3 4"/>
+              <text x="335" y="68" text-anchor="middle" font-size="10" fill="var(--ink-soft)">at-the-money</text>
+              <!-- equity skew (downward sloping) -->
+              <path d="M85 90 C 180 120, 280 165, 360 190 C 450 215, 540 228, 600 232"
+                    fill="none" stroke="var(--brand)" stroke-width="2.5"/>
+              <text x="110" y="78" font-size="11" fill="var(--brand)" font-weight="700">Equity "skew"</text>
+              <!-- currency smile (U-shape) -->
+              <path d="M85 130 C 180 175, 290 205, 335 207 C 390 205, 500 175, 600 130"
+                    fill="none" stroke="var(--good)" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <text x="470" y="120" font-size="11" fill="var(--good)" font-weight="700">Currency "smile"</text>
+              <!-- end labels on x-axis -->
+              <text x="78" y="265" font-size="10" fill="var(--ink-soft)">low strike (crash puts)</text>
+              <text x="600" y="265" text-anchor="end" font-size="10" fill="var(--ink-soft)">high strike</text>
+            </svg>
+            <figcaption>Implied volatility is <em>not</em> flat. Equity options trace a downward <strong>skew</strong> (solid) — pricier crash protection on the low-strike side. Currency options form a symmetric <strong>smile</strong> (dashed). A flat line is what Black–Scholes alone would predict.</figcaption>
+          </figure>
+
+          <h2>3. Why the smile exists: fatter tails and crash insurance</h2>
+
+          <p>The smile isn't a glitch in the data — it's the market quietly correcting the model. There are two intertwined reasons, and both come back to the same idea: <strong>real markets are wilder than the bell curve allows.</strong></p>
+
+          <p><strong>Reason one — fatter tails.</strong> Black–Scholes assumes returns are <span class="dlh-term" data-term="lognormal">lognormal</span>, which means daily percentage moves follow a neat normal bell curve. But reality has <em>fatter tails</em>: extreme moves — crashes and melt-ups — happen far more often than the bell curve predicts. Hull's own research makes this vivid. Looking at a decade of daily exchange-rate moves, a normal model says a move bigger than 3 standard deviations should occur on about 0.27% of days. The real-world figure was <strong>1.34%</strong> — roughly five times as often (adapted from Hull, ch. 19). Four-, five-, and six-sigma moves, which the bell curve says should "essentially never" happen, show up repeatedly. Big surprises are simply more common than the model assumes.</p>
+
+          <p>If extreme outcomes are more likely than Black–Scholes thinks, then options that only pay off in those extremes — the far out-of-the-money <span class="dlh-term" data-term="call">calls</span> and <span class="dlh-term" data-term="put">puts</span> at the wings — are worth more than the model says. A higher price means a higher implied volatility when you back it out. That's the upturned corners of the smile.</p>
+
+          <p><strong>Reason two — people pay up for crash protection.</strong> For stocks, the smile is lopsided into a downward <em>skew</em>: low-strike options (out-of-the-money puts) carry much higher implied vol than high-strike ones. Why the asymmetry? Because investors are scared of crashes specifically. A portfolio manager will gladly overpay for out-of-the-money puts as insurance against a market plunge — that steady demand bids up their price, and therefore their implied vol. Hull notes this skew barely existed before the 1987 crash; afterward it became permanent. Traders call the underlying instinct <strong>"crashophobia"</strong> — the market has never forgotten 1987.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A <strong>volatility skew</strong> is the equity-market version of the smile: implied volatility <em>decreases</em> as strike price increases. Translated: protection against a fall (low-strike puts) is systematically more expensive, per unit of payoff, than a bet on a rise (high-strike calls). The implied distribution of future prices therefore has a <strong>heavier left tail</strong> (crashes) and a thinner right tail than the lognormal bell curve — exactly the shape the skew encodes.
+          </div>
+
+          <p>Step back and notice what just happened. Traders still <em>use</em> Black–Scholes every day — but they feed it a <em>different</em> volatility for each strike, reading the right number off the smile. In effect, the smile is a patch the whole market collectively bolts onto the formula to fix its blind spot about extreme moves. The model's flaw is hiding in plain sight, written into the curve.</p>
+
+          <h2>4. The VIX — distilling fear into a single number</h2>
+
+          <p>If implied volatility is the market's forecast of turbulence, wouldn't it be useful to have <em>one headline number</em> for the whole stock market's expected swing? That's exactly what the VIX is.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            The VIX is the stock market's "storm forecast." Just as a weather service blends thousands of readings into a single "70% chance of storms," the VIX blends the prices of a huge range of S&amp;P 500 options into one number: the market's expected volatility over the next 30 days. When the skies look calm it sits low; when a storm is brewing, it spikes — which is why the press calls it the "fear gauge."
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            The <span class="dlh-term" data-term="vix">VIX</span> is an index, published by the Chicago Board Options Exchange, that distills the implied volatilities of a broad basket of S&amp;P 500 index options into a single figure: the market's expected annualized volatility of the S&amp;P 500 over the coming 30 days. A VIX of 15 means the market expects roughly 15% annualized swings — calm. A VIX of 40+ means the market is pricing in violent moves — panic.
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            In quiet markets the VIX typically drifts in the low-to-mid teens. During the 2008 financial crisis it rocketed past <strong>80</strong>; in the March 2020 COVID crash it again topped 80. The pattern is reliable: the VIX <em>spikes when stocks plunge</em>, because demand for protective puts surges exactly when investors are most frightened. That inverse relationship — stocks down, VIX up — is why traders watch it as a real-time thermometer of fear. Reading a VIX of 12 vs. 35 tells you, at a glance, whether the market is relaxed or bracing for impact.
+          </div>
+
+          <p>One subtlety worth holding onto: the VIX measures expected <em>volatility</em>, not <em>direction</em>. It tells you the market expects big moves — it doesn't say up or down. But because big down-moves are what investors insure against, in practice the VIX climbs almost entirely during sell-offs. Fear, not euphoria, is what moves it.</p>
+
+          <h2>5. Wiggle volatility yourself</h2>
+
+          <p>Volatility is abstract until you feel it push a price. Below is the Black–Scholes calculator again. Leave the other inputs alone and drag the volatility (σ) slider up and down: watch how the call and put prices balloon as σ rises and deflate as it falls. That sensitivity is <span class="dlh-term" data-term="vega">vega</span> — and it's the very thing the smile, the skew, and the VIX are all really about.</p>
+
+          <div id="w-bs"></div>
+
+          <h2>6. The smile is a confession — models are maps, not territory</h2>
+
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            Sit with what the smile really means: it exists <strong>because the standard model is imperfect</strong>. If Black–Scholes were exactly right, every strike would imply the same volatility and the smile would be a flat line. The fact that it bends is the market openly admitting the model misjudges extreme moves. That's a permanent, live reminder that <strong>a model is a map, not the territory</strong> — useful for navigating, dangerous if you mistake it for reality. And volatility itself is <em>volatile</em>: it's calm for months, then explodes. "Selling volatility" — shorting options to pocket the premium — earns small, steady income most of the time and feels like free money… right up until vol spikes and the losses arrive all at once. In February 2018, "<strong>Volmageddon</strong>," the VIX more than doubled in a single day; products built on short-volatility bets lost most of their value almost overnight and some were wiped out entirely. The lesson is brutal and worth tattooing on the inside of your eyelids: strategies that "always work" usually mean you're being paid a little to absorb a rare, catastrophic risk. When it finally hits, it can erase years of gains in hours.
+          </div>
+
+          <p>So treat volatility with the respect it demands. It's the heart of every option's value, the one input no formula can hand you, and the market's reading of it — the smile, the skew, the VIX — is genuinely more honest about risk than the textbook model that tries to assume it away.</p>
+
+          <!-- Recap -->
+          <div class="dlh-recap">
+            <h3>🎒 Recap — what to carry forward</h3>
+            <ul>
+              <li><strong>Two faces of volatility:</strong> <em>historical</em> looks backward (measured from past returns); <em>implied</em> looks forward (backed out of option prices — the market's forecast).</li>
+              <li><strong>The puzzle:</strong> Black–Scholes assumes one volatility per stock, but real option prices at different strikes imply <em>different</em> vols — a curve, not a flat line.</li>
+              <li><strong>The smile/skew</strong> exists because real returns have <em>fatter tails</em> (crashes happen more than the bell curve says) and investors <em>pay up for crash protection</em> (out-of-the-money puts). For equities it's a downward <em>skew</em> — "crashophobia."</li>
+              <li>In effect, the market patches Black–Scholes by feeding it a different volatility per strike, read off the smile.</li>
+              <li><strong>The VIX</strong> distills S&amp;P 500 option prices into one number: expected 30-day volatility — the "fear gauge" that spikes in panics (80+ in 2008 and March 2020).</li>
+              <li><strong>Reality check:</strong> the smile is the model confessing its own imperfection — maps, not territory. Volatility is itself volatile; "selling volatility" earns small steady premiums but can blow up catastrophically (Feb 2018 "Volmageddon").</li>
+            </ul>
+          </div>
+
+          <!-- Self-check -->
+          <div id="dlh-quiz"></div>
+
+          <!-- Module footer (mark complete + notes + prev/next) is injected by app.js -->
+          <div id="dlh-module-foot"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/modules-data.js"></script>
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: "volatility" });
+
+    DLH.widgets.mountBlackScholes("w-bs");
+
+    DLH.quiz.mount("dlh-quiz", [
+      {
+        q: "What is the key difference between historical and implied volatility?",
+        options: [
+          "Historical is for stocks, implied is for bonds",
+          "Historical looks backward (measured from past returns); implied looks forward (backed out of option prices)",
+          "They are two names for exactly the same number",
+          "Implied volatility can only be negative"
+        ],
+        answer: 1,
+        explain: "Historical vol is measured from a stock's past returns; implied vol is reverse-engineered from option prices and reflects the market's forecast of future movement."
+      },
+      {
+        q: "Black–Scholes assumes one volatility per stock. What do real option prices at different strikes actually show?",
+        options: [
+          "Exactly the same implied volatility at every strike, as the model predicts",
+          "Different implied volatilities at different strikes — a curved 'smile' or 'skew'",
+          "Implied volatility of zero everywhere",
+          "That options can't be priced at all"
+        ],
+        answer: 1,
+        explain: "If the model were perfect, implied vol would be flat across strikes; instead it bends into a smile or skew, revealing the model's limits."
+      },
+      {
+        q: "Why does the volatility smile exist?",
+        options: [
+          "Because exchanges add a random fee to option prices",
+          "Because real returns have fatter tails than the bell curve and investors pay up for crash protection",
+          "Because Black–Scholes is mathematically incorrect and never works",
+          "Because volatility is always exactly 20%"
+        ],
+        answer: 1,
+        explain: "Extreme moves happen more often than the lognormal bell curve predicts, and demand for crash insurance (OTM puts) bids up wing-option prices — both raise implied vol away from at-the-money."
+      },
+      {
+        q: "For equity options specifically, the implied-volatility pattern is usually a…",
+        options: [
+          "flat line",
+          "downward 'skew' — higher implied vol at low strikes (crash puts), lower at high strikes",
+          "upward line rising to the right",
+          "perfectly symmetric V centered on the highest strike"
+        ],
+        answer: 1,
+        explain: "Equities show a downward skew because investors overpay for downside crash protection ('crashophobia'), giving low-strike puts higher implied vol."
+      },
+      {
+        q: "What does the VIX measure?",
+        options: [
+          "The exact future return of the S&P 500",
+          "The market's expected 30-day volatility of the S&P 500, distilled from option prices",
+          "The current interest rate set by the Federal Reserve",
+          "The total number of options traded each day"
+        ],
+        answer: 1,
+        explain: "The VIX blends S&P 500 option prices into one figure — expected annualized 30-day volatility — and is known as the market's 'fear gauge.'"
+      },
+      {
+        q: "What is the honest lesson behind 'selling volatility' (shorting options)?",
+        options: [
+          "It is risk-free income with no downside",
+          "It earns small steady premiums but can blow up catastrophically when volatility spikes (e.g. Feb 2018 'Volmageddon')",
+          "It always loses money slowly",
+          "It only works if the VIX is above 80"
+        ],
+        answer: 1,
+        explain: "Short-volatility strategies pay a small steady premium for absorbing a rare, catastrophic risk — when vol spikes, losses can erase years of gains in hours."
+      }
+    ]);
+  </script>
+</body>
+</html>

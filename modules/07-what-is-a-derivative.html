@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What a Derivative Actually Is — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <span class="dlh-eyebrow">Part 2 · Module 7</span>
+          <h1>What a Derivative Actually Is</h1>
+          <p class="dlh-lead">Everything so far has been about <em>owning</em> things — shares, bonds, ETFs. Now the ground shifts. This is the hinge of the whole course: the module where the word "derivative" stops being intimidating jargon and becomes a single, simple idea you can explain to a friend. Once it clicks here, every family of derivatives you meet later is just a variation on this one theme.</p>
+
+          <!-- ====== MAIN CONTENT GOES HERE ====== -->
+
+          <h2>1. The one idea behind the whole word</h2>
+          <p>The word sounds technical, but it's hiding an everyday concept. A derivative <em>derives</em> its value from something else. That's it. The entire field is built on that single sentence.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Think about a movie ticket. The ticket isn't the movie — it's a slip of paper. But its value comes <em>entirely</em> from the film it points to. A ticket to a blockbuster everyone wants to see can be resold for a fortune; a ticket to a flop is worthless. Same paper, wildly different value — and the only thing that changed was the thing the ticket is <em>about</em>. A derivative is that ticket. It's not the asset itself; it's a contract whose worth rides on the price of something else.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A <span class="dlh-term" data-term="derivative">derivative</span> is a financial contract whose value comes from — "derives from" — the price of something else. That "something else" is called the <span class="dlh-term" data-term="underlying">underlying</span>: it might be a stock, a market <span class="dlh-term" data-term="index">index</span>, a barrel of oil, a currency, or even an interest rate. The crucial mental shift is this: <strong>the derivative is not the thing itself.</strong> When you hold a derivative on oil, you don't own any oil. You own an agreement — a bet, a promise, a piece of insurance — <em>about</em> the price of oil.
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            Oil is trading at $80 a barrel. You and a friend sign a simple contract: in three months, she'll pay you the difference if oil rises above $80, and you'll pay her the difference if it falls below. Neither of you ever touches a single drop of oil. No tanker, no barrel, no warehouse. Yet your contract clearly has value, and that value moves up and down with the oil price every single day. You've just built a derivative — a deal whose worth is <em>derived</em> from an underlying you never owned.
+          </div>
+
+          <h2>2. Two things you already understand</h2>
+          <p>You've almost certainly used a derivative-like arrangement in normal life without ever calling it that. Two everyday examples make the idea concrete.</p>
+
+          <div class="dlh-2col">
+            <div class="dlh-card">
+              <span class="dlh-pill b">The deposit</span>
+              <p>You spot a sofa you love. It's in stock today at $1,000, but you can't take delivery for two months. You put down a deposit to <strong>lock today's price</strong>. If sofa prices jump to $1,200 by delivery day, your locked-in deal just became valuable — you pay the old $1,000. If they fall to $900, your locked price stings a little. The deposit's worth depends on what happens to sofa prices later. That's a derivative in plain clothes.</p>
+            </div>
+            <div class="dlh-card">
+              <span class="dlh-pill g">Insurance</span>
+              <p>You pay a small premium each year for home insurance. Most years nothing happens and the premium feels "wasted." But if your house floods, that small payment pays off enormously. You paid a <strong>little</strong> for protection against a <strong>big</strong> loss. The policy's value depends entirely on something else happening — a flood, a fire. Many derivatives work exactly like this kind of protection.</p>
+            </div>
+          </div>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span>
+            Notice the common thread: in both cases, you hold a contract whose value depends on an outside event or price you don't control. You're not buying the sofa or the house — you're buying a claim that <em>responds</em> to them. Hold onto that picture; it's the heart of every derivative.
+          </div>
+
+          <h2>3. Why do these things even exist?</h2>
+          <p>If a derivative is just a bet on a price, you might reasonably ask: who needs this, and why? There are four honest answers. Some are about safety, some are about risk-taking — and being clear-eyed about both is the point of this course.</p>
+
+          <div class="dlh-card">
+            <ul>
+              <li><strong>Transfer and manage risk (hedging).</strong> A business with a risk it doesn't want — say a bakery dreading a spike in wheat prices — can use a derivative to lock its costs and sleep at night. The risk doesn't vanish; it's handed to someone willing to carry it.</li>
+              <li><strong>Price discovery.</strong> When thousands of people trade contracts on the future price of oil or wheat, the prices they agree on become a public signal of what the world collectively expects. Derivatives markets help reveal what things are "worth" tomorrow, today.</li>
+              <li><strong>Leverage.</strong> Derivatives let you control a large position with a small amount of money up front. That can multiply gains — and, just as powerfully, multiply losses. (We'll hammer this point hard at the end.)</li>
+              <li><strong>Access.</strong> Some things are awkward or impossible to own directly. You can't sensibly keep "the price of oil" or "a stock index" in a drawer. Derivatives give you a clean way to take a position on them anyway.</li>
+            </ul>
+          </div>
+
+          <h2>4. Who actually uses them — the three classic players</h2>
+          <p>Walk into any derivatives market and you'll find three kinds of people, each with a different goal. They need each other: one wants <em>less</em> risk, one wants <em>more</em>, and one keeps the whole thing honest.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A <span class="dlh-term" data-term="hedger">hedger</span> uses derivatives to <strong>reduce a risk they already have</strong>. <em>Example:</em> an airline buys contracts that lock in the price of jet fuel, so a sudden oil spike can't wreck its budget.
+          </div>
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A <span class="dlh-term" data-term="speculator">speculator</span> deliberately <strong>takes on risk</strong>, hoping to profit from a price move. <em>Example:</em> a trader who believes oil will rise buys a contract that pays off if it does — accepting a loss if she's wrong.
+          </div>
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            An arbitrageur exploits tiny price differences for near-riskless profit — a practice called <span class="dlh-term" data-term="arbitrage">arbitrage</span>. <em>Example:</em> if the same contract is momentarily cheaper on one exchange than another, they buy low and sell high in the same breath. Their constant hunting is what keeps prices consistent across the market.
+          </div>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span>
+            These roles aren't rival tribes — they're partners in a single machine. The airline (hedger) can only offload its fuel risk because a speculator is willing to take the other side. And the arbitrageur, chasing scraps, quietly ensures everyone gets a fair, consistent price. You met arbitrage in the ETF module keeping prices honest; here it does the same job for derivatives.
+          </div>
+
+          <figure class="dlh-fig">
+            <svg viewBox="0 0 640 240" role="img" aria-label="A hedger handing a risk across a derivative contract to a speculator who accepts it">
+              <!-- Hedger box -->
+              <rect x="24" y="86" width="150" height="74" rx="12" fill="var(--good)" fill-opacity=".16" stroke="var(--good)"/>
+              <text x="99" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">Hedger</text>
+              <text x="99" y="132" text-anchor="middle" font-size="11" fill="var(--ink-soft)">wants LESS risk</text>
+              <text x="99" y="148" text-anchor="middle" font-size="11" fill="var(--ink-soft)">(e.g. an airline)</text>
+
+              <!-- Contract box in the middle -->
+              <rect x="246" y="92" width="148" height="62" rx="12" fill="var(--brand)" fill-opacity=".14" stroke="var(--brand)"/>
+              <text x="320" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Derivative</text>
+              <text x="320" y="137" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">contract</text>
+
+              <!-- Speculator box -->
+              <rect x="466" y="86" width="150" height="74" rx="12" fill="var(--brand)" fill-opacity=".16" stroke="var(--brand)"/>
+              <text x="541" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">Speculator</text>
+              <text x="541" y="132" text-anchor="middle" font-size="11" fill="var(--ink-soft)">accepts MORE risk</text>
+              <text x="541" y="148" text-anchor="middle" font-size="11" fill="var(--ink-soft)">(hopes to profit)</text>
+
+              <!-- Arrow labelled "risk" flowing left to right through the contract -->
+              <line x1="174" y1="123" x2="244" y2="123" stroke="var(--bad)" stroke-width="2.5" marker-end="url(#risk1)"/>
+              <line x1="394" y1="123" x2="464" y2="123" stroke="var(--bad)" stroke-width="2.5" marker-end="url(#risk2)"/>
+              <text x="320" y="74" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--bad)">risk travels this way ➜</text>
+              <text x="209" y="113" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bad)">risk</text>
+              <text x="429" y="113" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bad)">risk</text>
+
+              <!-- caption note -->
+              <text x="320" y="206" text-anchor="middle" font-size="12" fill="var(--ink-soft)">The contract in the middle is the vehicle that carries the risk</text>
+              <text x="320" y="223" text-anchor="middle" font-size="12" fill="var(--ink-soft)">from the person who wants rid of it to the person willing to hold it.</text>
+
+              <defs>
+                <marker id="risk1" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="var(--bad)"/></marker>
+                <marker id="risk2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="var(--bad)"/></marker>
+              </defs>
+            </svg>
+            <figcaption>Risk transfer: a hedger passes an unwanted risk across a derivative contract to a speculator who chooses to carry it, hoping to be paid for the gamble.</figcaption>
+          </figure>
+
+          <h2>5. How a derivative differs from owning a stock or ETF</h2>
+          <p>This is where new investors most often get confused, so let's be blunt about it. Buying an ETF and buying a derivative <em>feel</em> similar — you click a button, a number goes up or down — but underneath they are profoundly different animals.</p>
+
+          <div class="dlh-table-wrap"><table class="dlh-table">
+            <thead><tr><th>&nbsp;</th><th>Owning a stock / ETF</th><th>Holding a derivative</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Do you own the asset?</strong></td><td>Yes — you own a real slice of a company (or basket).</td><td>No — you own a <em>contract</em> about an asset, not the asset itself.</td></tr>
+              <tr><td><strong>Lifespan</strong></td><td>None built in — a share can be held forever.</td><td>Most derivatives <em>expire</em> on a set date; they have a shelf life.</td></tr>
+              <tr><td><strong>Leverage</strong></td><td>Usually none — you pay full price for what you get.</td><td>Often built in — a little money controls a lot of exposure.</td></tr>
+              <tr><td><strong>Can you lose more than you put in?</strong></td><td>No — the worst case is the asset goes to zero.</td><td>With <em>some</em> derivatives, <strong>yes</strong> — losses can exceed your initial outlay.</td></tr>
+              <tr><td><strong>Income</strong></td><td>May pay <span class="dlh-term" data-term="dividend">dividends</span> while you hold.</td><td>No dividends — a contract isn't a shareholding.</td></tr>
+            </tbody>
+          </table></div>
+
+          <p>Two pieces of vocabulary will follow you through the rest of the course. When you stand to profit if a price <em>rises</em>, you are <span class="dlh-term" data-term="long">long</span> that thing. When you profit if a price <em>falls</em>, you are <span class="dlh-term" data-term="short">short</span> it. Every derivative position is, at bottom, some flavor of long or short on an underlying — keep those two words handy.</p>
+
+          <h2>6. A first glimpse of the four families</h2>
+          <p>Almost every derivative you'll ever hear about belongs to one of four families. You don't need the details yet — the next modules unpack each one slowly. For now, just a one-line introduction so the names feel familiar when they arrive.</p>
+
+          <div class="dlh-card">
+            <ul>
+              <li><strong>Forwards.</strong> A <span class="dlh-term" data-term="forward">forward</span> is a private, custom agreement to buy or sell something at a set price on a future date.</li>
+              <li><strong>Futures.</strong> A <span class="dlh-term" data-term="future">future</span> is the same idea as a forward, but standardized and traded on an exchange with safety machinery built in.</li>
+              <li><strong>Options.</strong> An <span class="dlh-term" data-term="option">option</span> gives you the <em>right</em> — but not the obligation — to buy or sell at a set price, like a coupon you can choose to use or ignore.</li>
+              <li><strong>Swaps.</strong> A <span class="dlh-term" data-term="swap">swap</span> is an agreement to exchange one stream of payments for another, such as trading a floating interest rate for a fixed one.</li>
+            </ul>
+          </div>
+
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            Now the part that matters most. Derivatives use <span class="dlh-term" data-term="leverage">leverage</span> — and leverage magnifies losses every bit as much as it magnifies gains. Because you put down only a fraction of the full value, a small move against you can wipe out your stake fast, and with some derivatives you can lose <strong>more than the money you started with</strong>, leaving you owing the difference. These are advanced tools, not a shortcut to quick riches. The entire goal of this course is to help you <em>understand</em> derivatives clearly — how they work, who they're for, and where the danger lives — <strong>not</strong> to push you to rush into trading them. Understanding first; everything else can wait. None of this is financial advice.
+          </div>
+
+          <!-- Recap -->
+          <div class="dlh-recap">
+            <h3>🎒 Recap — what to carry forward</h3>
+            <ul>
+              <li>A <strong>derivative</strong> is a contract whose value <em>derives from</em> the price of something else — the <strong>underlying</strong>. You hold a claim about the asset, never the asset itself.</li>
+              <li>You already grasp the idea: a price-lock deposit and an insurance policy are everyday derivatives whose value depends on what happens later.</li>
+              <li>They exist to <strong>transfer risk</strong> (hedging), aid <strong>price discovery</strong>, provide <strong>leverage</strong>, and give <strong>access</strong> to hard-to-own things.</li>
+              <li>Three players: <strong>hedgers</strong> shed risk, <strong>speculators</strong> take it on for profit, <strong>arbitrageurs</strong> keep prices consistent.</li>
+              <li>Unlike a stock or ETF: you own a contract (not the asset), it usually <strong>expires</strong>, it often has <strong>leverage</strong>, it pays no dividends, and with some you can lose <strong>more than you put in</strong>.</li>
+              <li>The four families ahead: <strong>forwards, futures, options, swaps</strong>. Leverage cuts both ways — understand first, trade never out of haste.</li>
+            </ul>
+          </div>
+
+          <!-- Self-check: a quiz container -->
+          <div id="dlh-quiz"></div>
+
+          <!-- Module footer (mark complete + notes + prev/next) is injected by app.js -->
+          <div id="dlh-module-foot"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/modules-data.js"></script>
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: "what-is-a-derivative" });
+
+    DLH.quiz.mount("dlh-quiz", [
+      {
+        q: "What does it mean that a derivative 'derives' its value?",
+        options: [
+          "Its value is fixed by the government",
+          "Its value comes from the price of something else, called the underlying",
+          "It always pays a guaranteed dividend",
+          "It can never lose value"
+        ],
+        answer: 1,
+        explain: "A derivative is a contract whose worth comes from the price of an underlying asset — you hold a claim about the thing, not the thing itself."
+      },
+      {
+        q: "If you buy a derivative on oil, what do you actually own?",
+        options: [
+          "Several barrels of physical oil",
+          "A share in an oil company",
+          "A contract whose value depends on the price of oil",
+          "A storage tank"
+        ],
+        answer: 2,
+        explain: "You own an agreement about the oil price — never the oil itself; the derivative is the contract, not the asset."
+      },
+      {
+        q: "Which everyday example behaves most like a derivative?",
+        options: [
+          "Paying cash for groceries you take home immediately",
+          "An insurance policy: a small premium that pays off only if something else happens",
+          "Depositing a paycheck into a savings account",
+          "Lending a book to a friend"
+        ],
+        answer: 1,
+        explain: "Insurance is a contract whose value depends entirely on an outside event — exactly how many derivatives behave."
+      },
+      {
+        q: "An airline that buys contracts to lock in its jet-fuel price is acting as a…",
+        options: ["Speculator", "Arbitrageur", "Hedger", "Regulator"],
+        answer: 2,
+        explain: "A hedger uses derivatives to reduce a risk it already has — here, the risk of fuel prices spiking."
+      },
+      {
+        q: "Which player exploits tiny price differences for near-riskless profit and keeps prices consistent?",
+        options: ["The hedger", "The speculator", "The arbitrageur", "The dividend investor"],
+        answer: 2,
+        explain: "Arbitrageurs profit from small price gaps on the same thing, and their hunting keeps prices aligned across the market."
+      },
+      {
+        q: "Compared with owning a stock or ETF, a key danger of some derivatives is that…",
+        options: [
+          "They always expire worthless",
+          "You can lose more than the money you originally put in, because of leverage",
+          "They pay too many dividends",
+          "They can never be sold"
+        ],
+        answer: 1,
+        explain: "Leverage magnifies losses as well as gains, so with some derivatives your losses can exceed your initial stake."
+      }
+    ]);
+  </script>
+</body>
+</html>

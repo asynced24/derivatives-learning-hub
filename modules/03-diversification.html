@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Risk &amp; Diversification — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <span class="dlh-eyebrow">Part 1 · Module 3</span>
+          <h1>Risk &amp; Diversification</h1>
+          <p class="dlh-lead">Some risk you can dodge for free, and some you simply can't. This module shows you the difference — and why spreading your money around is the closest thing investing has to a free lunch.</p>
+
+          <!-- ====== MAIN CONTENT GOES HERE ====== -->
+
+          <h2>Two flavors of risk</h2>
+          <p>In investing, <span class="dlh-term" data-term="risk">risk</span> just means uncertainty about what your money will be worth later. But not all uncertainty is the same. It helps to split it into two kinds, because you can handle them very differently.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span> Imagine you run a single coffee shop on one corner. Some bad things only hit <em>you</em>: your espresso machine breaks, a pipe bursts, your star barista quits. Other bad things hit <em>everyone</em>: the whole town goes into a recession and nobody buys $5 lattes anymore. The first kind you could have softened by owning ten shops across town. The second kind would have caught all ten anyway.</div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span> <strong>Idiosyncratic risk</strong> (also called specific or company risk) is uncertainty tied to one company or asset — a factory fire, a product recall, a CEO scandal, a failed drug trial. It affects that one holding and not the market as a whole. <strong>Systematic risk</strong> (also called market risk) is uncertainty that moves the whole market at once — a recession, a war, a jump in interest rates, a financial crisis. It touches almost everything you could own.</div>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span> The single most useful fact in this module: idiosyncratic risk can be reduced almost to nothing if you own enough different things. Systematic risk cannot — it's the price of admission for investing at all.</div>
+
+          <h2>Diversification: don't put all your eggs in one basket</h2>
+          <p>So how do you get rid of that first kind of risk? You spread out.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span> You've heard "don't put all your eggs in one basket." If you carry one basket and trip, every egg breaks. Carry ten baskets and one tumble costs you a tenth of your eggs. Or picture a fruit stand that sells only peaches: one bad peach harvest and your whole year is ruined. A stand that sells peaches, apples, berries, and melons barely notices a single bad harvest — the other fruit carries the year.</div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span> <span class="dlh-term" data-term="diversification">Diversification</span> is the practice of spreading your money across many different investments so that no single bad outcome can sink you. The whole collection of what you own is called your <span class="dlh-term" data-term="portfolio">portfolio</span>. When one holding stumbles, the others keep standing, so the damage to the whole is small.</div>
+
+          <p>This is also what makes day-to-day price swings — your <span class="dlh-term" data-term="volatility">volatility</span>, the size of the ups and downs — feel calmer. A single company's bad news can swing its stock sharply, but in a basket of hundreds, one bad day is a rounding error.</p>
+
+          <h2>Correlation: do they move together?</h2>
+          <p>Here's the subtle part. Diversification works best when the things you own <em>don't</em> rise and fall at the same time. The word for that relationship is correlation.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span> <span class="dlh-term" data-term="correlation">Correlation</span> describes whether two investments tend to move together. If they usually rise and fall in step, they're highly correlated. If one tends to zig while the other zags, they have low (or negative) correlation. Combining things that <em>don't</em> move in lockstep is what smooths out the overall ride.</div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span> Two shops sit side by side. One sells umbrellas, one sells sunglasses. On rainy days the umbrella shop makes $1,000 and the sunglasses shop makes $200. On sunny days it flips: $200 and $1,000. Owned alone, each shop's revenue lurches between $200 and $1,000 — wildly unpredictable. But own <em>both</em>, and every single day you collect $1,200, rain or shine. Same total earnings, almost none of the bumpiness. That steadiness came purely from pairing two things that move in opposite directions.</div>
+
+          <figure class="dlh-fig">
+            <svg viewBox="0 0 640 300" role="img" aria-label="A jagged volatile line for one stock versus a smoother line for a diversified basket over time.">
+              <!-- axes -->
+              <line x1="50" y1="20" x2="50" y2="250" stroke="var(--line)" stroke-width="2"/>
+              <line x1="50" y1="250" x2="610" y2="250" stroke="var(--line)" stroke-width="2"/>
+              <text x="44" y="135" text-anchor="end" fill="var(--ink-soft)" font-size="13" transform="rotate(-90 44 135)">Value</text>
+              <text x="330" y="278" text-anchor="middle" fill="var(--ink-soft)" font-size="13">Time →</text>
+
+              <!-- single volatile stock: jagged, trends up but wild -->
+              <polyline fill="none" stroke="var(--warn)" stroke-width="2.5"
+                points="50,200 95,130 140,210 185,90 230,180 275,70 320,200 365,60 410,170 455,40 500,160 545,30 590,120"/>
+              <!-- diversified basket: smooth gentle climb -->
+              <polyline fill="none" stroke="var(--good)" stroke-width="3"
+                points="50,210 95,198 140,185 185,172 230,160 275,148 320,135 365,122 410,110 455,98 500,86 545,74 590,62"/>
+
+              <!-- legend -->
+              <rect x="360" y="28" width="14" height="4" fill="var(--warn)"/>
+              <text x="382" y="33" fill="var(--ink-soft)" font-size="13">One stock (jagged)</text>
+              <rect x="360" y="46" width="14" height="4" fill="var(--good)"/>
+              <text x="382" y="51" fill="var(--ink-soft)" font-size="13">Diversified basket (smooth)</text>
+            </svg>
+            <figcaption>Same upward journey, two very different rides. A single stock (amber) whipsaws up and down; a diversified basket (green) climbs with far gentler swings — because one company's bad day gets averaged away by everyone else's good day.</figcaption>
+          </figure>
+
+          <h2>The free lunch — and its limit</h2>
+          <p>Now the payoff, and it's a big one.</p>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span> Diversification reduces idiosyncratic risk <em>without</em> asking you to give up your expected <span class="dlh-term" data-term="return">return</span>. You get a calmer ride for the same long-run reward — which is why economists call it "the only free lunch in investing." Almost everything else in finance is a trade-off; this one genuinely isn't.</div>
+
+          <p>The catch is just as important to say out loud: diversification only erases the <em>idiosyncratic</em> kind of risk. It can shield you from any single company's disaster, but it <strong>cannot</strong> remove systematic, market-wide risk. When the entire market falls in a crash, a well-diversified portfolio falls too. Spreading out protects you from the factory fire, not from the recession.</p>
+
+          <div class="dlh-table-wrap"><table class="dlh-table">
+            <thead><tr><th>Risk type</th><th>What causes it</th><th>Can diversification remove it?</th></tr></thead>
+            <tbody>
+              <tr><td>Idiosyncratic (specific)</td><td>One company: a fire, scandal, recall</td><td><span class="dlh-pill g">Yes — mostly</span></td></tr>
+              <tr><td>Systematic (market)</td><td>Everyone: recession, war, rate shocks</td><td><span class="dlh-pill w">No</span></td></tr>
+            </tbody>
+          </table></div>
+
+          <h2>How ordinary investors diversify cheaply</h2>
+          <p>This might sound like it requires buying fifty stocks by hand. It doesn't. There's a tool built for exactly this.</p>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span> Suppose you have $500 to invest. Buying 500 companies one share at a time would be impossible and absurdly expensive. Instead, a single broad index <span class="dlh-term" data-term="fund">fund</span> (or ETF) bundles hundreds or even thousands of companies into one purchase. Your $500 buys a sliver of the whole market at once — instant diversification for the price of a single trade. If one of those companies collapses tomorrow, it's a tiny fraction of your holding, not your whole nest egg.</div>
+
+          <p>We'll unpack exactly how these funds are built, priced, and bought in <strong>Module 5 (ETFs, In Depth)</strong>. For now, the headline is enough: for an ordinary investor, owning one broad index fund is the simplest, cheapest way to capture nearly all the benefit of diversification.</p>
+
+          <!-- Recap -->
+          <div class="dlh-recap">
+            <h3>🎒 Recap — what to carry forward</h3>
+            <ul>
+              <li><strong>Idiosyncratic risk</strong> is specific to one company (a fire, a scandal); <strong>systematic risk</strong> hits the whole market (a recession).</li>
+              <li><strong>Diversification</strong> means spreading money across many holdings so no single bad outcome can sink you.</li>
+              <li><strong>Correlation</strong> is whether things move together; pairing investments that <em>don't</em> move in lockstep smooths the ride.</li>
+              <li>Diversification cuts idiosyncratic risk <em>without</em> sacrificing expected return — "the only free lunch in investing."</li>
+              <li>But it can't remove systematic risk — a market-wide crash still drags everything down.</li>
+              <li>One broad index fund or ETF delivers wide diversification cheaply, in a single purchase (more in Module 5).</li>
+            </ul>
+          </div>
+
+          <!-- Self-check: a quiz container (and/or flashcards container) -->
+          <div id="dlh-quiz"></div>
+
+          <!-- Module footer (mark complete + notes + prev/next) is injected by app.js -->
+          <div id="dlh-module-foot"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/modules-data.js"></script>
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: "diversification" });
+
+    DLH.quiz.mount("dlh-quiz", [
+      {
+        q: "A single company's factory burns down, hurting only that company's stock. What kind of risk is this?",
+        options: ["Systematic (market) risk", "Idiosyncratic (specific) risk", "Inflation risk", "Liquidity risk"],
+        answer: 1,
+        explain: "A fire at one company affects only that company, which is the definition of idiosyncratic (specific) risk."
+      },
+      {
+        q: "Which kind of risk can diversification mostly remove?",
+        options: ["Systematic (market) risk", "Idiosyncratic (specific) risk", "Both equally", "Neither"],
+        answer: 1,
+        explain: "Spreading across many holdings averages away company-specific shocks, but a market-wide crash still hits everything."
+      },
+      {
+        q: "Two shops — one sells umbrellas, one sells sunglasses — have revenues that move in opposite directions. Owning both gives you:",
+        options: ["More volatile combined revenue", "Steadier combined revenue", "No change at all", "Higher risk than either alone"],
+        answer: 1,
+        explain: "Because the two move opposite each other (low correlation), their combined revenue is far steadier than either shop alone."
+      },
+      {
+        q: "Why is diversification often called 'the only free lunch in investing'?",
+        options: ["It guarantees a profit", "It reduces idiosyncratic risk without giving up expected return", "It removes all possible risk", "It eliminates fees"],
+        answer: 1,
+        explain: "It lowers specific risk for the same long-run expected return — a benefit with no offsetting cost, which is rare in finance."
+      },
+      {
+        q: "What is the cheapest, simplest way for an ordinary investor to get broad diversification?",
+        options: ["Buy hundreds of stocks one at a time", "Buy a single broad index fund or ETF", "Hold only cash", "Buy one favorite stock"],
+        answer: 1,
+        explain: "A single broad index fund or ETF bundles hundreds or thousands of companies into one low-cost purchase."
+      }
+    ]);
+  </script>
+</body>
+</html>

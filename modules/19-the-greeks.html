@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Greeks — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <span class="dlh-eyebrow">Part 4 · Module 19</span>
+          <h1>The Greeks</h1>
+          <p class="dlh-lead">In Module 18 you got a price out of Black–Scholes. But a price is just a snapshot. The Greeks tell you what happens <em>next</em> — how that price reacts when the stock moves, when a day passes, when volatility spikes, when rates shift. They're the dashboard dials of an options position. Learn to read them and you stop being surprised.</p>
+
+          <!-- ====== MAIN CONTENT ====== -->
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Think of driving a car. The price of your <span class="dlh-term" data-term="option">option</span> is just your current speed — one number, right now. But a good driver watches a whole <strong>dashboard</strong>: the speedometer, the rev counter, the fuel gauge, the temperature. Each dial tells you how the car is reacting to one specific thing. The Greeks are exactly that dashboard for an option. Each one — named after a Greek letter — measures how the option's price reacts to one input, holding everything else still. You don't drive by staring at a single number; you drive by reading the dials together.
+          </div>
+
+          <p>There are five main dials, and the rest of this module walks through them one at a time. We'll keep the same running example all the way through — the classic one straight from Hull's Chapter 18.</p>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know — our running example</span>
+            A bank has <strong>sold</strong> (written) a European <span class="dlh-term" data-term="call">call</span> on 100,000 shares. The stock is at <strong>$49</strong>, the strike is <strong>$50</strong>, the risk-free rate is <strong>5%</strong>, volatility is <strong>20%</strong>, and there are <strong>20 weeks</strong> (0.3846 years) to expiry. Black–Scholes prices this option at about <strong>$2.40 per share</strong> — roughly $240,000 in total. The bank actually sold it for $300,000, so it's pocketed a margin — but now it has to <em>hedge</em> the risk. The Greeks are how it does that. (Adapted from Hull, ch. 18.)
+          </div>
+
+          <h2>1. Delta — the speedometer</h2>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            <span class="dlh-term" data-term="delta">Delta</span> is the speedometer: it tells you how fast your option's value moves when the stock moves. If the stock ticks up a dollar, does your option go up a dollar too? A few cents? Delta is the answer.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <strong>Delta</strong> is the change in the option's price for a <strong>$1</strong> move in the underlying stock. It's the slope of the curve relating option price to stock price. A call's delta runs from <strong>0 to +1</strong>; a <span class="dlh-term" data-term="put">put</span>'s runs from <strong>−1 to 0</strong>. A delta of 0.6 means: stock up $1, option up about $0.60.
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            For our running option, Black–Scholes gives a delta of about <strong>0.522</strong> (Hull, Example 18.1). So if the stock climbs from $49 to $50, the option's value rises by roughly <strong>0.522 × $1 ≈ $0.52 per share</strong>. Across all 100,000 shares, that's about $52,000 of price movement for a single dollar in the stock. Delta is the first dial the bank checks every morning.
+          </div>
+
+          <p>There's a lovely bonus reading of delta: it's roughly the <strong>probability the option finishes in-the-money</strong>. A delta of 0.522 whispers "this option has about a 52% chance of being worth exercising at expiry." That's not exact — it's a close cousin of the true probability — but it's a fast, useful gut-check. A deep in-the-money call has a delta near 1 (almost certain to pay off, and it moves dollar-for-dollar with the stock); a far out-of-the-money call has a delta near 0 (barely reacts, probably expires worthless).</p>
+
+          <figure class="dlh-fig">
+            <svg viewBox="0 0 640 240" role="img" aria-label="Delta of a call rising from 0 to 1 as the stock price climbs past the strike">
+              <line x1="50" y1="200" x2="610" y2="200" stroke="var(--ink-faint)" stroke-width="1.5"/>
+              <line x1="50" y1="200" x2="50" y2="30" stroke="var(--ink-faint)" stroke-width="1.5"/>
+              <path d="M50 195 C 200 192, 280 178, 330 115 C 380 52, 460 38, 610 35" fill="none" stroke="var(--brand)" stroke-width="2.5"/>
+              <line x1="330" y1="200" x2="330" y2="30" stroke="var(--good)" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <text x="330" y="218" text-anchor="middle" font-size="11" fill="var(--ink-soft)">strike K</text>
+              <text x="40" y="40" text-anchor="end" font-size="11" fill="var(--ink-soft)">1.0</text>
+              <text x="40" y="200" text-anchor="end" font-size="11" fill="var(--ink-soft)">0.0</text>
+              <text x="600" y="218" text-anchor="end" font-size="11" fill="var(--ink-soft)">stock price →</text>
+              <text x="325" y="22" text-anchor="middle" font-size="12" fill="var(--ink)">Delta of a call: 0 when far OTM, ~0.5 at the strike, →1 when deep ITM</text>
+            </svg>
+            <figcaption>Delta is the slope of the price curve — it climbs from 0 to 1 as the stock rises through the strike.</figcaption>
+          </figure>
+
+          <h2>2. Gamma — the accelerator under the speedometer</h2>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            If delta is your speed, <span class="dlh-term" data-term="gamma">gamma</span> is your <strong>acceleration</strong> — how fast the speedometer needle itself is moving. A car cruising steadily has low gamma; a car flooring it has high gamma, because its speed is changing fast. Gamma tells you how quickly your delta will go stale.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <strong>Gamma</strong> is the rate at which <em>delta</em> changes as the stock moves $1. It's the "delta of the delta." Gamma is <strong>highest right at the strike, near expiry</strong>, and small when the option is deep in- or out-of-the-money. High gamma means your delta is a moving target.
+          </div>
+
+          <p>Why does gamma matter so much? Because delta is the basis of hedging — and if delta is shifting quickly, any hedge you set up goes <strong>stale fast</strong>. With low gamma you can hedge once and relax for a while. With high gamma — say, an at-the-money option a few days before expiry — your delta can swing from 0.4 to 0.7 on a small move, and you're forced to re-hedge constantly to keep up. Gamma is the dial that tells a trader "how much running around will this position make me do?"</p>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            Our option starts at-the-money-ish ($49 stock, $50 strike). That's right in the gamma sweet spot, so its delta is jumpy. In Hull's week-by-week simulation, the delta wanders from 0.522 down to 0.458, back up to 0.596, 0.774, all over the place as the stock bounces between $47 and $57. That jumpiness <em>is</em> gamma in action — and it's exactly why the bank can't just hedge once and walk away.
+          </div>
+
+          <h2>3. Theta — the fuel gauge ticking down</h2>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            <span class="dlh-term" data-term="theta">Theta</span> is the fuel gauge slowly draining even while you're parked. An option is a wasting asset: every day that passes, a little of its value evaporates, simply because there's less time left for things to go your way. Theta measures that daily bleed.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <strong>Theta</strong> is the change in the option's price as <strong>one day</strong> passes, everything else held still. It's the speed of <em>time decay</em>. For an option <strong>buyer</strong>, theta is usually <strong>negative</strong> — value bleeds away and works against you. For an option <strong>seller</strong> (writer), it's usually <strong>positive</strong> — time decay is your friend, because the option you sold is melting in your favour.
+          </div>
+
+          <p>This is the central trade-off of options. When you buy a call you get powerful upside, but you're fighting the clock — theta nibbles at your <span class="dlh-term" data-term="premium">premium</span> every single day. When you sell options you collect that decay, but you take on the open-ended risk of a big move. Theta and gamma are two sides of one coin: the positions with the most punishing time decay (at-the-money, near expiry) are exactly the ones with the highest gamma. You get paid (theta) for taking on the hedging pain (gamma).</p>
+
+          <h2>4. Vega — the suspension's reaction to a bumpy road</h2>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            <span class="dlh-term" data-term="vega">Vega</span> measures how your option reacts to the <strong>bumpiness of the road</strong> — the market's expected <span class="dlh-term" data-term="volatility">volatility</span>. Rougher road ahead (higher volatility) and an option becomes more valuable, because wild swings give it more chance to pay off big while your loss stays capped.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <strong>Vega</strong> is the change in the option's price for a <strong>+1 percentage point</strong> rise in volatility. Owning options makes you <strong>"long vega"</strong>: you gain when volatility rises and lose when it falls. (Strictly, "vega" isn't a real Greek letter — but the name stuck.)
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            Suppose our option has a vega of about <strong>$0.12 per share per 1% of vol</strong>. If the market suddenly gets nervous and <span class="dlh-term" data-term="implied-volatility">implied volatility</span> jumps from 20% to 24% — a +4 point move — the option's value rises by roughly <strong>4 × $0.12 = $0.48 per share</strong>, even if the stock itself hasn't budged. That's pure vega: the price moved because <em>fear</em> moved, not because the stock did. Crucially, the bank that <em>sold</em> this option is short vega — a volatility spike costs it money.
+          </div>
+
+          <h2>5. Rho — the dial you rarely glance at</h2>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <span class="dlh-term" data-term="rho">Rho</span> is the change in the option's price for a <strong>1% change in interest rates</strong>. For most short-dated equity options it's the <strong>smallest</strong> concern of the lot — rates move slowly and don't shift option prices much. It earns a glance, not a stare, except for very long-dated options where the discounting of the strike starts to matter.
+          </div>
+
+          <h2>6. Putting the dials to work — delta hedging</h2>
+
+          <p>Now the payoff. The whole reason the bank computes these Greeks is to <strong>neutralise its risk</strong> — and the workhorse technique is <span class="dlh-term" data-term="delta-hedging">delta hedging</span>.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Imagine you're carrying a tray that tips one way every time the floor tilts. To keep it level, you lean the opposite way by exactly the right amount. Delta hedging is that lean: the bank sold a call (which loses when the stock rises), so it <strong>buys shares</strong> (which gain when the stock rises). Tune the number of shares so the two cancel, and small floor-tilts leave you perfectly balanced.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A position is <strong>delta-neutral</strong> when its total delta is zero — the option's delta and the share position's delta cancel out, so a small move in the stock produces (almost) no change in the position's value. To hedge a short call with delta Δ, the writer holds <strong>Δ shares per option sold</strong>.
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            Our option's delta is 0.522. The bank sold calls on 100,000 shares, so its option position has a delta of −52,200. To cancel that, it <strong>buys 52,200 shares</strong> — a delta of +52,200. Net delta: zero. To fund this it borrows about <strong>$2.56 million</strong> (52,200 × $49) at 5%, costing ~$2,500 of interest in the first week. Now a small wiggle in the stock barely touches the bank's overall value — the share gain offsets the option loss. (Hull, Table 18.2.)
+          </div>
+
+          <p>But here's the catch, and it's the whole reason gamma matters: <strong>delta drifts</strong>. The moment the stock moves, the option's delta changes, the hedge stops being neutral, and the bank must <strong>rebalance</strong> — buy or sell shares to get back to delta-neutral. In Hull's simulation the stock falls to $48.12 in week 1, delta drops to 0.458, and the bank <strong>sells 6,400 shares</strong> to re-balance. Week after week it keeps adjusting: sell some, buy some, chasing the moving delta. This constant re-hedging is called <strong>dynamic hedging</strong>, and it's the opposite of "hedge and forget." Over the full 20 weeks of Hull's example, all that rebalancing leaves a total hedging cost of about <strong>$263,300</strong> in one scenario (option finishes in-the-money) and <strong>$256,600</strong> in another (out of the money) — both reassuringly close to the $240,000 theoretical price. The hedge worked: it turned a wildly uncertain liability into a predictable cost.</p>
+
+          <div class="dlh-table-wrap"><table class="dlh-table">
+            <thead><tr><th>Greek</th><th>Reacts to a change in…</th><th>Dashboard analogy</th><th>Typical sign for a buyer</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Delta</strong></td><td>the stock price (per $1)</td><td>speedometer</td><td>call +, put −</td></tr>
+              <tr><td><strong>Gamma</strong></td><td>delta itself (how fast it shifts)</td><td>acceleration</td><td>+ (highest at the strike, near expiry)</td></tr>
+              <tr><td><strong>Theta</strong></td><td>time (per day)</td><td>fuel draining</td><td>− (decay works against you)</td></tr>
+              <tr><td><strong>Vega</strong></td><td>volatility (per +1%)</td><td>road bumpiness</td><td>+ (long options are long vega)</td></tr>
+              <tr><td><strong>Rho</strong></td><td>interest rates (per +1%)</td><td>rarely-checked gauge</td><td>small</td></tr>
+            </tbody>
+          </table></div>
+
+          <h2>7. Explore the dials yourself</h2>
+
+          <p>Numbers on a page only go so far. Below is the live Greeks explorer. It plots each Greek against the stock price for the option you set up. <strong>Flip between Delta, Gamma, Vega, and Theta</strong> and watch how completely different each curve looks:</p>
+
+          <ul>
+            <li><strong>Delta</strong> climbs smoothly from 0 to 1 as the stock rises through the strike (try the Put toggle — it runs −1 to 0 instead).</li>
+            <li><strong>Gamma</strong> is a single hump, peaking right at the strike — that's the "delta changes fastest here" sweet spot.</li>
+            <li><strong>Vega</strong> is also humped around the strike — that's where extra volatility adds the most value.</li>
+            <li><strong>Theta</strong> dips most steeply at the strike — the at-the-money option bleeds time value fastest.</li>
+          </ul>
+
+          <div id="w-greeks"></div>
+
+          <p>Now shrink the <strong>time-to-expiry</strong> and watch the gamma and theta curves grow taller and sharper around the strike. That's the lesson of Sections 2 and 3 made visible: near expiry, an at-the-money option is a wild ride — huge gamma, brutal theta.</p>
+
+          <h2>8. The dials lie when the model lies</h2>
+
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            The Greeks are powerful, but be honest about their limits. <strong>First:</strong> delta hedging needs <em>continual</em> rebalancing, and every trade costs money — commissions, the <span class="dlh-term" data-term="spread">bid-ask spread</span>, slippage. In theory you'd re-hedge continuously; in reality you can't, so a perfect hedge is impossible and there's always some leftover risk. <strong>Second:</strong> gamma can hurt you badly in fast, jumpy markets. If the stock <em>gaps</em> — leaps from $50 to $60 overnight on bad news — your delta hedge, calibrated for small moves, simply can't keep up, and the losses are real. <strong>Third, and most sobering:</strong> when <em>everyone</em> hedges the same way at once, the hedging itself moves the market. In the 1987 crash, automated "portfolio insurance" forced mass selling as prices fell, which pushed prices down further, which triggered more selling — a feedback loop that turned a bad day into a 22% one-day collapse. And underneath it all: <strong>every Greek comes from a model.</strong> Delta, gamma, vega — they're all Black–Scholes outputs. If the model's assumptions are wrong (and Module 18 showed they are), then the dials on your dashboard are wrong too. A confident number from a flawed model is more dangerous than no number at all.
+          </div>
+
+          <!-- Recap -->
+          <div class="dlh-recap">
+            <h3>🎒 Recap — what to carry forward</h3>
+            <ul>
+              <li><strong>The Greeks are a dashboard:</strong> each measures how an option's price reacts to one thing.</li>
+              <li><strong>Delta</strong> = price change per $1 stock move (≈0.522 in our example) and doubles as a rough probability of finishing in-the-money. Call: 0→1; put: −1→0.</li>
+              <li><strong>Gamma</strong> = how fast delta itself changes — biggest at the strike near expiry. High gamma means hedges go stale fast.</li>
+              <li><strong>Theta</strong> = daily time decay — negative for buyers (works against you), positive for sellers.</li>
+              <li><strong>Vega</strong> = sensitivity to volatility (per +1%). Long options are long vega — they gain when vol rises.</li>
+              <li><strong>Rho</strong> = sensitivity to interest rates — usually the smallest concern.</li>
+              <li><strong>Delta hedging:</strong> a writer holds Δ shares per option to cancel small moves, then <strong>rebalances</strong> constantly because delta drifts (gamma) — that's dynamic hedging. Hull's example costs ~$263k vs a $240k theoretical price.</li>
+              <li><strong>Reality:</strong> rebalancing costs money, gamma bites in fast markets, mass hedging worsened 1987, and every Greek is only as good as the model behind it.</li>
+            </ul>
+          </div>
+
+          <!-- Self-check: quiz -->
+          <div id="dlh-quiz"></div>
+
+          <!-- Module footer (mark complete + notes + prev/next) is injected by app.js -->
+          <div id="dlh-module-foot"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/modules-data.js"></script>
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: "the-greeks" });
+
+    DLH.widgets.mountGreeks("w-greeks");
+
+    DLH.quiz.mount("dlh-quiz", [
+      {
+        q: "What does DELTA measure?",
+        options: [
+          "How much the option price changes for a $1 move in the stock",
+          "How much value the option loses each day",
+          "The option's sensitivity to interest rates",
+          "How fast volatility is changing"
+        ],
+        answer: 0,
+        explain: "Delta is the change in the option's price per $1 move in the underlying stock — the slope of the price curve."
+      },
+      {
+        q: "Our running option has a delta of about 0.522. Beyond price sensitivity, this number is also a rough guide to…",
+        options: [
+          "the option's premium in dollars",
+          "the probability the option finishes in-the-money (~52%)",
+          "the number of days until expiry",
+          "the interest rate used to price it"
+        ],
+        answer: 1,
+        explain: "Delta doubles as an approximate probability of finishing in-the-money, so 0.522 suggests roughly a 52% chance."
+      },
+      {
+        q: "Why does high GAMMA matter to someone hedging an option?",
+        options: [
+          "It means the option pays no dividends",
+          "It means delta changes quickly, so the hedge goes stale fast and must be rebalanced often",
+          "It guarantees a profit",
+          "It removes all interest-rate risk"
+        ],
+        answer: 1,
+        explain: "Gamma is the rate delta changes; high gamma means delta shifts fast, forcing constant rebalancing to stay hedged."
+      },
+      {
+        q: "For someone who BUYS (is long) an option, theta is usually…",
+        options: [
+          "positive — time decay helps them",
+          "negative — value bleeds away each day, working against them",
+          "always exactly zero",
+          "the same as delta"
+        ],
+        answer: 1,
+        explain: "Theta is time decay; for a buyer it's typically negative, eroding the premium each day, while a seller benefits from it."
+      },
+      {
+        q: "Volatility suddenly spikes but the stock price doesn't move. Which Greek explains why a long option gains value?",
+        options: [
+          "Rho",
+          "Delta",
+          "Vega",
+          "Gamma"
+        ],
+        answer: 2,
+        explain: "Vega is sensitivity to volatility; long options are 'long vega' and rise in value when volatility increases, independent of the stock."
+      },
+      {
+        q: "Why must a delta-hedging dealer REBALANCE constantly rather than hedge once and walk away?",
+        options: [
+          "Because interest rates change every second",
+          "Because delta drifts as the stock moves (gamma), so the hedge keeps going stale — this is dynamic hedging",
+          "Because options never expire",
+          "Because the strike price keeps changing"
+        ],
+        answer: 1,
+        explain: "Delta isn't constant: as the stock moves, delta drifts (gamma), so the dealer must repeatedly buy or sell shares to stay delta-neutral — dynamic hedging."
+      }
+    ]);
+  </script>
+</body>
+</html>

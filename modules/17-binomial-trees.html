@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing Options I — Binomial Trees — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <span class="dlh-eyebrow">Part 4 · Module 17</span>
+          <h1>Pricing Options I — Binomial Trees</h1>
+          <p class="dlh-lead">You already know what an option <em>is</em>. Now comes the big question every trader eventually asks: what is it actually <strong>worth</strong>? This module gives you your first real pricing method — the binomial tree — built on one beautifully simple idea and one almost magical shortcut.</p>
+
+          <!-- ====== MAIN CONTENT GOES HERE ====== -->
+
+          <p>So far we've talked about options as a right you pay a "premium" for, and waved a hand at where that premium comes from. Time to stop waving. This is the first method in the whole course that takes an option and produces an honest dollar value for it — and remarkably, the logic fits on the back of an envelope. Everything rests on a deliberate, almost cartoonish simplification.</p>
+
+          <h2>1. The set-up: just two outcomes</h2>
+          <p>Real stock prices wander all over the place. To get started, we pretend they can't.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Imagine a single coin flip decides the next three months of a stock. Heads, it ticks <em>up</em> to one price; tails, it ticks <em>down</em> to another. That's it — two doors, nothing in between. It sounds absurdly crude, and it is. But it's crude on purpose: with only two possible futures, the math becomes so clean that we can price an option exactly, by hand. Once you trust the answer for one flip, you chain many tiny flips together and the cartoon starts to look like a real, jittery stock price.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A <span class="dlh-term" data-term="binomial-tree">binomial tree</span> models the price of the <span class="dlh-term" data-term="underlying">underlying</span> over a short step of time as having only two possible moves: <strong>up</strong> to <em>S·u</em> (where <em>u</em> &gt; 1) or <strong>down</strong> to <em>S·d</em> (where <em>d</em> &lt; 1). "Binomial" just means "two outcomes." For each ending price we know exactly what the <span class="dlh-term" data-term="option">option</span> pays, so the tree turns a fuzzy future into two tidy numbers.
+          </div>
+
+          <p>Here are the numbers we'll use all module, straight from Hull's textbook (adapted from Hull, ch. 12). A stock sits at <strong>$20</strong> today. Over the next <strong>3 months</strong> it will move to either <strong>$22</strong> (up) or <strong>$18</strong> (down). We want to price a European call to buy the stock for a <span class="dlh-term" data-term="strike">strike</span> of <strong>$21</strong>. The <span class="dlh-term" data-term="risk-neutral">risk-free</span> rate is 12% a year.</p>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span>
+            The two payoffs follow instantly. If the stock ends at <strong>$22</strong>, a $21 call lets you buy at $21 something worth $22 — worth <strong>$1</strong>. If the stock ends at <strong>$18</strong>, the right to buy at $21 is useless — worth <strong>$0</strong>. So the call pays $1 in the up world and $0 in the down world. The whole job now is: what's that worth <em>today</em>?
+          </div>
+
+          <figure class="dlh-fig">
+            <svg viewBox="0 0 640 240" role="img" aria-label="One-step binomial tree: stock at $20 moves to $22 (option $1) or $18 (option $0)">
+              <line x1="120" y1="120" x2="430" y2="55" stroke="var(--good)" stroke-width="2"/>
+              <line x1="120" y1="120" x2="430" y2="185" stroke="var(--brand)" stroke-width="2"/>
+              <circle cx="120" cy="120" r="34" fill="var(--card)" stroke="var(--ink-faint)" stroke-width="2"/>
+              <text x="120" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$20</text>
+              <text x="120" y="132" text-anchor="middle" font-size="11" fill="var(--ink-soft)">f = ?</text>
+              <circle cx="470" cy="55" r="34" fill="var(--card)" stroke="var(--good)" stroke-width="2"/>
+              <text x="470" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$22</text>
+              <text x="470" y="67" text-anchor="middle" font-size="11" fill="var(--good)">call = $1</text>
+              <circle cx="470" cy="185" r="34" fill="var(--card)" stroke="var(--brand)" stroke-width="2"/>
+              <text x="470" y="181" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$18</text>
+              <text x="470" y="197" text-anchor="middle" font-size="11" fill="var(--brand)">call = $0</text>
+              <text x="280" y="70" text-anchor="middle" font-size="11" fill="var(--ink-soft)">up (u = 1.1)</text>
+              <text x="280" y="175" text-anchor="middle" font-size="11" fill="var(--ink-soft)">down (d = 0.9)</text>
+            </svg>
+            <figcaption>One step. The stock at $20 goes to $22 or $18; the $21 call is worth $1 or $0. What's <em>f</em>, the call's value today?</figcaption>
+          </figure>
+
+          <h2>2. The replicating-portfolio trick</h2>
+          <p>Here's the clever move that unlocks everything. Instead of guessing the option's value, we <em>build a copy of it</em> out of things we already know how to price — shares and a loan.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Suppose a mystery vending machine spits out exactly $1 if a coin lands heads and $0 if tails. You don't know its price. But say you can assemble a little kit of ordinary parts — a few shares, a bit of borrowed cash — that <em>also</em> pays $1 on heads and $0 on tails, in every case. Then the machine and your kit are economic twins: they deliver identical cash in every possible future. Two things that always pay the same must cost the same — otherwise you could buy the cheap one, sell the dear one, and pocket free money. So the price of the kit <em>is</em> the price of the machine.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A <span class="dlh-term" data-term="replicating-portfolio">replicating portfolio</span> is a mix of the underlying stock and cash (borrowing or lending) engineered to pay <strong>exactly</strong> what the option pays in <em>every</em> outcome. Because it copies the option's payoffs perfectly, the principle of <span class="dlh-term" data-term="no-arbitrage">no-arbitrage</span> forces it to cost the same as the option. The number of shares you hold to pull this off is called <span class="dlh-term" data-term="delta">delta</span> (Δ) — the ratio of how much the option's value changes to how much the stock's value changes between the two outcomes.
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            Let's build the copy. Buy <strong>Δ shares</strong> and short one call. We choose Δ so the portfolio is worth the <em>same</em> whether the stock goes up or down — that's what makes it riskless.
+            <p><strong>Up world:</strong> shares worth 22·Δ, minus the $1 we owe on the call → <code>22Δ − 1</code>.<br>
+            <strong>Down world:</strong> shares worth 18·Δ, minus $0 → <code>18Δ</code>.</p>
+            <p>Set them equal: <code>22Δ − 1 = 18Δ</code> → <code>4Δ = 1</code> → <strong>Δ = 0.25</strong>. With a quarter-share per option, the portfolio is worth <strong>$4.50</strong> in <em>both</em> worlds (22·0.25 − 1 = 4.5, and 18·0.25 = 4.5). It has become risk-free.</p>
+            <p>A risk-free payoff must be worth its present value today, discounted at the risk-free rate: <code>4.5 × e<sup>−0.12 × 3/12</sup> = $4.367</code>.</p>
+            <p>But that same portfolio today costs <code>20·0.25 − f = 5 − f</code> (a quarter-share at $20, minus the unknown call price <em>f</em> we received for shorting it). Setting cost equal to value: <code>5 − f = 4.367</code> → <strong>f = $0.633</strong>.</p>
+            <p>So the call is worth <strong>$0.633</strong>. Notice what we never used: any opinion about whether the stock will <em>actually</em> rise or fall. The price fell out of pure copying.</p>
+          </div>
+
+          <h2>3. Risk-neutral valuation: the slick shortcut</h2>
+          <p>Building a portfolio every time is fine, but there's a faster route to the exact same number — and it reveals something deep about how derivatives are priced.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <span class="dlh-term" data-term="risk-neutral">Risk-neutral valuation</span> says: pretend you live in a make-believe world where investors don't care about risk, so every asset is expected to grow at just the risk-free rate. In that world define a special number
+            <p style="text-align:center;font-weight:700;margin:.6rem 0">p = (e<sup>rΔt</sup> − d) / (u − d)</p>
+            and treat <em>p</em> as the "probability" of an up-move. Then the option's value is simply its expected payoff under <em>p</em>, discounted back at the risk-free rate:
+            <p style="text-align:center;font-weight:700;margin:.6rem 0">value = e<sup>−rΔt</sup> × [ p × payoff<sub>up</sub> + (1 − p) × payoff<sub>down</sub> ]</p>
+            Every symbol in words: <em>r</em> is the risk-free rate, <em>Δt</em> is the length of the step in years, <em>u</em> and <em>d</em> are the up and down multipliers, and <em>e</em> is just the button on your calculator for continuous growth. Crank the numbers and you get a price.
+          </div>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know — the surprising part</span>
+            The <strong>real-world odds never enter the formula.</strong> Whether the stock has a 90% chance of rising or a 10% chance, the option price is identical. That feels wrong — surely a stock more likely to soar makes its call more valuable? But no: those real odds are already baked into the stock's <em>current</em> price, and since we price the option <em>relative to</em> the stock, counting them again would be double-counting. Hull calls this almost miraculous, because it means we can price the option without knowing anything about investors' appetite for risk.
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example — same numbers, the shortcut</span>
+            For Hull's tree, <em>u</em> = 1.1, <em>d</em> = 0.9, <em>r</em> = 0.12, Δt = 0.25.
+            <p><strong>Step 1 — find p:</strong> <code>p = (e<sup>0.12×0.25</sup> − 0.9) / (1.1 − 0.9) = (1.0305 − 0.9) / 0.2 = 0.6523</code>.</p>
+            <p><strong>Step 2 — expected payoff:</strong> the call pays $1 up, $0 down, so <code>0.6523 × 1 + 0.3477 × 0 = 0.6523</code>.</p>
+            <p><strong>Step 3 — discount it:</strong> <code>0.6523 × e<sup>−0.12×0.25</sup> = $0.633</code>.</p>
+            <p>Exactly the <strong>$0.633</strong> the replicating portfolio gave us — but with no portfolio to build. The two methods are two faces of the same no-arbitrage coin, and they will always agree.</p>
+          </div>
+
+          <h2>4. Build your own trees</h2>
+          <p>You've now seen the whole engine on one step. The widget below lets you run it for real — pick a call or put, set the stock price, strike, expiry, rate and volatility, and watch it build the tree and work backwards to a price. (It derives <em>u</em> and <em>d</em> from the volatility you give it, which is how trees are built in practice.)</p>
+
+          <div id="w-binomial"></div>
+
+          <p>Start with 1 step to match the hand-calc above, then read on to see why more steps matter.</p>
+
+          <h2>5. Two steps and beyond</h2>
+          <p>One flip is a toy. The power of the method is that you can <strong>chain</strong> flips together.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Think of a plinko board. One row of pegs gives a coin only two landing spots — crude. Add a second row and there are three spots; add dozens of rows and the coin can land almost anywhere, tracing a smooth, bell-shaped spread. A binomial tree is the same: split the option's life into many short steps, each a tiny up-or-down flip, and the jagged two-outcome cartoon blurs into a realistic cloud of possible final prices.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A multi-step tree prices an option by <strong>working backwards</strong>. Start at the final step, where every ending price has a known payoff. Then apply the same risk-neutral formula at <em>each</em> node to fold two future values into one present value — node by node, step by step — until you reach today. The procedure is identical to the one-step case; you just repeat it. As the number of steps grows, the price <strong>converges</strong> to the famous <span class="dlh-term" data-term="black-scholes">Black–Scholes</span> value (the continuous-time formula you'll meet in Module 18).
+          </div>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Try it</span>
+            In the widget, hold every input fixed and step through <strong>1 → 2 → 3</strong> steps. Watch the price wobble and then settle. That settling <em>is</em> convergence: each extra step refines the cloud of outcomes, and the answer homes in on the Black–Scholes price. More steps, finer picture.
+          </div>
+
+          <h2>6. Reality check — it's only a model</h2>
+          <p>The binomial tree is genuinely beautiful, and it's used in real trading desks every day. But never mistake the map for the territory.</p>
+
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            A tree is <strong>only as good as its inputs</strong> — and the most fragile input by far is <span class="dlh-term" data-term="volatility">volatility</span>, because it secretly sets <em>u</em> and <em>d</em> (how big the up and down jumps are). Feed in the wrong volatility and every price the tree produces is wrong, no matter how many steps you use. Real stock prices also don't actually jump to just two values — they move continuously, gap on news, and have fatter tails than the model assumes. And cranking the step count to a thousand buys you precision, not truth: <strong>more steps ≠ more correct</strong> if the underlying assumptions are off. This is a pricing <em>tool</em>, not a crystal ball, and nothing here is financial advice.
+          </div>
+
+          <!-- Recap -->
+          <div class="dlh-recap">
+            <h3>🎒 Recap — what to carry forward</h3>
+            <ul>
+              <li>A <strong>binomial tree</strong> simplifies a step of time into just two outcomes — up to <em>S·u</em> or down to <em>S·d</em> — which makes an option exactly priceable by hand.</li>
+              <li>The <strong>replicating-portfolio</strong> trick builds a mix of shares (Δ of them) and borrowing that copies the option's payoff in every outcome; by <strong>no-arbitrage</strong> it must cost what the option costs.</li>
+              <li><strong>Risk-neutral valuation</strong> is the shortcut: define <em>p</em> = (e<sup>rΔt</sup> − d)/(u − d), then value = e<sup>−rΔt</sup> × [p·payoff<sub>up</sub> + (1−p)·payoff<sub>down</sub>].</li>
+              <li>The <strong>real-world odds of up vs. down never enter</strong> the price — they're already inside the stock's current price. Surprising but true.</li>
+              <li>Hull's one-step example: a $21 call on a $20 stock that moves to $22 or $18, r = 12% → <strong>$0.633</strong>, the same both ways.</li>
+              <li>Chain many steps and the price <strong>converges to Black–Scholes</strong> (Module 18). Crank the widget's steps and watch it settle.</li>
+              <li><strong>It's a model:</strong> garbage in (especially wrong volatility) = garbage out, real prices don't jump to two values, and more steps ≠ more truth.</li>
+            </ul>
+          </div>
+
+          <!-- Self-check: a quiz container -->
+          <div id="dlh-quiz"></div>
+
+          <!-- Module footer (mark complete + notes + prev/next) is injected by app.js -->
+          <div id="dlh-module-foot"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/modules-data.js"></script>
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: "binomial-trees" });
+
+    DLH.widgets.mountBinomial("w-binomial");
+
+    DLH.quiz.mount("dlh-quiz", [
+      {
+        q: "What makes a one-step binomial model 'binomial'?",
+        options: [
+          "It uses two different interest rates",
+          "The stock can move to only two possible prices: up or down",
+          "It prices both a call and a put at once",
+          "It requires exactly two time steps"
+        ],
+        answer: 1,
+        explain: "'Binomial' means two outcomes — over the step the stock can go only up to S·u or down to S·d, nothing in between."
+      },
+      {
+        q: "In the replicating-portfolio argument, why must the portfolio cost the same as the option?",
+        options: [
+          "Because the stock and option always move together",
+          "Because it pays exactly the same as the option in every outcome, so no-arbitrage forces equal prices",
+          "Because both are discounted at the risk-free rate",
+          "Because the option's premium is fixed by the exchange"
+        ],
+        answer: 1,
+        explain: "Two things that deliver identical cash in every future must cost the same, or you could arbitrage the difference — that's the no-arbitrage core."
+      },
+      {
+        q: "In Hull's example, a portfolio of 0.25 shares short one call is worth $4.50 in both the up and down world. What is special about that?",
+        options: [
+          "It earns more than the risk-free rate",
+          "It is riskless, so it must earn exactly the risk-free rate",
+          "It proves the stock will rise",
+          "It means the option is worthless"
+        ],
+        answer: 1,
+        explain: "A payoff that's identical in every outcome carries no risk, so by no-arbitrage it must grow at the risk-free rate — which pins down the option price."
+      },
+      {
+        q: "The risk-neutral probability is p = (e^(rΔt) − d) / (u − d). Once you have p, how do you get the option's value?",
+        options: [
+          "Multiply p by the strike price",
+          "Take the expected payoff using p and (1−p), then discount it at the risk-free rate",
+          "Average the up and down stock prices",
+          "Subtract the premium from the strike"
+        ],
+        answer: 1,
+        explain: "Value = e^(−rΔt) × [p·payoff_up + (1−p)·payoff_down] — the expected payoff in the risk-neutral world, discounted back at the risk-free rate."
+      },
+      {
+        q: "Why don't the REAL-world odds of the stock rising or falling appear in the option price?",
+        options: [
+          "Because they are too hard to estimate",
+          "Because they are already reflected in the stock's current price, so counting them again would double-count",
+          "Because options always have a 50/50 chance",
+          "Because the risk-free rate cancels them out"
+        ],
+        answer: 1,
+        explain: "We price the option relative to the stock, and the stock's price already embeds the real probabilities — so they must not be added a second time."
+      },
+      {
+        q: "As you increase the number of steps in a binomial tree (inputs unchanged), what happens — and what's the catch?",
+        options: [
+          "The price diverges; trees never settle",
+          "The price converges toward the Black–Scholes value, but accuracy still depends on correct inputs like volatility",
+          "The price always rises with more steps",
+          "More steps guarantee the true market price"
+        ],
+        answer: 1,
+        explain: "More steps refine the model and converge to Black–Scholes, but a tree is only as good as its inputs — wrong volatility means a wrong price no matter the step count."
+      }
+    ]);
+  </script>
+</body>
+</html>

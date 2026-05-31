@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Credit Risk & the 2008 Crisis — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <span class="dlh-eyebrow">Part 4 · Module 23</span>
+          <h1>Credit Risk &amp; the 2008 Crisis</h1>
+          <p class="dlh-lead">Every derivative in this course exists to move risk from someone who doesn't want it to someone who does. This module is about the most consequential example of that idea going wrong. You'll learn what credit risk is, how a swap can insure against it, how thousands of mortgages get sliced into "safe" and "risky" pieces — and how those exact tools, in good times, quietly concentrated the very risk they were supposed to spread, until 2008 happened.</p>
+
+          <!-- ====== MAIN CONTENT ====== -->
+
+          <h2>1. Credit risk — the chance you don't get paid back</h2>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            You lend a friend $100 and they promise $110 next month. Two things can go wrong. They might pay late — annoying, but you still get your money. Or they might lose their job and pay you <em>nothing</em>. That second possibility is the one that keeps lenders awake at night. It's not about prices wobbling; it's about the other person simply not being able to honour the promise.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <span class="dlh-term" data-term="credit-risk">Credit risk</span> is the risk that a borrower fails to make a promised payment — they <strong>default</strong>. It has two ingredients. The <strong>default probability</strong> is how likely the borrower is to fail (per year, or over the life of the loan). The <span class="dlh-term" data-term="recovery-rate">recovery rate</span> is how much of your money you claw back <em>after</em> a default — when a company goes bankrupt, its assets get sold and creditors are paid as far as the money stretches. Recovery is quoted as a percentage of face value: a 40% recovery rate means a defaulted $100 bond is worth about $40 afterward.
+          </div>
+
+          <p>How does anyone gauge default probability without guessing? The market outsources it to <strong>credit ratings</strong>. Agencies like Moody's, S&amp;P, and Fitch grade borrowers from <strong>AAA</strong> (almost no chance of default) down through AA, A, BBB, and into "junk" territory (BB, B, CCC and below). Anything BBB-/Baa and above is called <em>investment grade</em>; below that is <em>speculative</em>, or junk. Think of it as the borrower's report card.</p>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            Hull's historical data (ch. 23) puts real numbers on the report card. A bond rated <strong>Aaa</strong> has roughly a <strong>0.5%</strong> chance of defaulting within seven years; a <strong>Baa</strong> bond about <strong>4.9%</strong>; a <strong>B</strong>-rated (junk) bond a staggering <strong>34%</strong> (adapted from Hull, ch. 23). And recovery rates aren't fixed either — averaging around 50% for senior secured bonds but as low as 25% for the most junior. Worse, recovery and default move <em>against</em> you together: in a bad year, more borrowers default <strong>and</strong> the assets they leave behind are worth less, so recovery drops too. A bad year is doubly bad.
+          </div>
+
+          <h2>2. Credit default swaps — insurance on a borrower</h2>
+
+          <p>Once you can measure credit risk, the natural next step is to <em>trade</em> it. That's exactly what a credit default swap does.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            It's fire insurance on someone else's house. You pay a small premium every year. If the house burns down, the insurer writes you a big cheque. If it never burns, you've simply paid the premiums and that's that. A <span class="dlh-term" data-term="cds">credit default swap</span> is the same deal, but the "fire" is a company or borrower defaulting on its debt.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A <span class="dlh-term" data-term="cds">credit default swap (CDS)</span> is a contract between two parties on whether some borrower (the "reference entity") will default. The <strong>protection buyer</strong> pays a regular premium — the CDS spread, quoted in basis points per year. The <strong>protection seller</strong> collects those premiums and, if the borrower defaults, pays the buyer the loss (roughly face value minus recovery). It's a private over-the-counter (<span class="dlh-term" data-term="otc">OTC</span>) deal, so each side carries <span class="dlh-term" data-term="counterparty-risk">counterparty risk</span> — the chance the <em>other side</em> can't honour <em>its</em> promise.
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            You own <strong>$10 million</strong> of a company's bonds and you're nervous. You buy 5-year CDS protection at a spread of <strong>150 basis points</strong> (1.5%) per year. That costs you <strong>$150,000 a year</strong>. If the company sails through, you've spent $750,000 over five years for peace of mind — the cost of a hedge. But if it defaults with a 40% recovery, the seller pays you the 60% you lost: about <strong>$6 million</strong>. You were made whole. Notice the shape of the seller's bargain, though: they pocket a thin, steady premium for years, in exchange for the risk of one enormous payout. That's <strong>tail risk</strong> — small, frequent gains hiding a rare, catastrophic loss.
+          </div>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span>
+            CDS are genuinely useful: a bank can lend to a client and buy CDS to offload the default risk, or an investor can hedge a bond portfolio. But you can also buy CDS on a borrower you <em>don't</em> lend to — a pure bet that they'll fail. By 2007 the total value of CDS outstanding was many times the value of the bonds they referenced. The insurance market had grown far larger than the thing being insured.
+          </div>
+
+          <h2>3. Securitization → CDOs → tranches</h2>
+
+          <p>CDS move the risk of <em>one</em> borrower. The bigger machine of the 2000s moved the risk of <em>thousands</em> at once — by bundling loans and re-cutting them into pieces of different safety. To see how, follow a waterfall.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Picture a tower of buckets under a waterfall. Money from thousands of mortgages pours in at the top. The <strong>top bucket fills first</strong> and only overflows into the next once it's full; the <strong>bottom bucket gets whatever trickles down last</strong>. Now flip it for losses: if the stream runs dry, the <strong>bottom bucket goes empty first</strong> and the top bucket only suffers if things get truly catastrophic. The top bucket is the safe slice; the bottom is the risky one. Those buckets are called tranches.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <span class="dlh-term" data-term="securitization">Securitization</span> is bundling many income-producing loans (mortgages, car loans, credit-card debt) into one portfolio and selling claims on its cash flows as new securities. A <span class="dlh-term" data-term="cdo">collateralized debt obligation (CDO)</span> is such a structure carved into <span class="dlh-term" data-term="tranche">tranches</span> — slices with a strict pecking order. The <strong>senior tranche</strong> is paid first and loses last (so it's rated AAA). The <strong>mezzanine tranche</strong> sits in the middle (often BBB). The <strong>equity tranche</strong> is paid last and absorbs the first losses (usually unrated). Higher tranches accept a lower return in exchange for safety; the equity tranche is promised a fat return precisely because it's first in the firing line.
+          </div>
+
+          <figure class="dlh-fig">
+            <svg viewBox="0 0 640 250" role="img" aria-label="A waterfall diagram showing mortgage cash flows filling a senior, mezzanine, then equity tranche from top to bottom">
+              <text x="320" y="20" text-anchor="middle" font-size="12" fill="var(--ink)">Cash flows in at the top → losses hit from the bottom</text>
+              <!-- arrow in -->
+              <line x1="60" y1="40" x2="60" y2="210" stroke="var(--brand)" stroke-width="2" stroke-dasharray="5 4"/>
+              <text x="60" y="36" text-anchor="middle" font-size="10" fill="var(--ink-soft)">cash in</text>
+              <!-- senior -->
+              <rect x="120" y="40" width="400" height="50" rx="6" fill="var(--good)" fill-opacity=".18" stroke="var(--good)" stroke-width="1.5"/>
+              <text x="320" y="62" text-anchor="middle" font-size="12" fill="var(--ink)">SENIOR tranche — paid first, AAA-rated (e.g. 80%)</text>
+              <text x="320" y="80" text-anchor="middle" font-size="10" fill="var(--ink-soft)">lowest return · loses last</text>
+              <!-- mezzanine -->
+              <rect x="120" y="100" width="400" height="50" rx="6" fill="var(--brand)" fill-opacity=".18" stroke="var(--brand)" stroke-width="1.5"/>
+              <text x="320" y="122" text-anchor="middle" font-size="12" fill="var(--ink)">MEZZANINE tranche — middle, BBB-rated (e.g. 15%)</text>
+              <text x="320" y="140" text-anchor="middle" font-size="10" fill="var(--ink-soft)">medium return · loses second</text>
+              <!-- equity -->
+              <rect x="120" y="160" width="400" height="50" rx="6" fill="var(--bad)" fill-opacity=".18" stroke="var(--bad)" stroke-width="1.5"/>
+              <text x="320" y="182" text-anchor="middle" font-size="12" fill="var(--ink)">EQUITY tranche — paid last, unrated (e.g. 5%)</text>
+              <text x="320" y="200" text-anchor="middle" font-size="10" fill="var(--ink-soft)">highest return · absorbs first losses</text>
+              <!-- loss arrow -->
+              <line x1="580" y1="210" x2="580" y2="40" stroke="var(--bad)" stroke-width="2" stroke-dasharray="5 4"/>
+              <text x="580" y="226" text-anchor="middle" font-size="10" fill="var(--ink-soft)">losses up</text>
+            </svg>
+            <figcaption>The waterfall: cash flows fill tranches top-down; losses eat them bottom-up.</figcaption>
+          </figure>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            Take a $100 million pool of mortgages, split into an <strong>$80M senior</strong>, <strong>$15M mezzanine</strong>, and <strong>$5M equity</strong> tranche (Hull's example, ch. 8). The first 5% of losses ($5M) wipe out the equity tranche entirely. Losses beyond 5% start eating the mezzanine; only once losses exceed <strong>20%</strong> does the senior tranche — the supposedly bulletproof AAA slice — lose a cent. So an investor buying the senior tranche is protected by a 20% cushion absorbed by everyone below them. On paper, magnificently safe. Then it got worse: banks took the leftover BBB mezzanine tranches, pooled <em>those</em>, and re-tranched them into a new CDO with its own "AAA" top slice — an <strong>ABS CDO</strong>. The same risk, relabelled safe a second time.
+          </div>
+
+          <h2>4. The 2008 story — when "safe" wasn't</h2>
+
+          <p>Here's where the whole module pays off. Put the three tools together — credit risk, CDS, and tranches — and add cheap money, and you get the machine that drove the crisis.</p>
+
+          <p>Through the mid-2000s, US house prices rose fast. Lenders chased the boom with <strong>subprime mortgages</strong> — loans to borrowers who'd previously been judged too risky, often with "teaser" rates and applications barely checked. Why lend so freely? Because the lender didn't keep the loan. It was <strong>securitized</strong> — bundled, tranched, and sold on. Thousands of shaky subprime mortgages went into pools whose senior tranches came out stamped <strong>AAA</strong>, indistinguishable on paper from government debt. Investors worldwide bought them hungrily.</p>
+
+          <p>Meanwhile, sellers wrote enormous amounts of <span class="dlh-term" data-term="cds">CDS</span> protection on those tranches — insurance against them ever failing. The insurer AIG alone sold protection on hundreds of billions of dollars of this paper, collecting steady premiums for what looked like free money. The hidden assumption holding it all up: <strong>US house prices wouldn't fall everywhere at once.</strong> Defaults in Florida were supposed to be unrelated to defaults in California — low <span class="dlh-term" data-term="correlation">correlation</span> — so the senior tranches would always have their cushion.</p>
+
+          <p>Then, in 2007–08, house prices fell <em>nationwide</em>. Subprime borrowers defaulted together. The cushion under the senior tranches evaporated, and AAA paper took losses no one had modelled. The CDS sellers now owed colossal payouts all at once — and discovered they couldn't pay. AIG needed a government rescue. The chain of "someone else is covering this risk" snapped.</p>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know — Lehman Brothers</span>
+            On <strong>15 September 2008</strong>, the 158-year-old investment bank Lehman Brothers filed for bankruptcy — the largest in US history (Hull's Business Snapshot). Lehman was deeply tangled in mortgage securities and was itself a reference entity and counterparty in countless CDS contracts. Its collapse turned a credit crisis into a full-blown panic: nobody knew who was exposed to whom, so lending between banks froze. That moment is the symbolic centre of the 2008 crisis.
+          </div>
+
+          <h2>5. The lesson: spreading risk vs. hiding it</h2>
+
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            These tools were <strong>not</strong> villains by nature — in normal times securitization and CDS genuinely spread risk, letting banks lend more and investors pick the risk level they wanted. The danger is that they also <strong>hid and concentrated</strong> it. Three failures stacked up. First, <span class="dlh-term" data-term="leverage">leverage</span>: thin equity tranches supported towers of borrowing, so small losses on the underlying mortgages became total losses higher up. Second, <strong>correlated tail risk</strong>: the models assumed mortgage defaults were largely <em>independent</em> (low correlation), so pooling them looked diversifying — but in a nationwide downturn they all defaulted <em>together</em>, and "diversification" vanished exactly when it was needed. Third, <strong>over-trusted ratings</strong>: an AAA stamp made investors stop asking what was actually inside, and re-tranching laundered junk into "safe" twice over. The formula for systemic danger: <strong>leverage + correlated tail risk + over-trusted ratings</strong>. A model that assumes the bad thing can't happen everywhere at once is fine — right up until it does.
+          </div>
+
+          <p>The deeper takeaway runs through this whole part of the course: a derivative never destroys risk, it only moves it. The job of anyone using one is to know <em>where</em> it went — and to distrust any story in which risk has simply disappeared. In 2008, it hadn't disappeared. It had piled up, quietly, in the one place everyone assumed was safe.</p>
+
+          <!-- Recap -->
+          <div class="dlh-recap">
+            <h3>🎒 Recap — what to carry forward</h3>
+            <ul>
+              <li><strong>Credit risk</strong> = the chance a borrower defaults. Measured by <strong>default probability</strong> and <strong>recovery rate</strong> (how much you get back after default); the market grades it with <strong>credit ratings</strong>, AAA down to junk.</li>
+              <li>A <strong>credit default swap</strong> is insurance on a borrower: the buyer pays a regular premium, the seller pays out on default. Great for hedging, but the seller takes on huge <strong>tail risk</strong> and both sides carry counterparty risk.</li>
+              <li><strong>Securitization</strong> bundles thousands of loans; a <strong>CDO</strong> slices them into <strong>tranches</strong>. Senior is paid first and loses last (AAA); equity is paid last and absorbs first losses. Think waterfall in, losses up.</li>
+              <li><strong>2008:</strong> subprime mortgages were bundled into AAA tranches, CDS protection was sold heavily (e.g. AIG), and everyone assumed US house prices couldn't fall nationwide. When they did, AAA wasn't safe, CDS sellers couldn't pay, and Lehman's collapse froze the system.</li>
+              <li><strong>Lesson:</strong> these tools spread risk in good times but hid and concentrated it. <strong>Leverage + correlated tail risk + over-trusted ratings = systemic danger.</strong> A derivative moves risk; it never deletes it.</li>
+            </ul>
+          </div>
+
+          <!-- Self-check: quiz -->
+          <div id="dlh-quiz"></div>
+
+          <!-- Module footer (mark complete + notes + prev/next) is injected by app.js -->
+          <div id="dlh-module-foot"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/modules-data.js"></script>
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: "credit-and-2008" });
+
+    DLH.quiz.mount("dlh-quiz", [
+      {
+        q: "What does the 'recovery rate' on a defaulted bond measure?",
+        options: [
+          "How likely the borrower is to default",
+          "How much of your money you get back after a default, as a percent of face value",
+          "The interest rate the bond pays",
+          "How long until the bond matures"
+        ],
+        answer: 1,
+        explain: "Recovery rate is the fraction of face value a creditor claws back after a default — e.g. 40% means a defaulted $100 bond is worth about $40."
+      },
+      {
+        q: "In a credit default swap, who takes on large tail risk?",
+        options: [
+          "The protection buyer, who pays the premium",
+          "The protection seller, who collects small premiums but must pay a huge sum if the borrower defaults",
+          "Neither side — CDS are risk-free",
+          "Only the borrower being referenced"
+        ],
+        answer: 1,
+        explain: "The seller pockets thin, steady premiums in exchange for the risk of one enormous payout on default — the definition of tail risk."
+      },
+      {
+        q: "In a CDO waterfall, which tranche absorbs the FIRST losses?",
+        options: [
+          "The senior (AAA) tranche",
+          "The mezzanine (BBB) tranche",
+          "The equity tranche",
+          "All tranches lose equally and at the same time"
+        ],
+        answer: 2,
+        explain: "Losses hit from the bottom up: the equity tranche is paid last and absorbs the first losses, which is why it's promised the highest return."
+      },
+      {
+        q: "Why was the senior tranche of a mortgage CDO rated AAA?",
+        options: [
+          "Because mortgages never default",
+          "Because the tranches below it (equity, then mezzanine) absorb losses first, giving the senior tranche a large cushion",
+          "Because the government guaranteed every tranche",
+          "Because it paid the highest return"
+        ],
+        answer: 1,
+        explain: "With losses eaten bottom-up, the senior tranche only suffers after the junior tranches are wiped out — in Hull's example, not until losses exceed 20%."
+      },
+      {
+        q: "What flawed assumption let subprime CDOs look safe before 2008?",
+        options: [
+          "That interest rates would never change",
+          "That mortgage defaults were largely independent (low correlation), so US house prices wouldn't fall everywhere at once",
+          "That CDS could never be traded",
+          "That recovery rates were always 100%"
+        ],
+        answer: 1,
+        explain: "Models treated regional defaults as uncorrelated; when house prices fell nationwide, mortgages defaulted together and the senior tranches' cushion vanished."
+      },
+      {
+        q: "What is the module's core lesson about derivatives and risk?",
+        options: [
+          "Derivatives always eliminate risk for everyone",
+          "Leverage, correlated tail risk, and over-trusted ratings together create systemic danger — derivatives move risk but never delete it",
+          "Credit ratings are always perfectly accurate",
+          "CDS and securitization should be illegal"
+        ],
+        answer: 1,
+        explain: "The tools spread risk in good times but hid and concentrated it; a derivative relocates risk, so the danger is losing track of where it went."
+      }
+    ]);
+  </script>
+</body>
+</html>

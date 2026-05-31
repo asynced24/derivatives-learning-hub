@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing Options II — Black–Scholes–Merton — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <span class="dlh-eyebrow">Part 4 · Module 18</span>
+          <h1>Pricing Options II — Black–Scholes–Merton</h1>
+          <p class="dlh-lead">This is the famous one. In Module 17 you priced an option by building a tree, one step at a time. Here you'll meet the single formula that does the same job in one shot — the most celebrated equation in all of finance. We'll make it click without a drop of calculus, price a real option together in the calculator, and then learn the one input you can never look up: implied volatility.</p>
+
+          <!-- ====== MAIN CONTENT ====== -->
+
+          <h2>1. From a tree to a formula</h2>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Imagine zooming in on a staircase. From far away it looks like jagged steps. But add more and more steps, each one tinier than the last, and the staircase smooths into a clean ramp. The <span class="dlh-term" data-term="binomial-tree">binomial tree</span> you built last module is the staircase: each node was one "up or down" step. Now shrink those steps toward <em>infinitely many, infinitely small</em> ones, and the jagged tree melts into a single smooth equation. That equation is <span class="dlh-term" data-term="black-scholes">Black–Scholes–Merton</span>.
+          </div>
+
+          <p>That's genuinely the whole idea behind the leap. The binomial tree and Black–Scholes aren't rivals — they're the same logic at two different resolutions. Both rest on the same foundation you already trust: <span class="dlh-term" data-term="no-arbitrage">no-arbitrage</span> pricing in a <span class="dlh-term" data-term="risk-neutral">risk-neutral</span> world, where the option must be worth exactly the cost of a portfolio that perfectly mimics it. Take that argument and let the time-steps go to zero, and the messy tree collapses into one tidy formula you can evaluate in a fraction of a second.</p>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span>
+            The formula was published in 1973 by Fischer Black and Myron Scholes, with crucial work by Robert Merton. It helped launch the entire modern options market — and Scholes and Merton later received the Nobel Prize in Economics for it. (Black had passed away and the prize is not awarded posthumously.)
+          </div>
+
+          <h2>2. The big assumption: prices move "lognormally"</h2>
+
+          <p>Every model needs an assumption about how the stock might move in the future. Black–Scholes makes one specific, important bet, and it's worth stating plainly.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            Black–Scholes assumes a stock's price follows a <span class="dlh-term" data-term="lognormal">lognormal</span> distribution. In plain English: the stock's <em>percentage returns</em> are random in a bell-curve way (the familiar normal distribution), and feeding those bell-curve returns through compounding gives the price itself. The neat consequence is that the price can drift anywhere between <strong>zero and infinity but never goes negative</strong> — exactly right, because a stock can't be worth less than nothing. Returns are symmetric and bell-shaped; prices are skewed and one-sided.
+          </div>
+
+          <p>Why does "never negative" matter so much? A plain bell curve allows negative values, which would let a $40 stock somehow be worth −$5. The lognormal shape rules that out: small moves up and down are common, a price can double or halve, but it can't cross zero. Hull's Chapter 14 puts numbers on this — for a $40 stock with 20% <span class="dlh-term" data-term="volatility">volatility</span>, the model says there's about a 95% chance the price six months out lands roughly between <strong>$32.55 and $56.56</strong> (adapted from Hull, ch. 14). Notice the range is lopsided: more room above $40 than below it. That asymmetry <em>is</em> the lognormal shape.</p>
+
+          <figure class="dlh-fig">
+            <svg viewBox="0 0 640 230" role="img" aria-label="A skewed lognormal distribution of future stock prices, with a long right tail and a wall at zero">
+              <line x1="40" y1="190" x2="610" y2="190" stroke="var(--ink-faint)" stroke-width="1.5"/>
+              <line x1="40" y1="190" x2="40" y2="40" stroke="var(--ink-faint)" stroke-width="1.5"/>
+              <path d="M40 190 C 120 188, 150 60, 215 55 C 280 50, 330 120, 430 160 C 510 182, 560 188, 610 189"
+                    fill="var(--brand)" fill-opacity=".15" stroke="var(--brand)" stroke-width="2"/>
+              <line x1="215" y1="190" x2="215" y2="55" stroke="var(--good)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="215" y="210" text-anchor="middle" font-size="11" fill="var(--ink-soft)">most-likely price</text>
+              <text x="44" y="206" font-size="11" fill="var(--ink-soft)">$0 (a wall — price can't cross it)</text>
+              <text x="560" y="206" text-anchor="middle" font-size="11" fill="var(--ink-soft)">long right tail</text>
+              <text x="325" y="34" text-anchor="middle" font-size="12" fill="var(--ink)">Future stock price is skewed, never negative</text>
+            </svg>
+            <figcaption>The lognormal distribution: a wall at zero on the left, a long tail of big gains on the right.</figcaption>
+          </figure>
+
+          <h2>3. The five inputs — feel each one push the price</h2>
+
+          <p>Black–Scholes needs exactly five numbers. Four are easy to look up; the fifth (volatility) is the interesting one, and we'll come back to it. Here's how each one moves the price of a <span class="dlh-term" data-term="call">call</span> option — the right to <em>buy</em> at the <span class="dlh-term" data-term="strike">strike</span> price. Read each row and try to feel <em>why</em>.</p>
+
+          <div class="dlh-table-wrap"><table class="dlh-table">
+            <thead><tr><th>Input</th><th>What it is</th><th>If it goes ↑, a CALL's price…</th><th>Why (intuition)</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>S</strong> — stock price</td>
+                <td>Today's price of the underlying stock</td>
+                <td><span class="dlh-pill g">goes UP</span></td>
+                <td>The right to buy at a fixed strike is worth more when the stock is already higher.</td>
+              </tr>
+              <tr>
+                <td><strong>K</strong> — strike price</td>
+                <td>The price you've locked in to buy at</td>
+                <td><span class="dlh-pill w">goes DOWN</span></td>
+                <td>A higher strike means you pay more to buy the stock — so the right is worth less.</td>
+              </tr>
+              <tr>
+                <td><strong>T</strong> — time to expiry</td>
+                <td>How long until the option expires (in years)</td>
+                <td><span class="dlh-pill g">goes UP</span></td>
+                <td>More time means more chances for the stock to climb above the strike.</td>
+              </tr>
+              <tr>
+                <td><strong>σ</strong> — volatility</td>
+                <td>How much the stock typically swings</td>
+                <td><span class="dlh-pill g">goes UP</span></td>
+                <td>More uncertainty = more valuable optionality. A wilder stock has a fatter chance of a big move <em>your</em> way, while your downside is capped at the premium.</td>
+              </tr>
+              <tr>
+                <td><strong>r</strong> — risk-free rate</td>
+                <td>The interest rate on safe money (e.g. T-bills)</td>
+                <td><span class="dlh-pill g">goes UP</span></td>
+                <td>Buying a call lets you delay paying the strike. Higher rates make that delayed payment cheaper in today's money, so the call is worth a touch more.</td>
+              </tr>
+            </tbody>
+          </table></div>
+
+          <p>Sit with the volatility row for a second, because it's the heart of options. Optionality loves chaos. If the stock barely moves, your call rarely pays off and is worth little. Crank up the swings and the right tail of that lognormal curve fattens — big upside becomes more likely — while your maximum loss stays fixed at the <span class="dlh-term" data-term="premium">premium</span> you paid. Asymmetric payoff + more uncertainty = higher value. That's why traders obsess over volatility.</p>
+
+          <h2>4. The formula — shown once, then translated</h2>
+
+          <p>Here it is, the equation itself, for the price <em>c</em> of a European call:</p>
+
+          <div class="dlh-card" style="text-align:center">
+            <p style="font-size:1.25rem; font-weight:700; margin:.2rem 0">c = S · N(d1) − K · e<sup>−rT</sup> · N(d2)</p>
+          </div>
+
+          <p>No derivation, no calculus — promise. Let's just translate every symbol into words, because once you can <em>read</em> it, the mystery evaporates:</p>
+
+          <div class="dlh-2col">
+            <div>
+              <ul>
+                <li><strong>S</strong> = the stock price today.</li>
+                <li><strong>K</strong> = the strike you'll pay to buy.</li>
+                <li><strong>e<sup>−rT</sup></strong> = <em>discounting</em>. It shrinks the future strike payment K back to what it's worth in today's dollars, using the risk-free rate r over time T. (Same time-value-of-money idea from Part 1.)</li>
+              </ul>
+            </div>
+            <div>
+              <ul>
+                <li><strong>N(…)</strong> = a <em>probability read off the bell curve</em> — a number between 0 and 1. It answers "what fraction of outcomes fall below this point?"</li>
+                <li><strong>d1, d2</strong> = "how many standard deviations <em>in-the-money</em> we expect to be." They bundle up all five inputs into two distances on that bell curve.</li>
+              </ul>
+            </div>
+          </div>
+
+          <p>Now read the whole formula as one sentence: <em>"The call is worth the stock you'd receive (S, weighted by the chance you end up exercising) minus the strike you'd pay (K, discounted to today and weighted by the chance you actually pay it)."</em> <strong>N(d2)</strong> is essentially the model's probability the option finishes in-the-money; <strong>N(d1)</strong> is the matching weight on the stock side. The <span class="dlh-term" data-term="put">put</span> price comes from the same machinery (and from put–call parity, Module 16). That's it. You don't compute it by hand — the calculator does — but you can now <em>read</em> the most famous formula in finance.</p>
+
+          <h2>5. Price a real option — with the calculator</h2>
+
+          <p>Time to make it tangible. Below is the live Black–Scholes calculator. It comes pre-loaded with a classic textbook setup. Let's price it together first, then you'll take the wheel.</p>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            Take a stock at <strong>S = $100</strong>, a strike of <strong>K = $100</strong> (so it's right <span class="dlh-term" data-term="atm">at-the-money</span>), <strong>T = 1 year</strong> to expiry, a risk-free rate <strong>r = 5%</strong>, and <strong>volatility σ = 20%</strong>. Feed those into Black–Scholes and out comes a <strong>call ≈ $10.45</strong> and a <strong>put ≈ $5.57</strong>. The call is worth more than the put here mostly because of that 5% rate working in the call's favor (the discounting on K). These are the exact defaults in the widget — so you can verify them yourself in about three seconds.
+          </div>
+
+          <div id="w-bs"></div>
+
+          <p>Now the fun part — <strong>wiggle one input at a time</strong> and watch the price respond, so the table in Section 3 stops being words and becomes a feeling:</p>
+          <ul>
+            <li><strong>Drag volatility from 20% up to 40%.</strong> Watch the call jump. That sensitivity-to-volatility is so important it has its own name — <strong>vega</strong> — and it's the whole subject of the next module on the Greeks. More σ in, more value out.</li>
+            <li><strong>Push the stock price S up.</strong> The call climbs, the curve shifts — that's <em>delta</em> in action.</li>
+            <li><strong>Shrink time T toward zero.</strong> The smooth "value now" curve sags down onto the kinked "value at expiry" line. The gap between them is <span class="dlh-term" data-term="time-value">time value</span>, melting away as expiry nears.</li>
+          </ul>
+
+          <h2>6. Implied volatility — the input you can't look up</h2>
+
+          <p>Here's the catch that runs the rest of this course. Of the five inputs, four are facts you can simply read off a screen: the stock price, the strike, the time left, the interest rate. But the fifth — <strong>volatility</strong> — is about the <em>future</em>. Nobody can look up how much a stock will swing tomorrow. So what do traders actually use?</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Picture a vending machine where you know the price on the display and you know every ingredient except how much sugar is inside. You can't read the sugar off the label — but you <em>can</em> taste the drink and work backwards to figure out how sweet it must be. That's exactly the trick: the option's market price is the "taste," and you run the formula in reverse to back out the one missing ingredient.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <span class="dlh-term" data-term="implied-volatility">Implied volatility</span> is the volatility number that, when plugged into Black–Scholes, makes the formula spit out the option's <em>actual market price</em>. Instead of putting σ in to get a price, you take the market price and solve <strong>backwards for σ</strong>. There's no neat algebra for it, so a computer just tries values until the formula matches the market — but conceptually it's simple: it's the model run in reverse.
+          </div>
+
+          <p>And this number is gold, because it's a forecast. <span class="dlh-term" data-term="historical-volatility">Historical volatility</span> tells you how much a stock <em>has</em> moved (look at the past prices and measure the wobble, as Hull does in ch. 14). Implied volatility tells you how much the market thinks it <em>will</em> move — it's the crowd's forecast of future turbulence, baked into the price people are willing to pay for options. When implied vol spikes, the market is bracing for a wild ride. This idea sets up Module 20, where we'll see implied vol isn't even a single number — it bends into the famous "volatility smile."</p>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            In the calculator above, your S=100, K=100, T=1, r=5% setup with σ=20% gave a call of ~$10.45. Now flip the question: suppose that <em>same</em> call is trading in the market at <strong>$12.00</strong>, not $10.45. A price that high can only mean the market expects more turbulence than 20%. Nudge the volatility slider up and you'll find σ has to climb to roughly <strong>24%</strong> to make the call reach $12.00. That ~24% <em>is</em> the implied volatility — the market's own forecast, reverse-engineered from the price.
+          </div>
+
+          <h2>7. A brilliant approximation — not gospel</h2>
+
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            Black–Scholes is one of the great achievements of modern finance — and its assumptions are <strong>not actually true</strong> in real markets. It assumes volatility is constant (it isn't — it spikes in crises), that prices move smoothly with no sudden <strong>jumps</strong> (they jump all the time — think earnings shocks or 2008), and that returns are perfectly lognormal (real crashes have fatter, scarier tails than the bell curve allows). The model literally tells you about itself that it's imperfect: if it were exactly right, every option would imply the <em>same</em> volatility — yet real markets show a <strong>volatility smile</strong> (Module 20). That smile exists <em>because</em> Black–Scholes is an approximation. Treat it as a brilliant lens, not a crystal ball. Over-trusting models has caused real disasters — the 1998 collapse of the hedge fund LTCM (run partly by Nobel laureates Scholes and Merton themselves) is the classic cautionary tale. And remember the iron rule of every model: <strong>garbage volatility in, garbage price out.</strong> The formula is only as good as the σ you feed it.
+          </div>
+
+          <p>None of this means Black–Scholes is useless — far from it. It's the common language traders speak, the baseline everyone adjusts <em>from</em>, and the reason "implied volatility" is a tradeable quantity at all. The point is humility: it's a model, models are maps, and the map is never the territory.</p>
+
+          <!-- Recap -->
+          <div class="dlh-recap">
+            <h3>🎒 Recap — what to carry forward</h3>
+            <ul>
+              <li><strong>Black–Scholes is the binomial tree with infinitely many tiny steps</strong> — the same no-arbitrage logic, collapsed into one formula.</li>
+              <li>It assumes prices are <strong>lognormal</strong>: bell-curve returns, so the price can roam between zero and infinity but <em>never goes negative</em>.</li>
+              <li><strong>Five inputs.</strong> For a call: S↑ → up, K↑ → down, T↑ → up, σ↑ → up, r↑ → up. Volatility is the star — more uncertainty makes optionality more valuable.</li>
+              <li>The formula <em>c = S·N(d1) − K·e<sup>−rT</sup>·N(d2)</em> reads as "stock you'd get minus discounted strike you'd pay, each weighted by a bell-curve probability."</li>
+              <li>Worked check: S=100, K=100, T=1, r=5%, σ=20% → <strong>call ≈ $10.45, put ≈ $5.57</strong>. Reproduce it and wiggle σ to feel vega.</li>
+              <li><strong>Implied volatility</strong> is the model run backwards from the market price — the crowd's forecast of future movement, unlike backward-looking historical vol.</li>
+              <li>It's a brilliant <em>approximation</em>, not gospel — constant-vol and no-jump assumptions fail in reality (hence the volatility smile, and blow-ups like LTCM). Garbage vol in, garbage price out.</li>
+            </ul>
+          </div>
+
+          <!-- Self-check: flashcards then quiz -->
+          <div id="dlh-cards"></div>
+          <div id="dlh-quiz"></div>
+
+          <!-- Module footer (mark complete + notes + prev/next) is injected by app.js -->
+          <div id="dlh-module-foot"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/modules-data.js"></script>
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: "black-scholes" });
+
+    DLH.widgets.mountBlackScholes("w-bs");
+
+    DLH.quiz.mountFlashcards("dlh-cards", [
+      { front: "S — stock price", back: "Today's price of the underlying. Higher S → a call is worth MORE." },
+      { front: "K — strike price", back: "The locked-in price you'll buy at. Higher K → a call is worth LESS." },
+      { front: "T — time to expiry", back: "Years until the option expires. More time → more chances to finish in-the-money → call worth MORE." },
+      { front: "σ — volatility", back: "How much the stock typically swings. More uncertainty → optionality is more valuable → call worth MORE." },
+      { front: "r — risk-free rate", back: "The rate on safe money. Higher r → delayed strike payment is cheaper today → call worth slightly MORE." }
+    ]);
+
+    DLH.quiz.mount("dlh-quiz", [
+      {
+        q: "Conceptually, how is the Black–Scholes formula related to the binomial tree?",
+        options: [
+          "It's a completely unrelated, competing model",
+          "It's the binomial tree taken to infinitely many, infinitely small time-steps",
+          "It only works for American options, not European ones",
+          "It replaces no-arbitrage pricing with pure guesswork"
+        ],
+        answer: 1,
+        explain: "Shrink the tree's steps toward infinitely many tiny ones and the same no-arbitrage logic collapses into one continuous formula."
+      },
+      {
+        q: "What does the 'lognormal' assumption guarantee about the future stock price?",
+        options: [
+          "It can be any value, including negative",
+          "It stays exactly constant",
+          "It can range between zero and infinity but never goes negative",
+          "It can only double or halve, nothing in between"
+        ],
+        answer: 2,
+        explain: "Lognormal returns mean the price is one-sided: it can roam from zero up to infinity but can never become negative."
+      },
+      {
+        q: "Holding everything else fixed, raising the VOLATILITY (σ) makes a call option…",
+        options: [
+          "worth less, because risk is bad",
+          "worth more, because more uncertainty makes optionality more valuable",
+          "worth exactly the same",
+          "worthless"
+        ],
+        answer: 1,
+        explain: "More volatility fattens the chance of a big favorable move while the downside stays capped at the premium — so the option is worth more."
+      },
+      {
+        q: "In c = S·N(d1) − K·e^(−rT)·N(d2), what is the role of the e^(−rT) term?",
+        options: [
+          "It is the volatility of the stock",
+          "It discounts the future strike payment back to today's dollars",
+          "It is the probability the option expires worthless",
+          "It is the number of standard deviations in-the-money"
+        ],
+        answer: 1,
+        explain: "e^(−rT) is the discount factor — it shrinks the strike K you'd pay later into its value in today's money."
+      },
+      {
+        q: "With S=$100, K=$100, T=1 year, r=5%, σ=20%, the calculator gives roughly…",
+        options: [
+          "call ≈ $0.10, put ≈ $0.05",
+          "call ≈ $10.45, put ≈ $5.57",
+          "call ≈ $50, put ≈ $50",
+          "call ≈ $100, put ≈ $100"
+        ],
+        answer: 1,
+        explain: "Those classic inputs produce a call of about $10.45 and a put of about $5.57 — the widget's defaults, which you can reproduce directly."
+      },
+      {
+        q: "What is implied volatility?",
+        options: [
+          "The volatility measured from a stock's past price history",
+          "A volatility you can look up directly like the interest rate",
+          "The volatility that, plugged into Black–Scholes, reproduces the option's actual market price",
+          "Always exactly 20% by convention"
+        ],
+        answer: 2,
+        explain: "Implied vol is the model run backwards: the σ that makes the formula output the option's real traded price — the market's forecast of future movement."
+      }
+    ]);
+  </script>
+</body>
+</html>

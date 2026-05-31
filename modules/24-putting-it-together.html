@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Putting It All Together — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <span class="dlh-eyebrow">Part 5 · Module 24</span>
+          <h1>Putting It All Together</h1>
+          <p class="dlh-lead">You made it — the whole way from "I own some ETFs but don't really get them" to being able to explain option pricing, the Greeks, and systemic risk in plain English. This finale ties all five parts into one picture, hands you a one-page reference table you can actually use, pulls hard-won lessons from real-world disasters, and lays out how to keep going without getting hurt.</p>
+
+          <!-- ====== MAIN CONTENT GOES HERE ====== -->
+
+          <h2>1. Look how far you came</h2>
+          <p>Take a real second to appreciate this. Twenty-three modules ago, a "derivative" was a scary word and your ETF was a black box. Now you can hold an intelligent conversation about every major instrument in modern markets — and even about how they're <em>priced</em> and how they <em>blow up</em>. Let's retrace the arc you climbed.</p>
+
+          <h3>Part 1 — The foundations</h3>
+          <p>You started with the bedrock: <strong>what investing even is</strong> — putting money to work so it can grow. You met <strong>compounding</strong>, the quiet engine where returns earn their own returns, and saw why <em>time</em> is the single biggest lever you have. You learned <span class="dlh-term" data-term="diversification">diversification</span> — not putting all your eggs in one basket — and met the two classic building blocks, <span class="dlh-term" data-term="stock">stocks</span> (owning a slice of a company) and <span class="dlh-term" data-term="bond">bonds</span> (lending money for interest). Then you cracked open the <span class="dlh-term" data-term="etf">ETF</span> — the basket you already owned — and finally understood NAV, expense ratios, and the creation/redemption machinery inside it. You finished by learning how a <span class="dlh-term" data-term="brokerage">brokerage</span> account works and how to assemble a sensible <span class="dlh-term" data-term="portfolio">portfolio</span>.</p>
+
+          <h3>Part 2 — The bridge</h3>
+          <p>Here the ground shifted. You learned what a <span class="dlh-term" data-term="derivative">derivative</span> actually is: a contract whose value is <em>derived</em> from something else — the <span class="dlh-term" data-term="underlying">underlying</span> asset. The key idea that unlocks everything: derivatives transfer <strong>risk</strong> from someone who doesn't want it (a <span class="dlh-term" data-term="hedger">hedger</span>) to someone willing to take it on for a shot at profit (a <span class="dlh-term" data-term="speculator">speculator</span>). That one sentence is the thread running through everything after it.</p>
+
+          <h3>Part 3 — The core instruments</h3>
+          <p>Then you met them one by one. A <span class="dlh-term" data-term="forward">forward</span>: a private, custom agreement to buy or sell something later at a price locked in today. A <span class="dlh-term" data-term="future">future</span>: the same idea, but standardized and exchange-traded with a <span class="dlh-term" data-term="clearinghouse">clearinghouse</span> and daily <span class="dlh-term" data-term="mark-to-market">mark-to-market</span> so nobody runs off without paying. An <span class="dlh-term" data-term="option">option</span>: the right — but not the obligation — to buy or sell at a set <span class="dlh-term" data-term="strike">strike</span> price, for which you pay a <span class="dlh-term" data-term="premium">premium</span>. And a <span class="dlh-term" data-term="swap">swap</span>: a contract to exchange two streams of cash flows, like trading a floating interest rate for a fixed one.</p>
+
+          <h3>Part 4 — Going deeper</h3>
+          <p>This is the part that took you to a higher level. You learned to <strong>price</strong> a forward and future with the cost-of-carry idea (no free lunch, or <span class="dlh-term" data-term="no-arbitrage">no-arbitrage</span>), to <strong>hedge</strong> a real position with futures, and how <span class="dlh-term" data-term="interest-rate-swap">interest rates</span> and the yield curve work. You found the rules every option price must obey — including <span class="dlh-term" data-term="put-call-parity">put–call parity</span> — then priced options two ways: by building a <span class="dlh-term" data-term="binomial-tree">binomial tree</span> step by step, and with the legendary <span class="dlh-term" data-term="black-scholes">Black–Scholes</span> formula. You met the Greeks — above all <span class="dlh-term" data-term="delta">delta</span>, the sensitivity of an option to the stock — and learned why <span class="dlh-term" data-term="implied-volatility">implied volatility</span> and the volatility smile exist. You glimpsed exotic options, then turned to risk itself: <span class="dlh-term" data-term="value-at-risk">Value at Risk</span>, credit risk and the <span class="dlh-term" data-term="cds">credit default swap</span>, and the chain of <span class="dlh-term" data-term="securitization">securitization</span> that led to 2008.</p>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span>
+            Sit with how far that is. You went from "I own some ETFs but don't get them" to understanding option pricing, the Greeks, and <strong>systemic risk</strong> — the stuff that moves entire economies. Most people who <em>work</em> in finance never assemble this whole picture in one place. You just did.
+          </div>
+
+          <figure class="dlh-fig">
+            <svg viewBox="0 0 640 240" role="img" aria-label="A five-step path climbing from Foundations up through the course to Going Deeper">
+              <line x1="20" y1="210" x2="620" y2="210" stroke="var(--ink-faint)" stroke-width="1.5"/>
+              <rect x="24" y="158" width="108" height="52" rx="9" fill="var(--good)" fill-opacity=".16" stroke="var(--good)"/>
+              <text x="78" y="180" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Part 1</text>
+              <text x="78" y="197" text-anchor="middle" font-size="10.5" fill="var(--ink-soft)">Foundations</text>
+              <rect x="148" y="128" width="108" height="52" rx="9" fill="var(--good)" fill-opacity=".22" stroke="var(--good)"/>
+              <text x="202" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Part 2</text>
+              <text x="202" y="167" text-anchor="middle" font-size="10.5" fill="var(--ink-soft)">The bridge</text>
+              <rect x="272" y="98" width="108" height="52" rx="9" fill="var(--brand)" fill-opacity=".16" stroke="var(--brand)"/>
+              <text x="326" y="120" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Part 3</text>
+              <text x="326" y="137" text-anchor="middle" font-size="10.5" fill="var(--ink-soft)">Instruments</text>
+              <rect x="396" y="68" width="108" height="52" rx="9" fill="var(--brand)" fill-opacity=".24" stroke="var(--brand)"/>
+              <text x="450" y="90" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Part 4</text>
+              <text x="450" y="107" text-anchor="middle" font-size="10.5" fill="var(--ink-soft)">Going deeper</text>
+              <rect x="520" y="40" width="100" height="50" rx="9" fill="var(--brand)" fill-opacity=".34" stroke="var(--brand)"/>
+              <text x="570" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Part 5</text>
+              <text x="570" y="79" text-anchor="middle" font-size="10.5" fill="var(--ink-soft)">Finale</text>
+              <line x1="132" y1="178" x2="146" y2="172" stroke="var(--ink-soft)" stroke-width="2" marker-end="url(#jp)"/>
+              <line x1="256" y1="148" x2="270" y2="142" stroke="var(--ink-soft)" stroke-width="2" marker-end="url(#jp)"/>
+              <line x1="380" y1="118" x2="394" y2="112" stroke="var(--ink-soft)" stroke-width="2" marker-end="url(#jp)"/>
+              <line x1="504" y1="88" x2="518" y2="82" stroke="var(--ink-soft)" stroke-width="2" marker-end="url(#jp)"/>
+              <text x="570" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--good)">★ you are here</text>
+              <defs>
+                <marker id="jp" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="var(--ink-soft)"/></marker>
+              </defs>
+            </svg>
+            <figcaption>Your journey across five parts: foundations first, then the bridge to "what a derivative is," the instruments, going deeper into pricing and risk — and now the finale. You climbed every rung.</figcaption>
+          </figure>
+
+          <h2>2. The big comparison table</h2>
+          <p>This is the payoff — one table that lines up every main instrument side by side. Keep it handy; it's the single most useful page in the course for quickly placing whatever you run into next.</p>
+
+          <div class="dlh-table-wrap"><table class="dlh-table">
+            <thead>
+              <tr>
+                <th>Instrument</th>
+                <th>What it is</th>
+                <th>Own the asset?</th>
+                <th>Obligation or right?</th>
+                <th>Leverage?</th>
+                <th>Main use</th>
+                <th>Main risk</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Stock / ETF</strong></td>
+                <td>Direct ownership of a company (or a basket of them)</td>
+                <td><span class="dlh-pill g">Yes</span> — you hold the real asset</td>
+                <td>Neither — you simply own it</td>
+                <td><span class="dlh-pill g">No</span> (unless you borrow to buy)</td>
+                <td>Long-term growth &amp; income</td>
+                <td>Price falls; the most you can lose is what you invested</td>
+              </tr>
+              <tr>
+                <td><strong>Forward</strong></td>
+                <td>Private custom contract to trade an asset later at a price set today</td>
+                <td><span class="dlh-pill w">No</span> — a promise, not ownership</td>
+                <td><span class="dlh-pill w">Obligation</span> — both sides must transact</td>
+                <td><span class="dlh-pill w">Yes</span> — little/no cash up front</td>
+                <td>Locking in a future price (hedging)</td>
+                <td><span class="dlh-term" data-term="counterparty-risk">Counterparty risk</span> — the other side may not pay; price moves against you</td>
+              </tr>
+              <tr>
+                <td><strong>Future</strong></td>
+                <td>A standardized, exchange-traded forward, cleared daily</td>
+                <td><span class="dlh-pill w">No</span> — a contract, not ownership</td>
+                <td><span class="dlh-pill w">Obligation</span> — must settle at expiry (or close early)</td>
+                <td><span class="dlh-pill w">Yes</span> — controlled via <span class="dlh-term" data-term="margin">margin</span></td>
+                <td>Hedging or speculating with low friction</td>
+                <td>Leverage magnifies losses; a <span class="dlh-term" data-term="margin-call">margin call</span> can force you out</td>
+              </tr>
+              <tr>
+                <td><strong>Option (bought)</strong></td>
+                <td>The right to buy (call) or sell (put) at a set strike before expiry</td>
+                <td><span class="dlh-pill w">No</span> — until/unless you exercise</td>
+                <td><span class="dlh-pill g">Right</span> — you may walk away</td>
+                <td><span class="dlh-pill w">Yes</span> — small premium controls a larger position</td>
+                <td>Insurance (puts) or a leveraged bet (calls)</td>
+                <td>Premium can expire worthless — you can lose 100% of it</td>
+              </tr>
+              <tr>
+                <td><strong>Swap</strong></td>
+                <td>An agreement to exchange two streams of cash flows over time</td>
+                <td><span class="dlh-pill w">No</span> — only cash flows change hands</td>
+                <td><span class="dlh-pill w">Obligation</span> — both sides keep paying</td>
+                <td><span class="dlh-pill w">Yes</span> — on a large <span class="dlh-term" data-term="notional">notional</span> with little cash</td>
+                <td>Swapping risk — e.g. floating rate for fixed</td>
+                <td>Counterparty risk + the swapped exposure moving against you</td>
+              </tr>
+            </tbody>
+          </table></div>
+          <p class="dlh-muted" style="font-size:.85rem">"Option (bought)" describes the buyer's side. The <span class="dlh-term" data-term="writer">writer</span> who <em>sells</em> an option takes the opposite profile — limited gain (the premium) and potentially large obligation — which is why selling options is the riskier, more advanced side.</p>
+
+          <h2>3. Lessons from real disasters</h2>
+          <p>Part 4 taught you how powerful these tools are. The flip side is that misused, they have sunk banks, funds, and even towns. Hull devotes a whole chapter (ch. 35) to derivatives mishaps — not to scare you off, but because every one of them teaches a rule worth keeping. Here are the vivid ones.</p>
+
+          <div class="dlh-card">
+            <h3 style="margin-top:0">Barings &amp; Nick Leeson (1995)</h3>
+            <p>A single trader in Singapore, Nick Leeson, was supposed to do low-risk <span class="dlh-term" data-term="arbitrage">arbitrage</span>. Instead he made huge hidden bets on Japanese stock indices. The fatal flaw: he controlled <strong>both the trading desk and the back office that was supposed to check him</strong>, so he could conceal the losses. They grew to over £800m and destroyed Barings — a 233-year-old bank — bought afterward for £1. <em>(Hull, ch. 35.)</em></p>
+          </div>
+
+          <div class="dlh-card">
+            <h3 style="margin-top:0">Société Générale &amp; Jérôme Kerviel (2008)</h3>
+            <p>Same shape, bigger numbers. Kerviel's mandate was also low-risk arbitrage, but he switched to enormous directional bets on stock indices. He had once worked in the bank's back office and used that inside knowledge of its systems to hide his positions. The bank lost roughly €4.9 billion unwinding them. <em>(Hull, ch. 35.)</em></p>
+          </div>
+
+          <div class="dlh-card">
+            <h3 style="margin-top:0">Long-Term Capital Management (1998)</h3>
+            <p>LTCM was a hedge fund run by brilliant people — including two Nobel laureates. Its strategy looked safe: buy a cheap bond, short a near-identical expensive one, and wait for the prices to converge. But it was <strong>massively leveraged</strong>, and it <strong>over-trusted its models</strong>, which assumed those small spreads would always behave. When Russia defaulted in 1998, panicked investors fled to safety, the spreads blew the wrong way, and the leverage turned a modest loss into a near-systemic collapse that needed an organized bailout. <em>(Hull, ch. 35.)</em></p>
+          </div>
+
+          <div class="dlh-card">
+            <h3 style="margin-top:0">The 2008 chain</h3>
+            <p>Risky mortgages were bundled and <span class="dlh-term" data-term="securitization">securitized</span> into tranches, stamped with optimistic ratings, and sold worldwide — with almost no transparency into the underlying loans. Banks funded these long-term assets with short-term borrowing they had to roll over constantly. When confidence in subprime mortgages cracked, that short-term funding dried up overnight, prices of structured products collapsed below any "model" value, and the damage cascaded through the whole system. <em>(Hull, ch. 35.)</em></p>
+          </div>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">The common threads</span>
+            Strip away the names and the same lessons appear every time:
+            <ul style="margin:.5rem 0 0">
+              <li><strong>Leverage magnifies mistakes.</strong> Every one of these started as a survivable error that leverage turned into a catastrophe.</li>
+              <li><strong>Models can be wrong.</strong> A model is a map, not the territory; when reality leaves the assumptions, the map lies — usually at the worst moment.</li>
+              <li><strong>You must understand and CONTROL your positions.</strong> If nobody can say exactly what's on the book, the book is already dangerous.</li>
+              <li><strong>Separate the people who trade from the people who check them.</strong> Barings and SocGen both happened because that wall was missing.</li>
+              <li><strong>Define risk limits in advance</strong> — at the top, in writing — and take them seriously even when a rule-breaker is making money.</li>
+            </ul>
+          </div>
+
+          <h2>4. Responsible next steps</h2>
+          <p>You now understand these tools. Understanding them is exactly what lets you be sensible about them. Here's the honest, boring, time-tested path — the one that actually protects you, and that the disasters above all violated.</p>
+
+          <h3>Build the foundation first</h3>
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            Before anything exotic, build a <strong>low-cost, diversified core</strong>: broad index ETFs that spread you across hundreds or thousands of companies for a tiny fee. This unglamorous part does most of the real work over a lifetime. Derivatives are spices; the index-ETF core is the meal. Get the meal right first.
+          </div>
+
+          <h3>If you do explore options or derivatives</h3>
+          <div class="dlh-card">
+            <ul>
+              <li><strong>Paper-trade first.</strong> Simulate trades with fake money until you can predict outcomes before risking a single real dollar.</li>
+              <li><strong>Always know your max loss BEFORE you enter.</strong> If you can't state your worst case, you're not ready to place the trade.</li>
+              <li><strong>Position-size.</strong> Make any single trade small enough that a total loss changes nothing about your life.</li>
+              <li><strong>Only risk what you can afford to lose.</strong> Rent, groceries, and emergency savings are off-limits, always.</li>
+              <li><strong>Respect <span class="dlh-term" data-term="leverage">leverage</span> and model risk.</strong> Leverage magnifies losses as fast as gains; with futures and written options you can lose <em>more</em> than you put in. And remember — even a great model can be wrong.</li>
+            </ul>
+          </div>
+
+          <h3>Keep learning — in reputable directions</h3>
+          <p>If you want to go deeper, do it through trustworthy, non-salesy sources. The <strong>Hull textbook</strong> that grounded Part 4 goes far further into the math and pricing than we could here — it's the standard reference for a reason. <strong>Official exchange and regulator educational materials</strong> are free, careful, and conflict-free. And <strong>paper-trading tools</strong> let you practice mechanics with zero money at risk. Lean on those. Be skeptical of anyone selling a course, a signal service, or a "can't-lose" strategy — that's marketing, not education.</p>
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span>
+            Notice what this course never did: recommend a specific product, broker, fund, or ticker to buy. That's deliberate. Good education hands you a framework for thinking; it doesn't tell you what to purchase. Keep that filter on as you read further.
+          </div>
+
+          <h2>5. A final honest word on risk</h2>
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            Derivatives are <strong>powerful, advanced tools that can lose money fast</strong> — sometimes far more than you put in. Understanding them is genuinely valuable, but understanding them is <em>not</em> a signal to go trade them. Plenty of people who fully grasp options, the Greeks, and VaR choose never to trade a single contract, and that's a perfectly smart decision. Nothing in this course is financial advice; it's education to help you think clearly, not a nudge to act.
+          </div>
+          <p>Here's the encouraging truth to end on. You can now sit at a table, hear someone mention a "protective put," an "interest-rate swap," or "Value at Risk," and actually know what they mean — and spot nonsense when you hear it. You can read a headline about a hedge fund blowing up and understand <em>how</em> it happened. And maybe most usefully of all, you can hold the boring, brilliant core of your own plan — a diversified, low-cost <span class="dlh-term" data-term="etf">ETF</span> portfolio — with real <em>confidence</em>, because you finally understand what's inside it and why it works. That's a genuine, durable win. Well done — you made it.</p>
+
+          <!-- Recap -->
+          <div class="dlh-recap">
+            <h3>🎒 Recap — what to carry forward</h3>
+            <ul>
+              <li>The whole arc, five parts: <strong>foundations</strong> → <strong>the bridge</strong> (what a derivative is) → <strong>the instruments</strong> (forwards, futures, options, swaps) → <strong>going deeper</strong> (pricing, the Greeks, VaR, 2008) → this finale.</li>
+              <li>Every instrument is a tool for <strong>moving risk and return around in time</strong>; the comparison table is your one-page map of them.</li>
+              <li>The disasters all rhyme: <strong>leverage magnifies mistakes, models can be wrong, control your positions, separate traders from checkers, set risk limits in advance.</strong></li>
+              <li><strong>Foundation first:</strong> a low-cost, diversified ETF core before anything exotic.</li>
+              <li>If exploring derivatives: <strong>paper-trade, know your max loss before entering, position-size, only risk what you can lose, respect leverage and model risk.</strong></li>
+              <li>Understanding derivatives is <em>not</em> a reason to trade them. Nothing here is financial advice — but you can now invest your core with real confidence.</li>
+            </ul>
+          </div>
+
+          <!-- Self-check: flashcards then final quiz -->
+          <div id="dlh-cards"></div>
+          <div id="dlh-quiz"></div>
+
+          <!-- Module footer (mark complete + notes + prev/next) is injected by app.js -->
+          <div id="dlh-module-foot"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/modules-data.js"></script>
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: "putting-it-together" });
+
+    DLH.quiz.mountFlashcards("dlh-cards", [
+      { front: "Compounding", back: "Returns earning their own returns over time — the engine that rewards patience (Part 1)." },
+      { front: "Diversification", back: "Spreading money across many assets so no single one can sink you (Part 1)." },
+      { front: "ETF", back: "A fund that trades on an exchange like a stock; a cheap, diversified basket (Part 1)." },
+      { front: "Derivative", back: "A contract whose value is derived from an underlying asset (Part 2)." },
+      { front: "Hedger vs. speculator", back: "Hedger offloads unwanted risk; speculator accepts it for a shot at profit (Part 2)." },
+      { front: "Forward", back: "A private, custom contract to trade an asset later at a price fixed today (Part 3)." },
+      { front: "Future", back: "A standardized, exchange-traded forward, cleared and marked to market daily (Part 3)." },
+      { front: "Option", back: "The right — not the obligation — to buy (call) or sell (put) at a set strike (Part 3)." },
+      { front: "Swap", back: "A contract to exchange two streams of cash flows, e.g. floating rate for fixed (Part 3)." },
+      { front: "Leverage", back: "Controlling a large position with little money — magnifies gains AND losses (Part 3/4)." },
+      { front: "Put–call parity", back: "A fixed relationship linking a call, a put, the stock, and cash; break it and there's free arbitrage (Part 4)." },
+      { front: "Delta", back: "How much an option's price moves when the underlying moves $1 — the key Greek (Part 4)." },
+      { front: "Black–Scholes", back: "The famous formula that prices a European option in one shot from a few inputs (Part 4)." },
+      { front: "Implied volatility", back: "The volatility the market is pricing in, backed out of an option's price — the one input you can't look up (Part 4)." },
+      { front: "Risk-neutral pricing", back: "A pricing trick: value a derivative as if everyone were indifferent to risk; the math still gives the right price (Part 4)." },
+      { front: "Value at Risk (VaR)", back: "An estimate of the most you'd lose on a normal bad day at a given confidence — but it underestimates tail risk (Part 4)." },
+      { front: "Credit default swap (CDS)", back: "Insurance against a borrower defaulting; central to the 2008 story (Part 4)." }
+    ]);
+
+    DLH.quiz.mount("dlh-quiz", [
+      {
+        q: "What single idea ties every derivative in this course together?",
+        options: [
+          "They all guarantee a profit",
+          "They are all tools for transferring risk and reshaping exposure over time",
+          "They all require you to own the underlying asset",
+          "They are all traded only once per day"
+        ],
+        answer: 1,
+        explain: "Forwards, futures, options, and swaps are all different shapes of the same idea: moving risk and return around in time."
+      },
+      {
+        q: "Which instrument gives you a RIGHT rather than an OBLIGATION?",
+        options: ["A forward", "A future", "A bought option", "A swap"],
+        answer: 2,
+        explain: "The buyer of an option may exercise or walk away; forwards, futures, and swaps obligate both sides."
+      },
+      {
+        q: "In one phrase, what does Black–Scholes do?",
+        options: [
+          "Guarantees an option will be profitable",
+          "Prices a European option in one shot from inputs like price, strike, time, rate, and volatility",
+          "Removes all risk from holding an option",
+          "Tells you which stock to buy"
+        ],
+        answer: 1,
+        explain: "Black–Scholes is a closed-form formula that outputs a fair option price from a handful of inputs — no tree-building required."
+      },
+      {
+        q: "Why is 'implied volatility' special among the Black–Scholes inputs?",
+        options: [
+          "It is the only input you can look up directly",
+          "It is the one input you can't observe — you back it out of the option's market price",
+          "It is always exactly zero",
+          "It has no effect on the price"
+        ],
+        answer: 1,
+        explain: "Price, strike, time, and rate are observable; volatility isn't, so the market's view is implied from the option's traded price."
+      },
+      {
+        q: "What does Value at Risk (VaR) try to tell you — and what's its key weakness?",
+        options: [
+          "Your exact profit tomorrow; it has no weakness",
+          "The most you'd lose on a normal bad day at some confidence level; it tends to underestimate rare 'tail' losses",
+          "The fee on your ETF; it ignores returns",
+          "How to outguess the market; it's always right"
+        ],
+        answer: 1,
+        explain: "VaR estimates a loss threshold at a confidence level, but it says little about the extreme tail — so it must be paired with stress testing."
+      },
+      {
+        q: "The Barings and Société Générale disasters shared which root cause?",
+        options: [
+          "The traders owned too many ETFs",
+          "The same person could trade AND check the trades, so hidden positions went unnoticed",
+          "Interest rates were too low",
+          "They refused to use any leverage"
+        ],
+        answer: 1,
+        explain: "In both, the wall between trading and oversight was missing, letting rogue traders conceal enormous positions."
+      },
+      {
+        q: "What were the two biggest contributors to LTCM's near-collapse in 1998?",
+        options: [
+          "Too much diversification and too little leverage",
+          "Extreme leverage plus over-trusting models that assumed spreads would behave",
+          "Owning only government bonds outright",
+          "Refusing to trade derivatives at all"
+        ],
+        answer: 1,
+        explain: "LTCM was massively leveraged and trusted models that broke when a flight to quality moved spreads the wrong way."
+      },
+      {
+        q: "Which statement best reflects this course's honest takeaway?",
+        options: [
+          "Understanding derivatives means you should start trading them",
+          "Derivatives are safe now that you understand them",
+          "Understanding derivatives is valuable, but it's not financial advice or a signal to trade them",
+          "A diversified ETF core is unnecessary once you know the Greeks"
+        ],
+        answer: 2,
+        explain: "Knowledge helps you think clearly; it isn't advice to trade, and a low-cost diversified core remains the sensible foundation."
+      }
+    ]);
+  </script>
+</body>
+</html>

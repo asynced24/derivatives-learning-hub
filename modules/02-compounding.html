@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compounding &amp; Time Horizon — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <span class="dlh-eyebrow">Part 1 · Module 2</span>
+          <h1>Compounding &amp; Time Horizon</h1>
+          <p class="dlh-lead">This is the closest thing investing has to magic — and it's not really magic at all, just patience plus a little math. By the end you'll understand why money grows faster the longer you leave it alone, and why <em>when</em> you start usually matters more than <em>how much</em> you start with.</p>
+
+          <!-- ====== MAIN CONTENT GOES HERE ====== -->
+
+          <h2>The snowball that grows itself</h2>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Picture a small snowball at the top of a long hill. You give it a gentle push. As it rolls, it picks up snow — and because it's now a little bigger, the <em>next</em> roll picks up even more. The bigger it gets, the faster it grows. Nobody is pushing harder; the snowball is simply using its own size to grow itself. That self-feeding loop is exactly what your money does when you leave its earnings invested.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <span class="dlh-term" data-term="compounding">Compounding</span> is earning a <span class="dlh-term" data-term="return">return</span> on your <em>past returns</em>, not just on the original money you put in. Each year's growth gets added to your balance, and the next year's growth is calculated on that new, larger balance. Over a long stretch, the earnings on your earnings can dwarf the original deposit.
+          </div>
+
+          <p>Here's the snowball in action. Try the calculator below — change the numbers and watch the green "growth" band swell over the years.</p>
+
+          <div id="w-compound"></div>
+
+          <h2>Simple interest vs. compound interest</h2>
+
+          <p>The easiest way to feel compounding is to compare it to its plainer cousin, <strong>simple interest</strong>. With simple interest you earn the same flat amount every year, calculated only on your original deposit. With compound interest, last year's earnings join the pot and start earning too.</p>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            You invest <strong>$1,000</strong> at a <strong>10% annual return</strong>.
+            <ul>
+              <li><strong>Simple interest</strong> pays a flat $100 every year (10% of the original $1,000). After 3 years you have $1,300. After 30 years, $4,000.</li>
+              <li><strong>Compound interest</strong> pays 10% of your <em>current</em> balance. Year 1: $1,000 → $1,100. Year 2: 10% of $1,100 is $110, so $1,210. Year 3: 10% of $1,210 is $121, so $1,331.</li>
+            </ul>
+            Just $31 ahead after three years — barely noticeable. But the gap never stops widening. After 30 years simple interest gives you $4,000, while compounding gives you about <strong>$17,450</strong>. Same deposit, same rate; the only difference is whether your earnings were allowed to earn.
+          </div>
+
+          <div class="dlh-table-wrap"><table class="dlh-table">
+            <thead><tr><th>After…</th><th>Simple (flat $100/yr)</th><th>Compound (10% on balance)</th><th>Compounding's edge</th></tr></thead>
+            <tbody>
+              <tr><td>3 years</td><td>$1,300</td><td>$1,331</td><td>+$31</td></tr>
+              <tr><td>10 years</td><td>$2,000</td><td>$2,594</td><td>+$594</td></tr>
+              <tr><td>30 years</td><td>$4,000</td><td>$17,449</td><td>+$13,449</td></tr>
+            </tbody>
+          </table></div>
+
+          <p>Notice the shape: the early years look almost identical, then the compound line bends sharply upward. That late-stage acceleration is why people say compounding "rewards patience." The boring early years are the price of admission for the dramatic later ones.</p>
+
+          <h2>A 5-second shortcut: the Rule of 72</h2>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            The <strong>Rule of 72</strong> is a quick mental trick to estimate how long money takes to <em>double</em>. Divide <strong>72</strong> by your annual return percentage, and the answer is roughly the number of years to double.
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            At an <strong>8%</strong> return: 72 ÷ 8 = <strong>9 years</strong> to double. So $10,000 becomes ~$20,000 in about 9 years, ~$40,000 in ~18 years, and ~$80,000 in ~27 years. At <strong>6%</strong>: 72 ÷ 6 = 12 years. At <strong>12%</strong>: 72 ÷ 12 = 6 years. It's an estimate, not a guarantee — but it's close enough to do in your head and great for sanity-checking any "double your money" claim.
+          </div>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span>
+            The Rule of 72 also exposes how badly fees and inflation hurt you, because they work in reverse. If inflation runs at 3%, prices double in about 72 ÷ 3 = 24 years — meaning your cash quietly loses half its buying power over that time if it just sits there.
+          </div>
+
+          <h2>Time horizon: compounding's best friend</h2>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Back to the snowball: a short hill barely lets it grow, while a long hill lets it become a boulder. A long hill also means a small bump in the snow won't stop it — there's plenty of room to recover and keep rolling. Your <em>time horizon</em> is the length of your hill.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            Your <span class="dlh-term" data-term="time-horizon">time horizon</span> is how long until you actually need the money. A longer horizon does two things: it gives compounding more years to do its exponential work, and it gives you room to ride out short-term dips. Markets are <span class="dlh-term" data-term="volatility">volatile</span> — prices swing up and down — so a longer runway lowers the <span class="dlh-term" data-term="risk">risk</span> that you're forced to sell during a bad patch.
+          </div>
+
+          <p>This leads to the single most counter-intuitive truth in investing: <strong>starting early usually beats investing more later.</strong> The extra years are worth more than the extra dollars, because those early dollars get the most rolls down the hill.</p>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            Two friends, both earning a 7% annual return until age 65.
+            <ul>
+              <li><strong>Ava</strong> invests $300/month from age <strong>25 to 35</strong> — just 10 years — then stops and never adds another dollar. Total she put in: <strong>$36,000</strong>.</li>
+              <li><strong>Ben</strong> waits, then invests $300/month from age <strong>35 all the way to 65</strong> — 30 years. Total he put in: <strong>$108,000</strong>.</li>
+            </ul>
+            Ben contributed <em>three times as much</em>. Yet at 65, Ava's pot is worth roughly <strong>$421,000</strong> while Ben's is about <strong>$366,000</strong> — Ava comes out <strong>ahead by tens of thousands</strong>, despite putting in a third of what Ben did. She beat a person who invested three times more, purely because her money had an extra decade to compound first. Those ten early years were doing the heaviest lifting.
+          </div>
+
+          <h2>Play with your own snowball</h2>
+
+          <p>Scroll back to the calculator and enter a <strong>$5,000 starting amount</strong>, <strong>$200 per month</strong>, a <strong>7% return</strong>, and <strong>30 years</strong>. Look at the two numbers it reports: "You contributed" versus "Growth (compounding)." You'll put in about $77,000 of your own money — but the final balance lands somewhere around $285,000. That means <em>most</em> of what you end up with was never your money at all; it's growth the market compounded on top. The shaded band on the chart makes the split visible: the lower part is your contributions, everything above it is the snowball.</p>
+
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            Every example here used a smooth 7% every single year. <strong>Real markets never do that.</strong> A real 7% long-run average is a blur of great years, flat years, and scary double-digit drops along the way — 7% is a rear-view-mirror average, not a promise about next year. The <em>order</em> of those returns matters too: a big loss early, while your balance is still small, hurts far less than the same loss right before you need the money. This is called <strong>sequence-of-returns risk</strong>. Compounding is powerful and real, but it is not a straight line, and nothing here is financial advice.
+          </div>
+
+          <!-- Recap -->
+          <div class="dlh-recap">
+            <h3>🎒 Recap — what to carry forward</h3>
+            <ul>
+              <li><strong>Compounding</strong> means earning returns on your past returns — a snowball that grows itself, accelerating most in the later years.</li>
+              <li><strong>Simple vs. compound:</strong> simple interest pays a flat amount on your original deposit; compound interest pays on your growing balance, and the gap widens forever ($1,000 at 10% → $4,000 simple vs. ~$17,450 compound over 30 years).</li>
+              <li><strong>Rule of 72:</strong> 72 ÷ your return % ≈ years to double. At 8%, money doubles roughly every 9 years.</li>
+              <li><strong>Time horizon</strong> is how long until you need the money; a longer one gives compounding room to work and lets you ride out dips.</li>
+              <li><strong>Start early.</strong> Extra years can beat extra dollars — Ava ended up <em>ahead of</em> Ben while investing one-third as much.</li>
+              <li>Returns are <strong>not smooth</strong>; 7% is a long-run average, and the sequence of good and bad years matters.</li>
+            </ul>
+          </div>
+
+          <!-- Self-check: a quiz container -->
+          <div id="dlh-quiz"></div>
+
+          <!-- Module footer (mark complete + notes + prev/next) is injected by app.js -->
+          <div id="dlh-module-foot"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/modules-data.js"></script>
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: "compounding" });
+
+    DLH.widgets.mountCompound("w-compound");
+
+    DLH.quiz.mount("dlh-quiz", [
+      {
+        q: "In one sentence, what is compounding?",
+        options: [
+          "Earning returns only on the money you originally invested",
+          "Earning returns on your past returns as well as your original money",
+          "Adding the same fixed dollar amount to your account every year",
+          "Selling investments quickly to lock in a fixed gain"
+        ],
+        answer: 1,
+        explain: "Compounding means your earnings themselves start earning, so growth builds on a larger and larger balance."
+      },
+      {
+        q: "You invest $1,000 at 10%. After year 1 it's $1,100. How much does year 2 add under compound interest?",
+        options: ["$100 (10% of the original $1,000)", "$110 (10% of the new $1,100)", "$121", "$200"],
+        answer: 1,
+        explain: "Compound interest applies the rate to the current balance, so year 2 earns 10% of $1,100 = $110."
+      },
+      {
+        q: "Using the Rule of 72, about how long does money take to double at an 8% annual return?",
+        options: ["About 6 years", "About 9 years", "About 12 years", "About 18 years"],
+        answer: 1,
+        explain: "72 ÷ 8 = 9, so money doubles roughly every 9 years at an 8% return."
+      },
+      {
+        q: "Why does a longer time horizon help an investor?",
+        options: [
+          "It guarantees a higher return every single year",
+          "It gives compounding more years to work and room to ride out short-term dips",
+          "It removes all risk from investing",
+          "It lets you avoid ever contributing more money"
+        ],
+        answer: 1,
+        explain: "More time lets compounding grow your balance and lets you recover from short-term volatility instead of selling at a low."
+      },
+      {
+        q: "Ava invests for 10 early years and stops; Ben invests three times as much but starts 10 years later. By retirement, Ava actually ends up ahead. What does this show?",
+        options: [
+          "Investing more money always wins regardless of timing",
+          "Starting early can matter more than investing more later",
+          "Compounding only works if you never stop contributing",
+          "Time horizon has no effect on final balance"
+        ],
+        answer: 1,
+        explain: "Ava's early dollars had an extra decade to compound, so starting early outweighed Ben's larger total contributions."
+      }
+    ]);
+  </script>
+</body>
+</html>

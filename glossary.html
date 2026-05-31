@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glossary — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+          <span class="dlh-eyebrow">Reference</span>
+          <h1>📖 Glossary</h1>
+          <p class="dlh-lead">Every term used across the modules, in plain English. Search by word or by meaning.</p>
+          <input type="search" class="dlh-search" id="dlh-gloss-search" placeholder="Search terms… (e.g. “premium”, “fee”, “loan”)" aria-label="Search glossary">
+          <p class="dlh-muted" id="dlh-gloss-count" style="font-size:.82rem"></p>
+          <dl class="dlh-glossary-grid" id="dlh-gloss-list"></dl>
+          <p class="dlh-gloss-empty" id="dlh-gloss-empty" style="display:none">No terms match that search.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/modules-data.js"></script>
+  <script src="assets/js/glossary-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/quiz.js"></script>
+  <script src="assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: null });
+    (function () {
+      var list = document.getElementById("dlh-gloss-list");
+      var empty = document.getElementById("dlh-gloss-empty");
+      var count = document.getElementById("dlh-gloss-count");
+      var search = document.getElementById("dlh-gloss-search");
+
+      var sorted = DLH.glossary.slice().sort(function (a, b) { return a.term.localeCompare(b.term); });
+      list.innerHTML = sorted.map(function (g) {
+        return '<div class="dlh-gloss-item" id="term-' + g.key + '"><dt>' + g.term + '</dt><dd>' + g.def + '</dd></div>';
+      }).join("");
+      count.textContent = sorted.length + " terms";
+
+      function filter() {
+        var q = search.value.trim().toLowerCase();
+        var shown = 0;
+        sorted.forEach(function (g) {
+          var el = document.getElementById("term-" + g.key);
+          var match = !q || g.term.toLowerCase().indexOf(q) > -1 || g.def.toLowerCase().indexOf(q) > -1;
+          el.classList.toggle("hidden", !match);
+          if (match) shown++;
+        });
+        empty.style.display = shown ? "none" : "block";
+        count.textContent = shown + (q ? " match" + (shown === 1 ? "" : "es") : " terms");
+      }
+      search.addEventListener("input", filter);
+
+      // deep-link highlight (#term-strike)
+      if (location.hash && location.hash.indexOf("#term-") === 0) {
+        var target = document.getElementById(location.hash.slice(1));
+        if (target) { target.scrollIntoView({ block: "center" }); target.classList.add("flash"); }
+      }
+    })();
+  </script>
+</body>
+</html>

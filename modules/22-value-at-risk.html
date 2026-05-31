@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Measuring Risk — Value at Risk — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <span class="dlh-eyebrow">Part 4 · Module 22</span>
+          <h1>Measuring Risk — Value at Risk</h1>
+          <p class="dlh-lead">A big bank might hold tens of thousands of positions — stocks, bonds, swaps, options, all moving at once. The boss walks in and asks one blunt question: "How much could we lose?" This module is about how the industry squeezes that whole tangled portfolio into a single dollar number, why that number is so seductive — and why it has fooled some very smart people very badly.</p>
+
+          <!-- ====== MAIN CONTENT ====== -->
+
+          <h2>1. The one-sentence risk number</h2>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Think of a weather forecast that says "90% chance it won't rain more than 5mm tomorrow." It doesn't promise dry weather, and it says nothing about the freak storm in the remaining 10% of days. But it's a single, sayable line a busy person can plan around. <span class="dlh-term" data-term="value-at-risk">Value at Risk</span> is exactly that kind of forecast — but for money. It compresses every Greek letter and every position in a portfolio into one sentence a senior manager can repeat in a meeting.
+          </div>
+
+          <p>Every senior manager wants the same thing: one number that answers "how bad can things get?" VaR is attractive precisely because it's easy to understand and easy to say out loud. But to read it correctly, you have to pull its sentence apart into three separate pieces.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A VaR statement always has this shape: <strong>"We are X% confident we will NOT lose more than $Y over the next N days."</strong> It has three knobs:
+            <ul>
+              <li><strong>N — the time horizon.</strong> Over how many days are we measuring the possible loss? (1 day, 10 days…)</li>
+              <li><strong>X% — the confidence level.</strong> How sure do we want to be? 99% is the regulators' standard.</li>
+              <li><strong>$Y — the loss amount.</strong> The actual dollar figure. <em>This</em> is "the VaR." It's the loss that has only a (100 − X)% chance of being exceeded over N days.</li>
+            </ul>
+          </div>
+
+          <p>Read that last line slowly, because it's the whole idea. If X is 99%, then (100 − X) is 1% — so the VaR is the loss level that you'd expect to blow past only about 1 day in every 100.</p>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            A trading desk reports a <strong>"1-day 99% VaR of $10 million."</strong> Unpacked: over the <strong>next 1 day</strong> (N = 1), they are <strong>99% confident</strong> (X = 99) they will <strong>not lose more than $10 million</strong> ($Y = 10M). Flip it around to feel the danger: on roughly <strong>1 trading day in 100</strong>, they'd expect to lose <em>more</em> than $10 million. With about 250 trading days in a year, that's a couple of "VaR-busting" days a year — by design, not by accident.
+          </div>
+
+          <p>One more piece of plumbing. Banks usually estimate VaR over 1 day first — because there simply isn't enough clean data to model 10-day moves directly — and then stretch it out. Bank regulators (the Basel Committee) require a <strong>10-day, 99% VaR</strong> for market risk, and the bank must hold capital of at least three times that figure as a cushion (adapted from Hull, ch. 21). So this single number directly decides how much money a bank must lock away and cannot lend or invest. It's not academic — it's load-bearing.</p>
+
+          <h2>2. The picture: a curve with a shaded tail</h2>
+
+          <p>VaR lives on a probability distribution of your portfolio's possible gains and losses. Gains sit on the right, losses on the left. VaR is a cutoff line out in that <strong>left tail</strong> — the loss side.</p>
+
+          <figure class="dlh-fig">
+            <svg viewBox="0 0 640 250" role="img" aria-label="A bell-shaped distribution of portfolio outcomes with the loss tail beyond the VaR cutoff shaded">
+              <!-- axis -->
+              <line x1="40" y1="200" x2="610" y2="200" stroke="var(--ink-faint)" stroke-width="1.5"/>
+              <!-- shaded tail (left of cutoff) -->
+              <path d="M40 200 C 90 199, 120 196, 150 188 L 150 200 Z"
+                    fill="var(--bad)" fill-opacity=".55" stroke="none"/>
+              <!-- full bell curve outline -->
+              <path d="M40 200 C 90 199, 120 196, 150 188 C 210 173, 250 70, 325 66 C 400 70, 440 173, 500 188 C 530 196, 560 199, 610 200"
+                    fill="var(--brand)" fill-opacity=".12" stroke="var(--brand)" stroke-width="2"/>
+              <!-- cutoff line -->
+              <line x1="150" y1="200" x2="150" y2="120" stroke="var(--bad)" stroke-width="2" stroke-dasharray="5 3"/>
+              <!-- center line -->
+              <line x1="325" y1="200" x2="325" y2="70" stroke="var(--ink-faint)" stroke-width="1" stroke-dasharray="3 3"/>
+              <!-- labels -->
+              <text x="150" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bad)">VaR cutoff ($Y)</text>
+              <text x="95" y="225" text-anchor="middle" font-size="11" fill="var(--bad)">worst (100−X)%</text>
+              <text x="95" y="239" text-anchor="middle" font-size="11" fill="var(--bad)">of outcomes</text>
+              <text x="325" y="225" text-anchor="middle" font-size="11" fill="var(--ink-soft)">no change</text>
+              <text x="540" y="225" text-anchor="middle" font-size="11" fill="var(--ink-soft)">gains →</text>
+              <text x="325" y="50" text-anchor="middle" font-size="12" fill="var(--ink)">Distribution of portfolio gain/loss over N days</text>
+              <text x="55" y="195" font-size="11" fill="var(--ink-soft)">← losses</text>
+            </svg>
+            <figcaption>VaR is the dotted cutoff in the loss tail. The shaded red sliver is the worst (100−X)% of outcomes — VaR is the dollar loss at the edge of that sliver, not the average of it.</figcaption>
+          </figure>
+
+          <p>Stare at the shaded sliver for a moment, because the single most important limitation of VaR hides right there — and we'll come back to it in Section 4.</p>
+
+          <h2>3. How is it actually estimated?</h2>
+
+          <p>You don't need the heavy math, just the two main recipes. Both try to build that distribution; they just disagree on <em>how</em>.</p>
+
+          <h3>Recipe A — historical simulation (replay the past)</h3>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <strong>Historical simulation</strong> uses the recent past as a menu of "what could happen tomorrow." Take the last ~500 days of market moves. Then ask: "What if tomorrow's percentage moves were exactly like Day 1's? Like Day 2's? …like Day 500's?" Each past day becomes one <em>scenario</em>, you re-price today's portfolio under it, and you collect 500 possible gains and losses. Rank them, and the loss sitting at the 99th-percentile point is your 1-day 99% VaR.
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            Hull runs this on a real $10 million portfolio spread across four stock indices (the Dow, FTSE 100, CAC 40, and Nikkei 225), valued on <strong>25 September 2008</strong> — right in the teeth of the financial crisis. Replaying 500 days of history produces 500 loss scenarios. Ranked worst-to-best, the <strong>fifth-worst loss is about $253,000</strong>, and that's the 1-day 99% VaR. Stretched to the regulators' 10-day horizon (multiply by the square root of 10 ≈ 3.16), it becomes roughly <strong>$800,000</strong> (adapted from Hull, ch. 21). The worst single scenario in the set, fittingly, was the day Lehman Brothers collapsed.
+          </div>
+
+          <h3>Recipe B — the variance–covariance method (assume a bell curve)</h3>
+
+          <p>The second recipe skips replaying history and instead <em>assumes</em> the portfolio's returns follow a tidy bell curve. To draw that bell, you need just two ingredients per asset and one between them:</p>
+
+          <div class="dlh-2col">
+            <div>
+              <ul>
+                <li>Each asset's <span class="dlh-term" data-term="volatility">volatility</span> — how widely it tends to swing. A wider swing means a wider bell, which means a bigger VaR.</li>
+              </ul>
+            </div>
+            <div>
+              <ul>
+                <li>The <span class="dlh-term" data-term="correlation">correlation</span> between assets — whether they tend to move together or apart. This is where the magic of <span class="dlh-term" data-term="diversification">diversification</span> shows up.</li>
+              </ul>
+            </div>
+          </div>
+
+          <p>Once you have a bell curve, VaR is just a fixed number of standard deviations out into the tail (for 99%, about 2.33 of them). It's fast and clean — and, as we'll see, that cleanliness is exactly its weakness.</p>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span>
+            <strong>Diversification reduces VaR.</strong> If two positions don't move in perfect lockstep — i.e. their correlation is below 1 — then on most days one cushions the other, the combined swings are smaller than the sum of the parts, and the VaR of the whole is <em>less</em> than the VaRs added up. A portfolio's total risk is almost always smaller than the sum of its pieces. (Quietly remember the words "on most days" — Section 5 will pull that rug out.)
+          </div>
+
+          <h2>4. The crucial limitation: VaR tells you the door, not the cliff</h2>
+
+          <p>Here is the trap that every serious risk manager has to internalize. VaR answers "how bad can things get?" — but only up to a threshold. It tells you the loss you'd <em>reach</em> on a bad day. It tells you <strong>nothing</strong> about how bad things get <em>beyond</em> that point.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            VaR is like a fence at the edge of a field with a sign: "1% chance you go past this fence." Useful! But the sign never tells you what's on the other side — a gentle slope, or a thousand-foot cliff. Two portfolios can have the <em>identical</em> VaR (same fence) while one drops you onto soft grass and the other off a cliff. VaR can't tell them apart, because it only looks at the fence line, never past it.
+          </div>
+
+          <p>This is a genuine, well-known weakness, not a nitpick. A trader could even be tempted to build a portfolio that looks calm at the fence but hides catastrophic losses just beyond it — and VaR would happily report a comforting number. The fix is to ask a second question.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <strong>Expected shortfall</strong> (also called <em>conditional VaR</em> or C-VaR) answers: "If we <em>do</em> have one of those bad days beyond the cutoff, how much do we lose <em>on average</em>?" Where VaR asks "how bad can things get?", expected shortfall asks "if things get bad, how bad on average?" — it averages the losses in that shaded tail instead of just reading the value at its edge (adapted from Hull, ch. 21).
+          </div>
+
+          <h2>5. Stress testing — imagining the storm VaR ignores</h2>
+
+          <p>Both VaR recipes lean on "normal times." Historical simulation assumes the recent past resembles tomorrow; the variance–covariance method assumes a polite bell curve. Real catastrophes don't read those memos. So the industry bolts on a deliberate complement.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <span class="dlh-term" data-term="stress-testing">Stress testing</span> means deliberately imagining extreme, even ugly, scenarios — a 1987-style crash, a 2008-style credit freeze, an overnight interest-rate shock — and asking "what happens to our portfolio <em>then</em>?" It throws out the normal-times math entirely and asks, by hand, what a genuine disaster would do. VaR tells you about ordinary turbulence; stress testing tells you about the once-in-a-decade storm.
+          </div>
+
+          <p>The two work as a pair. VaR gives you the day-to-day weather report; stress testing makes you rehearse the hurricane. A risk team that runs only one of them is half-blind.</p>
+
+          <h2>6. The false comfort of a single number</h2>
+
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            In the run-up to 2008, VaR gave a lot of people <strong>false comfort</strong> — calm green numbers right up until the floor fell out. Three deep flaws were hiding inside that one tidy figure:
+            <ul>
+              <li><strong>It's blind beyond the cutoff.</strong> VaR reports the fence, never the cliff behind it. Real markets have <em>fat tails</em> — disasters far larger and more frequent than a neat bell curve predicts — and VaR sees none of that depth.</li>
+              <li><strong>It assumes the past resembles the future.</strong> Both recipes are trained on recent, mostly-calm history. A risk that never appeared in the last 500 days reads as "impossible" — until it isn't.</li>
+              <li><strong>Correlations jump toward 1 in a crisis.</strong> The diversification that shrinks VaR in calm times relies on assets <em>not</em> all falling together. In a panic, that assumption shatters — <span class="dlh-term" data-term="correlation">correlation</span> spikes toward 1, everything sells off at once, and the "diversified" portfolio loses far more than the model promised.</li>
+            </ul>
+            The lesson isn't "VaR is useless." It's <strong>humility</strong>: a single number can hide catastrophic risk. VaR is a flashlight pointed at the normal — never confuse the lit patch for the whole dark room. Pair it with expected shortfall and stress testing, and never, ever mistake "99% confident" for "safe."
+          </div>
+
+          <p>Used with that humility, VaR is genuinely valuable — it's the common language of bank risk, the basis for how much capital regulators make banks hold, and a fast daily pulse-check. The danger was never the number itself. It was forgetting the 1%.</p>
+
+          <!-- Recap -->
+          <div class="dlh-recap">
+            <h3>🎒 Recap — what to carry forward</h3>
+            <ul>
+              <li><strong>VaR is one sentence:</strong> "We are X% confident we won't lose more than $Y over the next N days." Three knobs: horizon N, confidence X%, loss $Y.</li>
+              <li>A <strong>"1-day 99% VaR of $10M"</strong> means: on about 1 trading day in 100, you'd expect to lose more than $10M.</li>
+              <li>Two ways to estimate it: <strong>historical simulation</strong> (replay past days as scenarios) and the <strong>variance–covariance method</strong> (assume a bell curve from volatilities + correlations).</li>
+              <li><strong>Diversification reduces VaR</strong> because assets with correlation below 1 don't all fall together — on most days.</li>
+              <li>VaR's crucial blind spot: it gives the <em>threshold</em>, not how bad losses get <em>beyond</em> it. <strong>Expected shortfall</strong> (conditional VaR) answers "if it's a bad day, how bad on average?"</li>
+              <li><strong>Stress testing</strong> is the complement — deliberately imagining extreme scenarios the normal-times math would miss.</li>
+              <li>VaR gave <strong>false comfort before 2008</strong>: blind to fat tails, assumes the past predicts the future, and correlations leap toward 1 in a crisis so everything falls together. A single number can hide catastrophic risk.</li>
+            </ul>
+          </div>
+
+          <!-- Self-check -->
+          <div id="dlh-quiz"></div>
+
+          <!-- Module footer (mark complete + notes + prev/next) is injected by app.js -->
+          <div id="dlh-module-foot"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/modules-data.js"></script>
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: "value-at-risk" });
+
+    DLH.quiz.mount("dlh-quiz", [
+      {
+        q: "A desk reports a \"1-day 99% VaR of $10 million.\" What does that actually mean?",
+        options: [
+          "They can never lose more than $10 million",
+          "On about 1 trading day in 100, they'd expect to lose more than $10 million",
+          "They will lose exactly $10 million tomorrow",
+          "Their average daily loss is $10 million"
+        ],
+        answer: 1,
+        explain: "99% confidence leaves a 1% tail, so on roughly 1 day in 100 the loss is expected to exceed the $10M VaR figure."
+      },
+      {
+        q: "Which three pieces make up every VaR statement?",
+        options: [
+          "Interest rate, strike price, and expiry",
+          "Time horizon (N), confidence level (X%), and loss amount ($Y)",
+          "Volatility, delta, and gamma",
+          "Mean, median, and mode"
+        ],
+        answer: 1,
+        explain: "VaR is built from a time horizon N, a confidence level X%, and the resulting dollar loss $Y at the (100−X)th percentile."
+      },
+      {
+        q: "What is the key idea behind the historical simulation method?",
+        options: [
+          "Assume returns follow a perfect bell curve",
+          "Replay each of the recent past days as a possible scenario for tomorrow, then rank the losses",
+          "Ask senior managers to guess the worst case",
+          "Use only the single worst day ever recorded"
+        ],
+        answer: 1,
+        explain: "Historical simulation turns each recent day's market moves into one scenario, re-prices the portfolio, and reads VaR off the ranked losses."
+      },
+      {
+        q: "What is the crucial limitation that expected shortfall is designed to fix?",
+        options: [
+          "VaR takes too long to compute",
+          "VaR tells you the loss threshold but nothing about how bad losses get beyond it",
+          "VaR ignores the interest rate",
+          "VaR can only be used for stocks"
+        ],
+        answer: 1,
+        explain: "VaR reports the cutoff loss but is silent about the tail beyond it; expected shortfall averages those beyond-cutoff losses."
+      },
+      {
+        q: "Why did VaR give false comfort before the 2008 crisis?",
+        options: [
+          "It overstated risk so badly that banks held too much capital",
+          "It's blind beyond the cutoff, assumes the past resembles the future, and correlations jump toward 1 in a crisis",
+          "It only worked for European options",
+          "It required no historical data at all"
+        ],
+        answer: 1,
+        explain: "VaR misses fat tails beyond its cutoff, leans on calm recent history, and ignores that diversification collapses when correlations spike toward 1 in a panic."
+      }
+    ]);
+  </script>
+</body>
+</html>

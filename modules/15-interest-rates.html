@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interest Rates & the Yield Curve — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <span class="dlh-eyebrow">Part 4 · Module 15</span>
+          <h1>Interest Rates &amp; the Yield Curve</h1>
+          <p class="dlh-lead">Back in Module 4 you met bonds as "lending money for interest." Now we go under the hood: what an interest rate actually <em>is</em>, how a future dollar is worth less than a dollar today, how that prices a bond, and what the famous yield curve is telling you. These ideas are the foundation for every rate-based derivative ahead.</p>
+
+          <!-- ====== MAIN CONTENT GOES HERE ====== -->
+
+          <h2>1. There isn't one interest rate — there are many</h2>
+          <p>People say "the interest rate" as if there's a single number. In reality, every loan has its own rate, and the rate depends mostly on one thing: <strong>how likely you are to be paid back</strong>. The riskier the borrower, the higher the rate they have to promise to attract lenders. That's why your credit card charges more than a mortgage, and a mortgage charges more than a government bond.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Lending money is like letting a friend borrow your car. If it's your careful, reliable friend, you barely think about it. If it's the friend who's totaled two cars already, you'll want something extra for the risk — a deposit, a favor, <em>something</em>. An interest rate is that "something extra," and shakier borrowers pay more of it. The technical name for "chance the borrower doesn't pay you back" is <strong>credit risk</strong>.
+          </div>
+
+          <p>A few rates worth knowing by name (adapted from Hull, ch. 4):</p>
+          <div class="dlh-table-wrap"><table class="dlh-table">
+            <thead><tr><th>Rate</th><th>Who's borrowing</th><th>Why it matters</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Treasury rates</strong></td><td>A government, borrowing in its own currency (via Treasury bills and bonds)</td><td>Usually treated as the safest rate around — a government can always print its own currency to pay you back.</td></tr>
+              <tr><td><strong>Interbank rates</strong> (the LIBOR-type rates)</td><td>Big banks lending short-term cash to each other</td><td>For years these were the reference rate for trillions in loans and derivatives. They carry a sliver of credit risk, since even a strong bank can fail.</td></tr>
+              <tr><td><strong>Repo rates</strong></td><td>A dealer borrowing cash by temporarily selling securities it owns</td><td>A loan backed by collateral, so very little credit risk — the lender keeps the securities if the borrower defaults.</td></tr>
+            </tbody>
+          </table></div>
+
+          <p>For pricing derivatives, traders need a <span class="dlh-term" data-term="zero-rate">"risk-free" rate</span> — the return you'd earn with essentially zero chance of not being paid. You might expect that to be the Treasury rate, but in practice dealers historically used interbank rates (and, after the 2008 crisis, even safer overnight rates) as their working stand-in for risk-free. Hold that thought — we'll come back to why "risk-free" is a slippery label in the Reality check.</p>
+
+          <h2>2. A dollar tomorrow is worth less than a dollar today</h2>
+          <p>This is the single most important idea in the whole module. Money has a <strong>time value</strong>: a dollar in your hand today is worth more than a promised dollar next year, because today's dollar can be invested and grow.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A <span class="dlh-term" data-term="zero-rate">zero rate</span> (or "zero-coupon rate," or "spot rate") is the return on a single lump sum that's invested today and repaid in full — principal plus all interest — at <em>one</em> future date, with no payments in between. A 5-year zero rate of 5% means $100 invested today becomes about $128 in five years, and you touch none of it until then.
+          </div>
+
+          <p>Run that engine backwards and you get a <span class="dlh-term" data-term="discount-factor">discount factor</span>: the multiplier that turns a future dollar into its value <em>today</em>. If money grows by a factor going forward, you divide by that same factor coming back. A future dollar is always worth less than $1 today, so every discount factor is below 1.</p>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            Suppose the 1-year rate is 5% and the 2-year rate is 6%. You're promised three future cash flows. What are they worth today?
+            <ul>
+              <li><strong>$100 in 1 year</strong> → discount factor ≈ 0.95 → worth about <strong>$95.12</strong> today.</li>
+              <li><strong>$100 in 2 years</strong> → discount factor ≈ 0.89 → worth about <strong>$88.69</strong> today.</li>
+              <li><strong>$100 today</strong> → no discounting needed → worth exactly <strong>$100</strong>.</li>
+            </ul>
+            Add them up and the bundle is worth roughly <strong>$283.81</strong> today, even though it pays out $300 in total. The $16 gap is the time value of money — the cost of waiting. Notice the farther-out dollar gets discounted harder.
+          </div>
+
+          <h2>3. A bond is just a stack of discounted cash flows</h2>
+          <p>Now bonds click into place. A <span class="dlh-term" data-term="bond">bond</span> pays you a series of <span class="dlh-term" data-term="coupon">coupons</span> (regular interest) and then returns your face value at the end. To find its fair price, you discount each of those payments back to today and add them up. Far-off payments contribute less; near payments contribute more.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <strong>Bond price = the sum of all its future cash flows, each discounted back to today.</strong> The accurate way is to discount each cash flow at the zero rate matching <em>its own</em> date, rather than using one blanket rate for all of them.
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            Take Hull's 2-year Treasury bond (adapted from ch. 4): $100 face value, a 6% coupon paid as $3 every six months, with these zero rates — 5.0% at 6 months, 5.8% at 1 year, 6.4% at 1.5 years, 6.8% at 2 years. Discount each payment at its own rate:
+            <ul>
+              <li>$3 at 6 months → ≈ $2.93</li>
+              <li>$3 at 1 year → ≈ $2.83</li>
+              <li>$3 at 1.5 years → ≈ $2.73</li>
+              <li>$103 (final coupon + face value) at 2 years → ≈ $89.90</li>
+            </ul>
+            Total ≈ <strong>$98.39</strong>. That's the bond's fair price. If you instead ask "what single rate, applied to every cash flow, reproduces that $98.39?", you get the bond's <span class="dlh-term" data-term="yield">yield</span> — here about <strong>6.76%</strong>. The yield is a convenient one-number summary of all those individual rates.
+          </div>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span>
+            Price and yield move in <em>opposite</em> directions. If rates in the market rise, the discount factors shrink, every future payment is worth less today, and the bond's price falls. If rates drop, existing bonds become more valuable and prices rise. That seesaw is the heart of the next two sections.
+          </div>
+
+          <h2>4. The yield curve: a picture of rates across time</h2>
+          <p>So far we've used a <em>different</em> rate for each maturity. Plot those rates — rate on the vertical axis, term to maturity on the horizontal — and you get the <span class="dlh-term" data-term="yield-curve">yield curve</span>, also called the <span class="dlh-term" data-term="term-structure">term structure</span> of interest rates. It's one of the most-watched charts in all of finance.</p>
+
+          <figure class="dlh-fig">
+            <svg viewBox="0 0 640 300" role="img" aria-label="Two yield curves: a normal upward-sloping curve and an inverted downward-sloping curve">
+              <!-- axes -->
+              <line x1="60" y1="250" x2="610" y2="250" stroke="var(--ink-faint)" stroke-width="1.5"/>
+              <line x1="60" y1="40" x2="60" y2="250" stroke="var(--ink-faint)" stroke-width="1.5"/>
+              <text x="335" y="285" text-anchor="middle" font-size="13" fill="var(--ink-soft)">Term to maturity  →  (1y … 30y)</text>
+              <text x="22" y="150" text-anchor="middle" font-size="13" fill="var(--ink-soft)" transform="rotate(-90 22 150)">Interest rate  →</text>
+              <!-- normal (upward) curve -->
+              <path d="M70,215 C200,150 360,105 600,75" fill="none" stroke="var(--good)" stroke-width="3"/>
+              <circle cx="600" cy="75" r="4" fill="var(--good)"/>
+              <text x="470" y="95" font-size="13" font-weight="700" fill="var(--good)">Normal (upward)</text>
+              <!-- inverted (downward) curve -->
+              <path d="M70,95 C220,150 380,200 600,225" fill="none" stroke="var(--bad, #c0392b)" stroke-width="3" stroke-dasharray="7 5"/>
+              <circle cx="600" cy="225" r="4" fill="var(--bad, #c0392b)"/>
+              <text x="430" y="218" font-size="13" font-weight="700" fill="var(--bad, #c0392b)">Inverted (downward)</text>
+              <!-- short-end label -->
+              <text x="70" y="232" text-anchor="middle" font-size="11" fill="var(--ink-soft)">short term</text>
+              <text x="600" y="252" text-anchor="middle" font-size="11" fill="var(--ink-soft)">long term</text>
+            </svg>
+            <figcaption>A <strong>normal</strong> curve slopes up — longer loans pay more, the usual state of the world. An <strong>inverted</strong> curve slopes down — short-term rates sit <em>above</em> long-term ones, which is unusual and widely watched.</figcaption>
+          </figure>
+
+          <p>Curves come in three broad shapes:</p>
+          <ul>
+            <li><strong>Normal (upward-sloping):</strong> longer maturities pay higher rates. This is the everyday case — lenders want extra reward for tying up money longer and for the added uncertainty.</li>
+            <li><strong>Flat:</strong> short and long rates are roughly equal. Often a transition state, when the market is unsure which way things are heading.</li>
+            <li><strong>Inverted (downward-sloping):</strong> short-term rates are <em>higher</em> than long-term rates. Unusual — it means markets expect rates (and often the economy) to cool down ahead.</li>
+          </ul>
+
+          <p>An inverted curve is famous for one thing: historically, it has tended to appear before <strong>recessions</strong>. When investors expect a slowdown, they expect the central bank to cut rates later, so long-term rates drift below today's short-term rates — and the curve flips. It's earned a reputation as a recession warning light.</p>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span>
+            The honest caveat: an inverted curve is a <em>signal</em>, not a guarantee. It has often preceded recessions, but it has also flashed and been wrong, and the timing can be off by many months to over a year. It's one indicator among many — useful context, not a crystal ball.
+          </div>
+
+          <h2>5. Duration: how much a bond lurches when rates move</h2>
+          <p>You now know rising rates push bond prices down. The natural next question is: <em>by how much?</em> That's exactly what duration answers.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Think of a seesaw. A short, stubby seesaw barely tilts when you push one end. A long one swings dramatically. A bond's <strong>duration</strong> is how long that seesaw is: longer-dated, lower-coupon bonds have "longer seesaws" and swing more in price when rates move. Bonds that pay you back sooner and bigger (high coupon, short maturity) are stubby and barely budge.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <span class="dlh-term" data-term="duration">Duration</span> measures a bond's price sensitivity to interest-rate changes, quoted in years. The rule of thumb: <strong>a bond's price moves by roughly (its duration) percent for every 1% (100 basis points) move in rates</strong>, in the opposite direction. Longer maturity and lower coupons both push duration up.
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            A bond has a duration of <strong>7</strong>. Rates suddenly rise by <strong>1%</strong>. Estimated price change: 7 × 1% ≈ a <strong>7% drop</strong> in price. If instead rates <em>fell</em> 1%, you'd expect roughly a 7% gain. Compare that to a bond with duration 2: the same 1% move only nudges it about 2%. Same rate shock, very different ride — that's why duration is a portfolio manager's go-to risk gauge.
+          </div>
+
+          <p>There's a refinement. Duration assumes price and rates move in a straight line, but the real relationship is gently <em>curved</em>. <span class="dlh-term" data-term="convexity">Convexity</span> is the name for that curvature — the correction that makes the estimate more accurate for larger rate moves. For small wiggles, duration alone is fine; for big swings, convexity matters.</p>
+
+          <h2>6. Forward rates and FRAs: locking in a rate for later</h2>
+          <p>One last tool. The yield curve doesn't just tell you today's rates — it secretly implies what the market expects rates to be in the future. Those baked-in future rates are called <span class="dlh-term" data-term="forward-rate">forward rates</span>.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A <span class="dlh-term" data-term="forward-rate">forward rate</span> is the interest rate, agreed today, that applies to a loan or deposit covering a future period — say "the 6-month rate, starting one year from now." If you know today's 1-year and 2-year rates, you can back out the implied rate for that second year.
+          </div>
+
+          <p>You can do more than calculate a forward rate — you can <em>lock it in</em> with a contract. A <span class="dlh-term" data-term="fra">forward rate agreement (FRA)</span> is an agreement to fix an interest rate now for a set amount borrowed or lent over a future period. If you'll need to borrow in six months and you're nervous rates might jump, an FRA lets you nail down your rate today. It's the interest-rate cousin of the forwards you met back in Module 8 — same "lock the price now, settle later" DNA, applied to a rate instead of an asset.</p>
+
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            Three honest cautions before you move on:
+            <ul>
+              <li><strong>"Risk-free" isn't truly risk-free.</strong> Even government and top-bank rates carry some risk — of inflation eroding your return, of policy shocks, and in extreme cases of default. "Risk-free" is a useful modelling fiction, not a literal promise.</li>
+              <li><strong>Duration is a straight-line approximation.</strong> The "7% drop for a 1% rise" rule works for small moves but overstates the damage on big ones, because the real price–rate curve bends. That bend is convexity, and ignoring it bites hardest exactly when rates move a lot.</li>
+              <li><strong>An inverted yield curve is a signal, not a crystal ball.</strong> It has a strong track record before recessions, but it has been wrong, and it never tells you <em>when</em>. Treat it as one input, never a prophecy.</li>
+            </ul>
+          </div>
+
+          <!-- Recap -->
+          <div class="dlh-recap">
+            <h3>🎒 Recap — what to carry forward</h3>
+            <ul>
+              <li>There's no single interest rate — each rate reflects the borrower's <strong>credit risk</strong>; safer borrowers pay less.</li>
+              <li>A <strong>zero rate</strong> is the return on one lump sum repaid at a single future date; the <strong>discount factor</strong> turns a future dollar into today's value (always below 1).</li>
+              <li>A <strong>bond's price</strong> is the sum of its coupons and face value, each discounted back to today; its <strong>yield</strong> is the single rate that reproduces that price. Price and yield move in opposite directions.</li>
+              <li>The <strong>yield curve</strong> plots rate vs. term: normal (up), flat, or inverted (down). An inverted curve often precedes recessions — a signal, not a guarantee.</li>
+              <li><strong>Duration</strong> ≈ percent price move per 1% rate move (duration 7 → ~7% drop if rates rise 1%); longer maturity and lower coupons mean bigger swings. <strong>Convexity</strong> corrects the straight-line estimate for large moves.</li>
+              <li><strong>Forward rates</strong> are future rates implied by today's curve; an <strong>FRA</strong> lets you lock one in today — the rate version of a forward contract.</li>
+            </ul>
+          </div>
+
+          <!-- Self-check: a quiz container -->
+          <div id="dlh-quiz"></div>
+
+          <!-- Module footer (mark complete + notes + prev/next) is injected by app.js -->
+          <div id="dlh-module-foot"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/modules-data.js"></script>
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: "interest-rates" });
+
+    DLH.quiz.mount("dlh-quiz", [
+      {
+        q: "Why don't all borrowers pay the same interest rate?",
+        options: [
+          "Rates are set randomly by each lender",
+          "The rate reflects credit risk — riskier borrowers must promise more",
+          "Only the loan size matters, not the borrower",
+          "Governments fix every rate in the economy"
+        ],
+        answer: 1,
+        explain: "The bigger the chance you won't be paid back, the higher the rate a borrower must promise to attract lenders."
+      },
+      {
+        q: "What does a discount factor do?",
+        options: [
+          "Turns a future dollar into its value today (a multiplier below 1)",
+          "Increases the value of future cash flows above their face amount",
+          "Converts dollars into another currency",
+          "Measures a bond's credit rating"
+        ],
+        answer: 0,
+        explain: "Because money has time value, a future dollar is worth less than $1 today, so every discount factor is below 1."
+      },
+      {
+        q: "How is a bond's fair price calculated?",
+        options: [
+          "By adding up its coupons without any discounting",
+          "By taking only its face value",
+          "By summing every future cash flow, each discounted back to today",
+          "By multiplying the coupon by the number of years"
+        ],
+        answer: 2,
+        explain: "A bond's price is the present value of all its cash flows — each coupon and the face value discounted at the matching rate."
+      },
+      {
+        q: "An inverted yield curve (short rates above long rates) is famous for…",
+        options: [
+          "Guaranteeing the stock market will rise",
+          "Often preceding recessions — though it's a signal, not a guarantee",
+          "Meaning interest rates can never change again",
+          "Proving a bond has zero duration"
+        ],
+        answer: 1,
+        explain: "Inversions have historically tended to appear before recessions, but they can be wrong and never tell you the timing."
+      },
+      {
+        q: "A bond has a duration of 7 and rates rise by 1%. Roughly what happens to its price?",
+        options: [
+          "It rises about 7%",
+          "It falls about 7%",
+          "It is unaffected by rate changes",
+          "It falls exactly 1%"
+        ],
+        answer: 1,
+        explain: "Duration ≈ percent price move per 1% rate move, in the opposite direction — so a 1% rise means roughly a 7% price drop (convexity refines this for big moves)."
+      }
+    ]);
+  </script>
+</body>
+</html>

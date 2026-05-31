@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Rules Options Obey — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <span class="dlh-eyebrow">Part 4 · Module 16</span>
+          <h1>The Rules Options Obey</h1>
+          <p class="dlh-lead">Before anyone reaches for a fancy pricing formula, an option's price has to obey a handful of ironclad rules — rules that come not from a model but from a single idea: <em>you can't get something for nothing</em>. This module gives you those rules, grounded in Hull's chapter on the properties of stock options, so the pricing models in the next two modules have solid ground to stand on.</p>
+
+          <!-- ====== MAIN CONTENT GOES HERE ====== -->
+
+          <h2>1. The one principle behind everything: no free lunch</h2>
+          <p>Everything in this module flows from a single, almost boringly obvious idea. Let's name it first, because the rest is just consequences.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Imagine a corner shop selling £20 notes for £18. You'd buy every one, walk next door, and sell them for £20 — pocketing £2 each, risk-free, forever. Of course no shop does this: the moment such a deal appeared, a flood of buyers would snap it up until the price snapped back to £20. Markets work the same way. Any "guaranteed money for nothing" deal gets devoured the instant it appears. So when we want to know what an option <em>must</em> be worth, we don't need a crystal ball — we just ask: "what price would leave a free £20 note lying on the floor?" That price can't survive.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <span class="dlh-term" data-term="no-arbitrage">No-arbitrage</span> is the assumption that there are no risk-free profits to be made for zero cost. <span class="dlh-term" data-term="arbitrage">Arbitrage</span> is exactly such a profit: buy something cheap and simultaneously sell an identical thing dearer, locking in a gain with no risk and no money of your own at stake. The no-arbitrage principle says these chances get competed away almost instantly, so any price that <em>would</em> create one simply can't hold. Every rule below — the factors, the bounds, put–call parity, the early-exercise logic — is just this principle applied to options. It needs <em>no</em> pricing model; it comes purely from "no free lunch."
+          </div>
+
+          <h2>2. The six factors that move an option's price</h2>
+          <p>Six things, and only six, determine what a stock option is worth. You already know what calls and puts are — here's how each lever pushes their price up or down.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            The six factors are: the current <strong>stock price</strong> (S), the <span class="dlh-term" data-term="strike">strike</span> price (K), the <strong>time to expiry</strong> (T), the stock's <strong>volatility</strong>, the <strong>risk-free interest rate</strong> (r), and any <span class="dlh-term" data-term="dividend">dividends</span> the stock pays before expiry. Each one pushes a call and a put in a predictable direction — and for several of them, calls and puts move <em>opposite</em> ways. Volatility and time are the two that lift <em>both</em>: more uncertainty and more time both mean a bigger chance of a big favourable move, and since the downside is already capped at the premium, more "maybe" is always worth more.
+          </div>
+
+          <div class="dlh-table-wrap"><table class="dlh-table">
+            <thead><tr><th>If this goes UP…</th><th>European call</th><th>European put</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Stock price (S)</strong></td><td>▲ up</td><td>▼ down</td><td>A call wins when the stock rises; a put wins when it falls.</td></tr>
+              <tr><td><strong>Strike (K)</strong></td><td>▼ down</td><td>▲ up</td><td>A higher strike is a worse buying price (call) but a better selling price (put).</td></tr>
+              <tr><td><strong>Time to expiry (T)</strong></td><td>▲ up</td><td>▲ up*</td><td>More time = more chance for a favourable move; downside still capped.</td></tr>
+              <tr><td><strong>Volatility</strong></td><td>▲ up</td><td>▲ up</td><td>Wilder swings raise the odds of a big payoff, and the loss is limited either way.</td></tr>
+              <tr><td><strong>Risk-free rate (r)</strong></td><td>▲ up</td><td>▼ down</td><td>A higher rate shrinks the present value of the strike you'll pay (call) or receive (put).</td></tr>
+              <tr><td><strong>Dividends</strong></td><td>▼ down</td><td>▲ up</td><td>A dividend drops the stock price on the ex-date — bad for calls, good for puts.</td></tr>
+            </tbody>
+          </table></div>
+          <p><small>*For <em>European</em> options, more time usually helps a put but can occasionally hurt one (a deep-in-the-money European put would rather collect its payoff sooner). For <em>American</em> options — which can be exercised any time — more time can never hurt, so longer always means worth at least as much. Volatility and time are the only two factors that lift calls and puts in the <em>same</em> direction; the other four are mirror images.</small></p>
+
+          <h2>3. Simple price bounds: the box an option's price lives in</h2>
+          <p>Before any model, no-arbitrage already pins an option's price inside a box — a ceiling and a floor it can never escape. You can derive these with nothing but common sense.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <p><strong>Ceiling.</strong> A call can never be worth more than the stock itself. The call is just the right to <em>buy</em> the stock — paying more for the right than for the thing it buys would be absurd, so <strong>call ≤ S</strong>. A put can never be worth more than the strike it lets you collect (and a European put no more than the present value of that strike).</p>
+            <p><strong>Floor.</strong> An option can never be worth less than its <span class="dlh-term" data-term="intrinsic-value">intrinsic value</span> — the payoff you'd get exercising right now — and never less than zero. No-arbitrage also gives a tighter floor for a call: <strong>call ≥ S − (present value of K)</strong>. If a call were cheaper than that, you could buy the call, short the stock, and pocket a guaranteed profit.</p>
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            (Adapted from Hull, ch. 10.) Take a 3-month European <strong>put</strong> on a non-dividend stock. The stock is <strong>$38</strong>, the strike is <strong>$40</strong>, and the risk-free rate is <strong>10%</strong> a year. The present value of the $40 strike, three months out, is about <strong>$40 × e<sup>−0.10×0.25</sup> ≈ $39.01</strong>.
+            <p>The no-arbitrage lower bound for this put is <strong>PV(K) − S = $39.01 − $38 = $1.01</strong>. So this put must trade for at least <strong>$1.01</strong>. Why? If it traded for, say, $0.50, you could buy the put <em>and</em> the stock for $38.50, and you'd be guaranteed at least $40 of value at expiry (you can always sell the stock for $40 using the put) — turning $38.50 into $40, a risk-free gain. The market won't leave that on the table, so the put price is forced up to honour the floor.</p>
+          </div>
+
+          <h2>4. Put–call parity: the relationship that glues calls and puts together</h2>
+          <p>This is the centerpiece of the chapter, and one of the most beautiful results in all of finance. It says a call and a put on the same stock — same strike, same expiry — are not two independent prices. They are locked together by an exact equation.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Picture two different recipes that both end up as the <em>same</em> finished cake. Recipe A: one call option plus a savings bond that pays exactly the strike at expiry. Recipe B: one put option plus one share of the stock. No matter what the stock does — soars or crashes — both recipes are worth <em>exactly the same thing</em> on expiry day. And if two recipes always finish identical, they must cost the same today; otherwise you'd buy the cheaper and sell the dearer for free money. That equal-cost rule <em>is</em> put–call parity.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <span class="dlh-term" data-term="put-call-parity">Put–call parity</span> for European options on a non-dividend stock states:
+            <p style="text-align:center;font-weight:700;margin:.6rem 0">c + PV(K) = p + S</p>
+            In words: a <strong>call</strong> (c) plus a bond worth the <strong>present value of the strike</strong> (PV(K) — the strike treated as a safe bond that matures at expiry) equals a <strong>put</strong> (p) plus the <strong>stock</strong> (S). Here "PV(K)" just means K discounted back at the risk-free rate, K × e<sup>−rT</sup>. The two sides are different bundles of assets that are guaranteed to be worth the same on expiry day, so they must cost the same today.</p>
+          </div>
+
+          <figure class="dlh-fig">
+            <svg viewBox="0 0 640 250" role="img" aria-label="Put-call parity: two equal stacks. Left stack is a call plus a bond worth the present value of the strike. Right stack is a put plus the stock. The two stacks balance.">
+              <!-- left stack -->
+              <rect x="70" y="150" width="150" height="40" rx="5" fill="var(--brand)" opacity="0.85"/>
+              <text x="145" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">call (c)</text>
+              <rect x="70" y="100" width="150" height="40" rx="5" fill="var(--purple)" opacity="0.85"/>
+              <text x="145" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">bond = PV(K)</text>
+              <text x="145" y="215" text-anchor="middle" font-size="12" fill="var(--ink-soft)">call + PV(strike)</text>
+              <!-- equals -->
+              <text x="320" y="150" text-anchor="middle" font-size="34" font-weight="700" fill="var(--ink)">=</text>
+              <!-- right stack -->
+              <rect x="420" y="150" width="150" height="40" rx="5" fill="var(--good)" opacity="0.85"/>
+              <text x="495" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">put (p)</text>
+              <rect x="420" y="100" width="150" height="40" rx="5" fill="var(--ink-soft)" opacity="0.85"/>
+              <text x="495" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">stock (S)</text>
+              <text x="495" y="215" text-anchor="middle" font-size="12" fill="var(--ink-soft)">put + stock</text>
+              <!-- baseline -->
+              <line x1="50" y1="190" x2="590" y2="190" stroke="var(--ink-faint)" stroke-width="1.5"/>
+              <text x="320" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">Two bundles, same value at expiry</text>
+            </svg>
+            <figcaption>Put–call parity as two equal stacks: a call plus a bond worth the present value of the strike must cost the same as a put plus the stock — because both bundles are guaranteed to be worth the same on expiry day.</figcaption>
+          </figure>
+
+          <h3>Why it must hold — the money machine</h3>
+          <p>The cleanest way to believe parity is to watch what happens when it <em>breaks</em>. When the two sides drift apart, a risk-free money machine appears, and traders pile in until it closes.</p>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            (Adapted from Hull, ch. 10.) Stock = <strong>$31</strong>, strike = <strong>$30</strong>, rate = <strong>10%</strong>, 3 months to expiry. The call costs <strong>$3</strong> and the put costs <strong>$2.25</strong>. Check both sides:
+            <p><strong>Call side:</strong> c + PV(K) = 3 + 30 × e<sup>−0.10×0.25</sup> = 3 + 29.26 = <strong>$32.26</strong>.<br>
+            <strong>Put side:</strong> p + S = 2.25 + 31 = <strong>$33.25</strong>.</p>
+            <p>The put side is $0.99 too expensive — parity is violated, so there's free money to grab. <strong>Buy the cheap side, sell the dear side:</strong> buy the call, and short both the put and the stock. That brings in −3 + 2.25 + 31 = <strong>$30.25</strong> up front. Invest it at 10% for three months and it grows to about <strong>$31.02</strong>.</p>
+            <p>At expiry, either the call or the put leaves you buying one share for exactly the $30 strike (if the stock is above $30 you exercise the call; if below, the put is exercised against you). You use that share to close the short. Net result: <strong>$31.02 − $30.00 = $1.02 of pure, risk-free profit</strong> — with none of your own money at risk. That is the money machine, and chasing it is exactly what drives the two sides back into balance.</p>
+          </div>
+
+          <h2>5. Early exercise: should you ever pull the trigger early?</h2>
+          <p>American options can be exercised any time before expiry. So a tempting question: if your option is deep in the money, should you cash it in now? For a call on a non-dividend stock, the surprising answer is <strong>no, basically never</strong>.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            You hold a voucher: "buy this $70 gadget for $40, any time this month." Exercising today means handing over $40 right now. But why rush? Hold the voucher and you keep your $40 earning interest a while longer, you still grab the gadget at $40 whenever you like — and if the gadget's price unexpectedly tumbles below $40, you simply tear up the voucher and buy cheaper. Exercising early throws away all of that optionality for nothing. You'd only ever do it to grab something the voucher itself doesn't capture — like a one-off rebate cheque that only owners-of-record receive. For a stock, that "rebate" is a dividend.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <span class="dlh-term" data-term="early-exercise">Early exercise</span> means using an American option before its expiry date. For an American <strong>call on a non-dividend-paying stock, it is never optimal</strong> to exercise early, for two reasons. First, exercising forces you to pay the strike now instead of later, throwing away the interest you could earn on that cash. Second, holding the call keeps your insurance: if the stock crashes below the strike, you walk away — but once you've exercised, that protection is gone. Together these mean an unexercised call is always worth <em>more</em> than its <span class="dlh-term" data-term="intrinsic-value">intrinsic value</span> — it still carries <span class="dlh-term" data-term="time-value">time value</span>. Exercising early would hand back that time value for free, so you should sell the option instead of exercising it.
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            (Adapted from Hull, ch. 10.) You hold an American call, strike <strong>$40</strong>, with one month left, on a stock now at <strong>$70</strong>. It's deep in the money and exercising would bank $30 of intrinsic value — tempting! But if you plan to keep the shares, <strong>wait</strong>: exercise at month-end instead, and you keep your $40 earning interest for an extra month, while the stock (paying no dividend) costs you nothing to wait on. There's even a small bonus chance the stock dips below $40, letting you walk away. And if instead you think the stock is overpriced and want out — don't exercise either; <strong>sell the option</strong>. Its market price exceeds the $30 intrinsic value, because the buyer is paying for the leftover time value too.
+          </div>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">When the rule flips</span>
+            Two situations break the "never exercise early" rule. (1) <strong>Dividends:</strong> a stock about to pay a <span class="dlh-term" data-term="dividend">dividend</span> will drop in price on the ex-date. A call holder gets none of that dividend, so it can pay to exercise <em>just before</em> the ex-date to capture it. (2) <strong>Puts:</strong> early exercise of an American <em>put</em> can be optimal even with no dividend. If the stock has fallen near zero, exercising now banks almost the full strike in cash today — and cash today, earning interest, beats waiting for a payoff that can't grow much further. Early put exercise becomes more attractive as the stock falls, as rates rise, and as volatility drops.
+          </div>
+
+          <h2>6. The reality check</h2>
+          <p>These rules feel like iron laws — and in spirit they are — but it's worth being honest about the fine print before you treat them as gospel in the real world.</p>
+
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            Every rule here assumes a <strong>frictionless</strong> world: no transaction costs, no bid-ask spread, free and unlimited borrowing, and easy short-selling. Reality has all of those frictions. So tiny violations of put–call parity and the bounds <em>do</em> appear — but they're usually smaller than the cost of trading on them, and well-funded arbitrageurs pounce on any that aren't, snapping them shut in seconds. Don't go hunting for free money: by the time a beginner spots a "mispricing," it's almost always either an illusion (stale quotes, a missed dividend) or already gone. The real value of these rules is as <strong>scaffolding</strong>: every pricing model you'll meet next — binomial trees, Black–Scholes — is <em>built</em> to respect them. A model that violated put–call parity would be broken on arrival. These are the laws the models must obey, not predictions you should trade on.
+          </div>
+
+          <!-- Recap -->
+          <div class="dlh-recap">
+            <h3>🎒 Recap — what to carry forward</h3>
+            <ul>
+              <li>One principle underlies it all: <strong>no-arbitrage</strong> — no risk-free profit for zero cost. Every rule below is just that idea applied to options; no pricing model needed.</li>
+              <li><strong>Six factors</strong> set an option's price: stock price, strike, time, volatility, rate, dividends. Volatility and time lift <em>both</em> calls and puts; the other four push calls and puts in opposite directions.</li>
+              <li><strong>Bounds:</strong> a call can't exceed the stock; no option is worth less than its intrinsic value or below zero; no-arbitrage gives a call floor of S − PV(K). (The $38/$40 put must be worth at least $1.01.)</li>
+              <li><strong>Put–call parity:</strong> c + PV(K) = p + S. Break it and a risk-free money machine appears (our $31 example yields $1.02 free) — so traders force the two sides back into balance.</li>
+              <li><strong>Early exercise:</strong> never optimal for an American call on a non-dividend stock (you'd throw away time value and interest on the strike) — but a dividend, or a deep-in-the-money put, can make early exercise worthwhile.</li>
+              <li><strong>Reality:</strong> these assume no costs and easy borrowing/shorting; tiny violations exist but get arbitraged away fast. They're the scaffolding every pricing model must respect.</li>
+            </ul>
+          </div>
+
+          <!-- Self-check: a quiz container -->
+          <div id="dlh-quiz"></div>
+
+          <!-- Module footer (mark complete + notes + prev/next) is injected by app.js -->
+          <div id="dlh-module-foot"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/modules-data.js"></script>
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: "option-properties" });
+
+    DLH.quiz.mount("dlh-quiz", [
+      {
+        q: "Which two factors, when they increase, raise the price of BOTH a call and a put?",
+        options: [
+          "Stock price and strike",
+          "Time to expiry and volatility",
+          "Risk-free rate and dividends",
+          "Strike and dividends"
+        ],
+        answer: 1,
+        explain: "More time and more volatility both raise the chance of a big favourable move while the downside stays capped, so both calls and puts gain. The other factors push calls and puts in opposite directions."
+      },
+      {
+        q: "A higher risk-free interest rate, all else equal, tends to make a call worth more and a put worth…",
+        options: [
+          "more",
+          "less",
+          "exactly the same",
+          "worthless"
+        ],
+        answer: 1,
+        explain: "A higher rate shrinks the present value of the strike, which helps the call (you pay later) but hurts the put (you receive that strike later)."
+      },
+      {
+        q: "Put–call parity for European options on a non-dividend stock says that…",
+        options: [
+          "c + S = p + K",
+          "c + PV(K) = p + S",
+          "c − p = S + PV(K)",
+          "c × p = S × K"
+        ],
+        answer: 1,
+        explain: "A call plus a bond worth the present value of the strike equals a put plus the stock — both bundles are guaranteed to be worth the same at expiry."
+      },
+      {
+        q: "If put–call parity is violated — say the put side is more expensive than the call side — what does an arbitrageur do?",
+        options: [
+          "Nothing; parity violations are perfectly normal and permanent",
+          "Buy the cheap side and sell the dear side to lock in a risk-free profit",
+          "Wait for the option to expire before trading",
+          "Buy both sides equally"
+        ],
+        answer: 1,
+        explain: "They buy the underpriced bundle and short the overpriced one, capturing a guaranteed profit — and this trading is exactly what pushes the two sides back into balance."
+      },
+      {
+        q: "Why is it generally NOT optimal to exercise an American call on a non-dividend-paying stock early?",
+        options: [
+          "Because exercising is illegal before expiry",
+          "Because you throw away time value and lose interest you could earn on the strike you'd pay early",
+          "Because calls can never be in the money",
+          "Because the broker charges a fee"
+        ],
+        answer: 1,
+        explain: "Holding keeps your strike cash earning interest and preserves downside protection, so the call is worth more alive than exercised — you'd sell it rather than exercise. A dividend or a deep-in-the-money put can flip this."
+      }
+    ]);
+  </script>
+</body>
+</html>

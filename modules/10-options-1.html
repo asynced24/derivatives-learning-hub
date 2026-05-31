@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Options I — The Building Blocks — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <span class="dlh-eyebrow">Part 3 · Module 10</span>
+          <h1>Options I — The Building Blocks</h1>
+          <p class="dlh-lead">Forwards and futures lock you into a deal you <em>have</em> to honor. Options are different: they hand you a <strong>choice</strong>. This module makes the jargon — call, put, strike, premium, expiry, in-the-money — crystal clear, one piece at a time, before you ever touch a strategy.</p>
+
+          <!-- ====== MAIN CONTENT GOES HERE ====== -->
+
+          <h2>1. The big idea: a right, not an obligation</h2>
+          <p>Everything in this module hangs off one sentence, so let's get it dead simple first.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Imagine you adore a house that's on sale for $400,000, but you can't decide today. You pay the owner $5,000 for a signed promise: "For the next three months, I can buy this house for $400,000 — but I don't have to." That ticket is an option. If prices boom and the house is suddenly worth $460,000, you exercise your right and buy at $400,000 — a bargain. If prices crash and it's worth $350,000, you simply walk away; you're out only the $5,000, not the whole house. You bought a <em>choice</em>, and the most you could lose was the price of the ticket.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            An <span class="dlh-term" data-term="option">option</span> is a contract that gives its buyer the <strong>right, but not the obligation,</strong> to buy or sell an <span class="dlh-term" data-term="underlying">underlying</span> asset at a set price, on or before a set date. That little phrase — "right, but not the obligation" — is the whole difference between options and the <span class="dlh-term" data-term="forward">forwards</span> and <span class="dlh-term" data-term="future">futures</span> from the last two modules. A forward or future is a <em>promise both sides must keep</em>. An option's buyer gets to look at how things turned out and then decide whether to go through with it. That freedom is called <em>optionality</em>, and you pay for it up front.
+          </div>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span>
+            Why would anyone sell you such a one-sided deal? Because the seller gets paid for it. The buyer hands over cash up front (you'll meet it in a moment as the <em>premium</em>), and the seller pockets that cash in exchange for being on the hook if the buyer's bet works out. Every option has a buyer who holds a right and a seller who holds an obligation — two sides of the same ticket.
+          </div>
+
+          <h2>2. The two basic flavors: calls and puts</h2>
+          <p>There are exactly two kinds of options. Once you have these two straight, everything else is detail.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A <span class="dlh-term" data-term="call">call</span> option gives you the right to <strong>buy</strong> the underlying at a fixed price. You buy calls when you think the price is going to <strong>rise</strong> — a call lets you lock in today's lower price and cash in if the asset climbs. A <span class="dlh-term" data-term="put">put</span> option gives you the right to <strong>sell</strong> the underlying at a fixed price. You buy puts when you think the price is going to <strong>fall</strong>, or when you already own the asset and want insurance against a drop.
+          </div>
+
+          <div class="dlh-2col">
+            <div class="dlh-card">
+              <span class="dlh-pill g">CALL = right to BUY</span>
+              <p>Think "<strong>call it up</strong>." You want the price to go <em>up</em>. A call is like a coupon that locks in a buying price — valuable when the real price soars past it.</p>
+            </div>
+            <div class="dlh-card">
+              <span class="dlh-pill w">PUT = right to SELL</span>
+              <p>Think "<strong>put it down</strong>." You want the price to go <em>down</em> (or you're protecting something you own). A put lets you sell at a locked-in price even if the market has collapsed below it.</p>
+            </div>
+          </div>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span>
+            A simple memory hook: you <strong>call</strong> something <em>in</em> (buy it toward you), and you <strong>put</strong> something <em>down/out</em> (sell it away). Calls are bets that things rise; puts are bets that things fall — or umbrellas for when they might.
+          </div>
+
+          <h2>3. The four words that scare beginners</h2>
+          <p>Options have a reputation for sounding complicated, but the core vocabulary is just four ideas. Let's define each one plainly.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <p><strong>1. The <span class="dlh-term" data-term="strike">strike</span> price.</strong> This is the fixed price written into the contract — the price at which you get to buy (call) or sell (put). It never changes for the life of the option. In the house story, the strike was $400,000.</p>
+            <p><strong>2. The <span class="dlh-term" data-term="premium">premium</span>.</strong> This is what the buyer pays the seller for the option, up front. It's the price of the ticket. Crucially, the premium is the <strong>most a buyer can ever lose</strong> — if the bet goes wrong, you simply let the option expire and you're out only the premium, nothing more. In the house story, the premium was the $5,000.</p>
+            <p><strong>3. The <span class="dlh-term" data-term="expiry">expiry</span> (expiration date).</strong> This is the deadline. An option doesn't last forever — it gives you your right only up to a set date. After expiry, the option is gone. To use your right before then is to <span class="dlh-term" data-term="exercise">exercise</span> the option.</p>
+            <p><strong>4. The two sides.</strong> The <strong>buyer</strong> (also called the <em>holder</em>) pays the premium and owns the <em>right</em>. The <strong>seller</strong> — known as the <span class="dlh-term" data-term="writer">writer</span> — collects the premium and takes on the <em>obligation</em> to deliver if the buyer chooses to exercise. Buyer = right; writer = obligation. The writer's job is to hope the option expires unused so they keep the premium free and clear.</p>
+          </div>
+
+          <div class="dlh-table-wrap"><table class="dlh-table">
+            <thead><tr><th>Term</th><th>Plain meaning</th><th>House analogy</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Strike</strong></td><td>The fixed price you can buy or sell at</td><td>The $400,000 locked-in price</td></tr>
+              <tr><td><strong>Premium</strong></td><td>What the buyer pays for the option (and the buyer's max loss)</td><td>The $5,000 you paid for the ticket</td></tr>
+              <tr><td><strong>Expiry</strong></td><td>The deadline after which the right disappears</td><td>"Good for the next three months"</td></tr>
+              <tr><td><strong>Buyer / holder</strong></td><td>Pays premium, owns the right, can walk away</td><td>You, holding the ticket</td></tr>
+              <tr><td><strong>Writer / seller</strong></td><td>Collects premium, owes the obligation if exercised</td><td>The owner who signed the promise</td></tr>
+            </tbody>
+          </table></div>
+
+          <h3>Two things that come up in real conversations</h3>
+          <p>These don't change the core idea, but they're the kind of detail that makes you sound like you actually know options — and they trip up beginners who've never been told them.</p>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Contract size: options come in lots of 100</span>
+            On a stock exchange, <strong>one option contract almost always controls 100 shares</strong> of the underlying. So a quoted premium of "$3" really means $3 × 100 = <strong>$300</strong> to buy one contract, and a $5 strike difference is worth $500 per contract. Quotes are shown <em>per share</em>, but you buy and sell in bundles of 100. (Throughout this course our examples use per-share numbers to keep the math clean — just remember to multiply by 100 for a real contract.)
+          </div>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Exercise style: American vs. European</span>
+            You'll hear options called "American" or "European" — and confusingly, <strong>it has nothing to do with geography</strong>. An <strong>American</strong> option can be exercised <em>any time</em> up to expiry; a <strong>European</strong> option can be exercised <em>only on the expiry date itself</em>. Most options on individual stocks are American; many index options are European. For a buyer who plans to simply close the position before expiry, the difference rarely matters day to day — but it's worth knowing which one you hold.
+          </div>
+
+          <h2>4. Moneyness: is the option worth using right now?</h2>
+          <p>As the underlying's price moves around, an option is sometimes worth exercising and sometimes not. That status has a name — <em>moneyness</em> — and just three values.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <p><strong><span class="dlh-term" data-term="itm">In the money (ITM)</span></strong> — exercising right now would put real money in your pocket. For a call, that's when the price is <em>above</em> the strike (you can buy cheap). For a put, it's when the price is <em>below</em> the strike (you can sell high).</p>
+            <p><strong><span class="dlh-term" data-term="atm">At the money (ATM)</span></strong> — the strike sits roughly equal to the current price. Exercising gains you essentially nothing.</p>
+            <p><strong><span class="dlh-term" data-term="otm">Out of the money (OTM)</span></strong> — exercising now would be pointless. For a call, the price is <em>below</em> the strike (why buy at the strike when the market is cheaper?). For a put, the price is <em>above</em> the strike. An OTM option still has value because the price might move before expiry.</p>
+          </div>
+
+          <div class="dlh-table-wrap"><table class="dlh-table">
+            <thead><tr><th>Stock price = $100</th><th>Call (strike)</th><th>Put (strike)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>In the money</strong></td><td>$90 call (buy at $90, worth $100)</td><td>$110 put (sell at $110, worth $100)</td></tr>
+              <tr><td><strong>At the money</strong></td><td>$100 call</td><td>$100 put</td></tr>
+              <tr><td><strong>Out of the money</strong></td><td>$110 call (why buy at $110?)</td><td>$90 put (why sell at $90?)</td></tr>
+            </tbody>
+          </table></div>
+          <p>Notice the symmetry: calls and puts are mirror images. A high strike that's ITM for a put is OTM for a call, and vice versa.</p>
+
+          <h2>5. Where the premium comes from: intrinsic value + time value</h2>
+          <p>So how is an option's premium priced? You don't need the heavy math (that comes later) — just the intuition, which splits the premium neatly into two parts.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Think of a concert ticket for a sold-out show. Part of its resale price is its bare, guaranteed worth: the face value you'd recover by walking in tonight. The other part is the hope baked in — the chance the band gets even hotter and demand spikes before showtime. The closer to showtime, the more that "hope" portion fades, because there's less time left for anything exciting to happen. An option's premium splits exactly the same way.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <span class="dlh-term" data-term="intrinsic-value">Intrinsic value</span> is what the option would be worth if you exercised it <em>right now</em> — the gap between the current price and the strike, in your favor. It can never drop below zero (you'd just decline to exercise), so an OTM option has zero intrinsic value. <span class="dlh-term" data-term="time-value">Time value</span> is the extra you pay on top: the price of the <em>chance</em> that the underlying moves your way before expiry. Put them together and you get the rule that governs every premium:
+            <p style="text-align:center;font-weight:700;margin:.6rem 0 0">Premium = Intrinsic value + Time value</p>
+          </div>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span>
+            Time value melts away as expiry approaches — an effect traders call <em>time decay</em>. All else equal, an option is worth a little less each day simply because there's less time left for a favorable move. At the moment of expiry, time value is zero, and the option is worth only its intrinsic value (often nothing at all).
+          </div>
+
+          <h2>6. Meet the payoff calculator</h2>
+          <p>The best way to <em>feel</em> how options behave is to see the profit-and-loss shape they trace at expiry. The widget below does exactly that. Flip between buying and selling, calls and puts, and adjust the strike and premium — watch the kink in the line and the breakeven marker move.</p>
+
+          <div id="w-payoff"></div>
+
+          <p>Spend a minute here. Notice how a bought call has a tiny fixed loss (the premium) but an upside that keeps climbing, while a bought put profits as the price falls toward zero. We'll recreate the two examples below inside this widget.</p>
+
+          <h2>7. Worked example: a long call</h2>
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            A stock trades at <strong>$100</strong>. You're bullish, so you buy a <strong>$105 call</strong> for a <strong>$3</strong> premium. Your strike is $105; your cost (and max loss) is $3 per share.
+            <p><strong>Breakeven = $105 + $3 = $108.</strong> The stock has to clear $108 before you're actually ahead, because you must first earn back the premium you paid.</p>
+            <p><strong>If the stock hits $115 at expiry:</strong> your call is ITM. Intrinsic value = $115 − $105 = <strong>$10</strong>. Subtract the $3 premium and your profit is <strong>$7</strong> per share.</p>
+            <p><strong>If the stock stays below $105:</strong> the right to buy at $105 is worthless (you'd buy cheaper in the open market), so the call expires worthless and you lose your whole <strong>$3</strong> premium — no more, no less.</p>
+            <p><em>Try it:</em> in the widget, choose <strong>Buy / Call</strong>, set strike to 105 and premium to 3. The breakeven marker should land on $108.</p>
+          </div>
+
+          <h2>8. Worked example: a long put</h2>
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            Same stock at <strong>$100</strong>, but now you're bearish (or you own the stock and want protection). You buy a <strong>$95 put</strong> for a <strong>$2</strong> premium. Your strike is $95; your max loss is the $2 premium.
+            <p><strong>Breakeven = $95 − $2 = $93.</strong> The stock must fall below $93 before you're truly in profit.</p>
+            <p><strong>If the stock drops to $85 at expiry:</strong> your put is ITM — you can sell at $95 something now worth $85. Intrinsic value = $95 − $85 = <strong>$10</strong>. Minus the $2 premium, your profit is <strong>$8</strong> per share.</p>
+            <p><strong>If the stock stays above $95:</strong> selling at $95 is pointless when the market price is higher, so the put expires worthless and you lose your <strong>$2</strong> premium.</p>
+            <p><em>Try it:</em> in the widget, choose <strong>Buy / Put</strong>, set strike to 95 and premium to 2. The breakeven should read $93.</p>
+          </div>
+
+          <figure class="dlh-fig">
+            <svg viewBox="0 0 640 250" role="img" aria-label="Long call payoff: flat loss below the strike, rising profit above breakeven">
+              <!-- axes -->
+              <line x1="60" y1="200" x2="600" y2="200" stroke="var(--ink-faint)" stroke-width="1.5"/>
+              <line x1="60" y1="30" x2="60" y2="210" stroke="var(--ink-faint)" stroke-width="1.5"/>
+              <!-- zero line -->
+              <line x1="60" y1="150" x2="600" y2="150" stroke="var(--ink-faint)" stroke-width="1" stroke-dasharray="4 4"/>
+              <text x="40" y="154" text-anchor="end" font-size="11" fill="var(--ink-soft)">$0</text>
+              <!-- flat loss segment then rising profit (strike at x=300, breakeven x=360) -->
+              <polyline points="60,178 300,178 600,60" fill="none" stroke="var(--brand)" stroke-width="3"/>
+              <!-- strike marker -->
+              <line x1="300" y1="40" x2="300" y2="200" stroke="var(--purple)" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="300" y="216" text-anchor="middle" font-size="11" fill="var(--purple)">strike $105</text>
+              <!-- breakeven marker -->
+              <line x1="360" y1="60" x2="360" y2="200" stroke="var(--good)" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="372" y="232" text-anchor="middle" font-size="11" fill="var(--good)">breakeven $108</text>
+              <!-- labels -->
+              <text x="150" y="170" text-anchor="middle" font-size="11" fill="var(--ink-soft)">lose the $3 premium</text>
+              <text x="520" y="80" text-anchor="middle" font-size="11" fill="var(--ink-soft)">profit climbs</text>
+              <text x="320" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Long call — profit at expiry</text>
+              <text x="595" y="196" text-anchor="end" font-size="11" fill="var(--ink-soft)">stock price →</text>
+            </svg>
+            <figcaption>A bought call: your loss is capped at the premium no matter how far the stock falls, but your profit keeps rising once the price clears the breakeven.</figcaption>
+          </figure>
+
+          <h2>9. The risks — read this twice</h2>
+          <p>Options are powerful, but the way you can lose money with them is different from buying a stock, and one side of the trade is genuinely dangerous.</p>
+
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            A bought (long) option can expire <strong>completely worthless</strong>. If your call or put is OTM at expiry, you lose <strong>100% of the premium</strong> — every cent. Unlike a stock, which can fall but usually retains <em>some</em> value, an out-of-the-money option at expiry is worth exactly zero. Buyers lose the full ticket price surprisingly often, because the price has to move enough <em>and</em> in time.
+          </div>
+
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            <strong>Writing (selling) options is far riskier than buying them.</strong> When you buy, your loss is capped at the premium. When you <em>write</em>, you collect a small premium but take on a potentially huge obligation. A <strong>naked call writer</strong> — someone who sells a call without owning the stock — faces <strong>theoretically unlimited losses</strong>, because there's no ceiling on how high a stock can climb, and they'd have to deliver shares at the strike no matter the price. Selling options for "easy income" is one of the most common ways beginners get badly hurt.
+          </div>
+
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            Options are an <strong>advanced</strong> instrument. They add leverage, a ticking clock, and a vocabulary that's easy to misuse. Most beginners should understand them thoroughly — and ideally have a solid footing in plain stocks and funds — long before risking real money on them. Nothing here is financial advice; this module is about understanding, not a green light to trade.
+          </div>
+
+          <!-- Recap -->
+          <div class="dlh-recap">
+            <h3>🎒 Recap — what to carry forward</h3>
+            <ul>
+              <li>An <strong>option</strong> is the <strong>right, not the obligation,</strong> to buy or sell at a set price by a set date — that optionality is what separates it from forwards and futures.</li>
+              <li>A <strong>call</strong> is the right to <em>buy</em> (you want the price up); a <strong>put</strong> is the right to <em>sell</em> (you want the price down, or you're protecting a holding).</li>
+              <li>Four core terms: <strong>strike</strong> (the fixed price), <strong>premium</strong> (what the buyer pays and the buyer's max loss), <strong>expiry</strong> (the deadline), and the two sides — <strong>buyer</strong> holds the right, <strong>writer</strong> holds the obligation and keeps the premium.</li>
+              <li><strong>Moneyness</strong>: ITM = worth exercising now, ATM = strike ≈ price, OTM = not worth exercising now. Calls and puts are mirror images.</li>
+              <li><strong>Premium = intrinsic value + time value</strong>; intrinsic is never below zero, and time value decays toward expiry.</li>
+              <li>Long call at $105 for $3 → breakeven $108; long put at $95 for $2 → breakeven $93.</li>
+              <li><strong>Risk:</strong> a bought option can lose 100% of its premium, and <strong>writing</strong> options — especially a naked call — can lose far more, even unlimited amounts.</li>
+            </ul>
+          </div>
+
+          <!-- Self-check: flashcards then quiz -->
+          <div id="dlh-cards"></div>
+          <div id="dlh-quiz"></div>
+
+          <!-- Module footer (mark complete + notes + prev/next) is injected by app.js -->
+          <div id="dlh-module-foot"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/modules-data.js"></script>
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: "options-1" });
+
+    DLH.widgets.mountOptionPayoff("w-payoff");
+
+    DLH.quiz.mountFlashcards("dlh-cards", [
+      { front: "Option", back: "A contract giving the right, but not the obligation, to buy or sell an asset at a set price by a set date." },
+      { front: "Call", back: "The right to BUY the underlying at the strike. You buy calls expecting the price to rise." },
+      { front: "Put", back: "The right to SELL the underlying at the strike. You buy puts expecting the price to fall (or for protection)." },
+      { front: "Strike", back: "The fixed price written into the option at which you can buy (call) or sell (put)." },
+      { front: "Premium", back: "What the buyer pays for the option — and the most a buyer can ever lose." },
+      { front: "Expiry", back: "The deadline; after this date the option (and its right) disappears." },
+      { front: "Writer", back: "The seller of an option: collects the premium and takes on the obligation to deliver if exercised." },
+      { front: "ITM / ATM / OTM", back: "Moneyness: in the money (worth exercising), at the money (strike ≈ price), out of the money (not worth exercising)." },
+      { front: "Intrinsic value", back: "What the option is worth if exercised right now; never below zero." },
+      { front: "Time value", back: "The extra premium paid for the chance the price moves your way before expiry; decays toward expiry." }
+    ]);
+
+    DLH.quiz.mount("dlh-quiz", [
+      {
+        q: "What single feature most distinguishes an option from a forward or future?",
+        options: [
+          "An option always settles in cash",
+          "An option gives the buyer the right, but not the obligation, to transact",
+          "An option never expires",
+          "An option has no upfront cost"
+        ],
+        answer: 1,
+        explain: "Forwards and futures are obligations both sides must honor; an option gives its buyer a choice — the right without the obligation."
+      },
+      {
+        q: "You expect a stock to RISE. Which bought option directly profits from that?",
+        options: [
+          "A put (right to sell)",
+          "A call (right to buy)",
+          "Writing a call",
+          "Neither — options only profit when prices fall"
+        ],
+        answer: 1,
+        explain: "A call is the right to buy at the strike, so it gains value as the underlying rises above that strike."
+      },
+      {
+        q: "For the buyer of an option, what is the most they can lose?",
+        options: [
+          "The strike price",
+          "An unlimited amount",
+          "The premium they paid",
+          "The full value of the underlying"
+        ],
+        answer: 2,
+        explain: "A buyer can simply let the option expire, so their maximum loss is capped at the premium they paid up front."
+      },
+      {
+        q: "A stock trades at $100. Which of these is IN the money?",
+        options: [
+          "A $110 call",
+          "A $90 call",
+          "A $90 put",
+          "A $100 put"
+        ],
+        answer: 1,
+        explain: "A $90 call lets you buy at $90 something worth $100, so exercising now is profitable — it's in the money."
+      },
+      {
+        q: "An option's premium is best described as…",
+        options: [
+          "Intrinsic value plus time value",
+          "Strike price minus the current price",
+          "Only the time value",
+          "A fee paid by the writer to the buyer"
+        ],
+        answer: 0,
+        explain: "Premium = intrinsic value (worth if exercised now) + time value (the price of the chance it moves your way before expiry)."
+      },
+      {
+        q: "Which position carries theoretically UNLIMITED loss?",
+        options: [
+          "Buying a call",
+          "Buying a put",
+          "Writing a naked call",
+          "Letting an option expire worthless"
+        ],
+        answer: 2,
+        explain: "A naked call writer must deliver shares at the strike no matter how high the stock climbs, and there's no cap on how high it can go."
+      }
+    ]);
+  </script>
+</body>
+</html>

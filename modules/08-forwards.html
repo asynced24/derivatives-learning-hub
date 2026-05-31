@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forwards — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <span class="dlh-eyebrow">Part 3 · Module 8</span>
+          <h1>Forwards</h1>
+          <p class="dlh-lead">Now we meet our first real derivative instrument. We start with the forward because it's the simplest one there is — a plain promise between two people to trade something later at a price they agree on today. Get this, and the next three instruments will feel like variations on a theme.</p>
+
+          <!-- ====== MAIN CONTENT GOES HERE ====== -->
+
+          <h2>1. A handshake about the future</h2>
+          <p>In the last module you learned that a derivative is a contract whose value comes from something else. The forward is the most stripped-down version of that idea. No exchange, no fancy machinery — just two parties shaking hands on a deal that will happen down the road.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            A wheat farmer and a bakery sit down today. They agree that in <strong>6 months</strong>, the bakery will buy <strong>10 tonnes of wheat</strong> from the farmer at <strong>$250 per tonne</strong> — no matter what wheat is actually selling for on that day. That single sentence is a forward. The farmer is happy: even if wheat prices collapse, they've locked in $250. The bakery is happy too: even if wheat prices spike, they still pay $250. Both sides trade away uncertainty for certainty. Neither knows yet who came out "ahead" — and that's the point. They wanted a known number to plan around, not a gamble.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A <span class="dlh-term" data-term="forward">forward</span> is a private, customized agreement between two parties to buy or sell a specific asset at a fixed price — called the <strong>forward price</strong> — on a specific future date. The thing being traded (the wheat) is the <span class="dlh-term" data-term="underlying">underlying</span>. Because it's arranged directly between the two parties rather than on a public exchange, a forward is said to trade <span class="dlh-term" data-term="otc">over-the-counter</span> (OTC) — literally "we worked it out between ourselves." Everything is negotiable: the asset, the quantity, the price, and the date.
+          </div>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span>
+            "Customized" is the whole appeal. Want exactly 10 tonnes delivered to your loading dock on the third Tuesday of November? A forward can be written for precisely that. Nothing is standardized, because the contract is built by hand for these two specific parties.
+          </div>
+
+          <h2>2. Two sides: long and short</h2>
+          <p>Every forward has exactly two sides, and they are perfect opposites. Whatever one side gains, the other loses — there's no third party in the middle.</p>
+
+          <div class="dlh-2col">
+            <div class="dlh-card">
+              <span class="dlh-pill g">Long — the buyer</span>
+              <p>The <span class="dlh-term" data-term="long">long</span> side agrees to <strong>buy</strong> the underlying at the locked price. In our story, that's the <strong>bakery</strong>: it has committed to take the wheat. Going long means you're betting on (or protecting against) the price going <em>up</em>.</p>
+            </div>
+            <div class="dlh-card">
+              <span class="dlh-pill w">Short — the seller</span>
+              <p>The <span class="dlh-term" data-term="short">short</span> side agrees to <strong>sell</strong> the underlying at the locked price. That's the <strong>farmer</strong>: committed to deliver the wheat. Going short means you're protected if the price goes <em>down</em>.</p>
+            </div>
+          </div>
+
+          <h2>3. The payoff is linear and symmetric</h2>
+          <p>Here's the heart of how a forward behaves. When the delivery date arrives, you compare the locked price to the actual market price of the underlying, and the difference flows from one side to the other — dollar for dollar. There's no cushion and no cap. This is what we mean by a <strong>linear</strong>, <strong>symmetric</strong> payoff: every dollar the market moves moves your result by exactly one dollar, and the two sides are mirror images.</p>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            The forward locked wheat at <strong>$250/tonne</strong> for 10 tonnes.
+            <ul>
+              <li><strong>If the market is $300 at delivery:</strong> the bakery (long) pays $250 for wheat that's worth $300 — it saved <strong>$50/tonne</strong>, or <strong>$500</strong> across 10 tonnes, versus buying at market. The farmer (short) had to sell at $250 something now worth $300, so the farmer <em>gave up</em> $50/tonne — the same <strong>$500</strong>. The long gained $500; the short lost $500.</li>
+              <li><strong>If the market is $220 at delivery:</strong> now it's reversed. The bakery is locked into paying $250 for wheat worth only $220 — it <em>overpaid</em> by $30/tonne, losing <strong>$300</strong>. The farmer sold at $250 something worth $220, pocketing an extra <strong>$300</strong>. The short gained $300; the long lost $300.</li>
+            </ul>
+            Notice the symmetry: in both cases one side's gain is exactly the other side's loss, and it scales straight-line with the market price. No matter where wheat lands, the two results always add up to zero between them.
+          </div>
+
+          <figure class="dlh-fig">
+            <svg viewBox="0 0 640 360" role="img" aria-label="Profit and loss diagram for a long forward and a short forward, plotted against the underlying price at delivery">
+              <!-- axes -->
+              <line x1="80" y1="40" x2="80" y2="320" stroke="var(--ink-soft)" stroke-width="2"/>
+              <line x1="80" y1="180" x2="600" y2="180" stroke="var(--ink-soft)" stroke-width="2"/>
+              <!-- axis labels -->
+              <text x="70" y="38" text-anchor="end" font-size="12" fill="var(--ink-soft)">profit</text>
+              <text x="70" y="320" text-anchor="end" font-size="12" fill="var(--ink-soft)">loss</text>
+              <text x="600" y="202" text-anchor="end" font-size="12" fill="var(--ink-soft)">underlying price at delivery →</text>
+              <!-- zero / breakeven marker at forward price -->
+              <line x1="340" y1="44" x2="340" y2="316" stroke="var(--ink-faint)" stroke-width="1.5" stroke-dasharray="5 5"/>
+              <text x="340" y="338" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">forward price = $250</text>
+              <!-- LONG line: up-sloping, crosses zero at forward price -->
+              <line x1="120" y1="290" x2="560" y2="70" stroke="var(--good)" stroke-width="3"/>
+              <text x="566" y="70" font-size="13" font-weight="700" fill="var(--good)">LONG</text>
+              <text x="566" y="86" font-size="11" fill="var(--ink-soft)">(buyer)</text>
+              <!-- SHORT line: down-sloping mirror -->
+              <line x1="120" y1="70" x2="560" y2="290" stroke="var(--warn, #c77d1a)" stroke-width="3"/>
+              <text x="566" y="294" font-size="13" font-weight="700" fill="var(--warn, #c77d1a)">SHORT</text>
+              <text x="566" y="310" font-size="11" fill="var(--ink-soft)">(seller)</text>
+              <!-- crossing dot at forward price -->
+              <circle cx="340" cy="180" r="5" fill="var(--ink)"/>
+              <text x="332" y="170" text-anchor="end" font-size="11" fill="var(--ink-soft)">both = $0 here</text>
+            </svg>
+            <figcaption>Profit vs. the underlying price at delivery. The <strong>long</strong> (green) gains dollar-for-dollar above the locked $250 and loses below it; the <strong>short</strong> (amber) is the exact mirror. Both cross zero at the forward price — that's the price both sides effectively agreed is "fair" today.</figcaption>
+          </figure>
+
+          <h2>4. Why anyone signs one</h2>
+          <p>Forwards exist because two very different kinds of people want opposite things, and a forward lets them help each other. You met these two characters last module.</p>
+          <div class="dlh-2col">
+            <div class="dlh-card">
+              <span class="dlh-pill b">The hedger</span>
+              <p>A <span class="dlh-term" data-term="hedger">hedger</span> uses a forward to <em>remove</em> risk they already face. The farmer grows wheat whether they like it or not, so locking in a price protects their income. The bakery needs wheat to operate, so locking in a cost protects its budget. Neither is trying to win — they're buying peace of mind.</p>
+            </div>
+            <div class="dlh-card">
+              <span class="dlh-pill b">The speculator</span>
+              <p>A <span class="dlh-term" data-term="speculator">speculator</span> takes the opposite stance: they don't grow or need wheat at all, but they'll enter a forward because they have a <em>view</em> on where the price is heading and want to profit from being right. They willingly take on risk the hedger wants to shed.</p>
+            </div>
+          </div>
+
+          <h2>5. The features that make a forward a forward</h2>
+          <p>A few characteristics define this instrument — and two of them are exactly what the next module will set out to fix.</p>
+
+          <div class="dlh-table-wrap"><table class="dlh-table">
+            <thead><tr><th>Feature</th><th>What it means for you</th></tr></thead>
+            <tbody>
+              <tr><td><strong>No money upfront</strong></td><td>Unlike buying a stock, you pay nothing to enter a forward. It's a promise, not a purchase. Cash only changes hands at delivery.</td></tr>
+              <tr><td><strong>It's an obligation</strong></td><td>Both sides are <em>bound</em> to go through with it. This is not optional — you can't walk away if the price moves against you. (That "you can if you want" flexibility is what makes an <em>option</em> different, two modules from now.)</td></tr>
+              <tr><td><strong>Counterparty risk</strong></td><td>Because the deal is private, the other party might fail to honor it — go bankrupt, vanish, refuse. There's no exchange standing behind the trade to guarantee you get paid.</td></tr>
+              <tr><td><strong>Physical or cash settlement</strong></td><td>At the end, you either deliver the actual wheat (<em>physical</em>), or just pay the cash difference between the locked price and the market price (<em>cash</em>). Same economics, different plumbing.</td></tr>
+            </tbody>
+          </table></div>
+
+          <p>That third row deserves its own spotlight, because it's the single biggest weakness of a forward.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <span class="dlh-term" data-term="counterparty-risk">Counterparty risk</span> is the danger that the person on the other side of your contract fails to do what they promised. With a forward, you're trusting one specific party — if the bakery goes under before delivery, the farmer is left holding a worthless promise. The closing act of any forward, where obligations are finally met, is its <span class="dlh-term" data-term="settlement">settlement</span>; counterparty risk is simply the chance that settlement never happens.
+          </div>
+
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            A forward is a <strong>binding obligation</strong>, not a convenient bet you can back out of, and it carries real <strong>counterparty (default) risk</strong> — the other side can fail to pay. These contracts are overwhelmingly used by <strong>businesses and institutions</strong> (farmers, airlines, banks, exporters), not retail investors. And because each one is a private, hand-built agreement, you generally <strong>can't easily sell it or exit early</strong> — there's no liquid market to flip it into. Powerful for managing a known business risk; clumsy and dangerous as a casual trade.
+          </div>
+
+          <h2>6. So why isn't this the end of the story?</h2>
+          <p>The forward is beautifully flexible — you can tailor every detail. But that same privacy is its curse. It's <strong>illiquid</strong> (hard to exit or resell), and it's <strong>risky</strong> because nobody guarantees the other side will pay. Imagine if, instead of a custom handshake, the contracts came in standard sizes and a trusted middleman stood between every buyer and seller, collecting deposits to make sure everyone pays up. That's exactly what the next instrument does. A <span class="dlh-term" data-term="future">future</span> takes the forward, standardizes it, and runs it through an exchange — fixing the two big flaws while keeping the core idea intact. That's Module 9.</p>
+
+          <!-- Recap -->
+          <div class="dlh-recap">
+            <h3>🎒 Recap — what to carry forward</h3>
+            <ul>
+              <li>A <strong>forward</strong> is a private, customized OTC agreement to buy/sell a specific asset at a fixed <strong>forward price</strong> on a future date.</li>
+              <li>The <strong>long</strong> (buyer) profits if the underlying rises above the locked price; the <strong>short</strong> (seller) profits if it falls — and they're exact mirror images.</li>
+              <li>The payoff is <strong>linear and symmetric</strong>: every dollar the market moves shifts your result one dollar, with no cap or cushion. One side's gain equals the other's loss.</li>
+              <li>No money changes hands upfront, and both sides are <strong>obligated</strong> to follow through — it is not optional.</li>
+              <li>Because it's private, a forward carries <strong>counterparty risk</strong> and is hard to exit; settlement can be <strong>physical</strong> or <strong>cash</strong>.</li>
+              <li>Forwards are flexible but illiquid and risky — <strong>futures</strong> standardize them and add an exchange to fix exactly that.</li>
+            </ul>
+          </div>
+
+          <!-- Self-check: a quiz container -->
+          <div id="dlh-quiz"></div>
+
+          <!-- Module footer (mark complete + notes + prev/next) is injected by app.js -->
+          <div id="dlh-module-foot"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/modules-data.js"></script>
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: "forwards" });
+
+    DLH.quiz.mount("dlh-quiz", [
+      {
+        q: "What best describes a forward contract?",
+        options: [
+          "A fund that trades on an exchange all day",
+          "A private, customized agreement to buy or sell an asset at a fixed price on a future date",
+          "A loan you make to a company in exchange for interest",
+          "An optional right to buy an asset that you can choose not to use"
+        ],
+        answer: 1,
+        explain: "A forward is a private, tailored OTC agreement to trade a specific asset at a locked price on a set future date."
+      },
+      {
+        q: "In our wheat example, the bakery agreed to BUY the wheat. Which side of the forward is the bakery?",
+        options: [
+          "The short (seller)",
+          "The long (buyer)",
+          "Neither — it's a third party",
+          "The clearinghouse"
+        ],
+        answer: 1,
+        explain: "The party that agrees to buy the underlying is the long; the bakery committed to buy, so it is long."
+      },
+      {
+        q: "The forward locked wheat at $250/tonne for 10 tonnes. If the market price at delivery is $300, what is the result for the long (buyer)?",
+        options: [
+          "The long loses $500",
+          "The long gains $500",
+          "Nobody gains or loses",
+          "The long gains $5,000"
+        ],
+        answer: 1,
+        explain: "The long pays $250 for wheat worth $300, saving $50/tonne × 10 tonnes = $500 — and the short loses that same $500."
+      },
+      {
+        q: "Why is a forward's payoff called 'linear and symmetric'?",
+        options: [
+          "Because both sides always make money",
+          "Because results are capped at a fixed maximum",
+          "Because each dollar the market moves shifts your result one dollar, and one side's gain equals the other's loss",
+          "Because no money is ever exchanged"
+        ],
+        answer: 2,
+        explain: "The result moves dollar-for-dollar with the underlying with no cap, and the two sides are exact mirror images that sum to zero."
+      },
+      {
+        q: "What is the main risk that comes from a forward being a private contract?",
+        options: [
+          "An exchange might change the rules overnight",
+          "Counterparty risk — the other side might fail to honor the deal",
+          "You must pay the full price upfront",
+          "The contract automatically expires worthless"
+        ],
+        answer: 1,
+        explain: "With no exchange guaranteeing the trade, you bear counterparty risk: the other party could default before settlement."
+      }
+    ]);
+  </script>
+</body>
+</html>

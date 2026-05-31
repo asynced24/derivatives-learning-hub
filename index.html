@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Derivatives Learning Hub — From ETFs to Options, Futures & Swaps</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <section class="dlh-hero">
+            <span class="dlh-eyebrow">Your beginner-to-confident learning path</span>
+            <h1>From your first ETF to options, futures &amp; swaps — one step at a time.</h1>
+            <p class="dlh-lead">No finance background needed. We start with what investing even <em>is</em>,
+            go deep on the ETFs you already own, then build — gently — all the way up to derivatives.
+            Every term is defined the first time it appears, every idea gets a plain-English analogy,
+            and every concept comes with a worked example using real numbers.</p>
+            <a class="dlh-cta" href="modules/01-what-is-investing.html">Start with Module 1 →</a>
+            <p class="dlh-muted" style="font-size:.85rem">13 modules · about 3–5 focused sessions · your progress saves automatically in this browser.</p>
+          </section>
+
+          <h2>The path</h2>
+          <div class="dlh-roadmap" id="dlh-roadmap"></div>
+
+          <h2>How to use this site</h2>
+          <div class="dlh-howto">
+            <div class="item"><div class="ico">🧭</div><b>Go in order</b><p>Each module assumes only what came before. The sidebar and “Next” buttons keep you on the path.</p></div>
+            <div class="item"><div class="ico">✅</div><b>Mark complete + self-check</b><p>End each module with a quick quiz or flashcards, then tick it done to fill your progress bar.</p></div>
+            <div class="item"><div class="ico">📝</div><b>Take notes</b><p>Every module has a notes box. They’re gathered in <a href="notebook.html">My Notebook</a>, which you can export.</p></div>
+            <div class="item"><div class="ico">📖</div><b>Look anything up</b><p>Underlined terms show a definition on hover. The full <a href="glossary.html">Glossary</a> is searchable any time.</p></div>
+            <div class="item"><div class="ico">🧮</div><b>Play with the widgets</b><p>Calculators and payoff diagrams let you change the numbers and see what happens — that’s where it clicks.</p></div>
+            <div class="item"><div class="ico">🌙</div><b>Make it comfy</b><p>Toggle light/dark in the top bar. Works on your phone too — tap the ☰ menu.</p></div>
+          </div>
+
+          <div class="dlh-reality" style="margin-top:24px">
+            <span class="dlh-block-tag">A promise about honesty</span>
+            Investing grows wealth over time, but it carries real risk — and <strong>derivatives are advanced tools that can lose money fast</strong>.
+            This site teaches you to understand them, <em>not</em> to rush into them. We’ll flag the risks loudly and point you toward responsible next steps. Nothing here is financial advice.
+          </div>
+
+          <div class="dlh-callout" style="margin-top:18px">
+            <span class="dlh-block-tag">If your progress ever resets</span>
+            Progress is saved in your browser’s local storage. Opening the files directly works in most browsers; if you ever notice progress not sticking, open the folder with any simple local web server and it’ll behave perfectly.
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/modules-data.js"></script>
+  <script src="assets/js/glossary-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/quiz.js"></script>
+  <script src="assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: null });
+    // Build the roadmap cards from the single source of truth
+    (function () {
+      var progress = DLH.store.getProgress();
+      var host = document.getElementById("dlh-roadmap");
+      var html = "";
+      var parts = [];
+      DLH.modules.forEach(function (m) { if (parts.indexOf(m.part) === -1) parts.push(m.part); });
+      parts.sort(function (a, b) { return a - b; });
+      parts.forEach(function (part) {
+        var mods = DLH.modules.filter(function (m) { return m.part === part; });
+        html += '<div class="dlh-part-card"><h3>' + DLH.partTitles[part] + '</h3>' +
+          '<p class="blurb">' + DLH.partBlurbs[part] + '</p><div class="dlh-mod-chips">';
+        mods.forEach(function (m) {
+          var done = progress[m.id] && progress[m.id].completed;
+          html += '<a class="dlh-mod-chip' + (done ? ' done' : '') + '" href="' + m.file + '">' +
+            '<span class="n">' + (done ? "✓" : m.num) + '</span>' + m.title + '</a>';
+        });
+        html += '</div></div>';
+      });
+      host.innerHTML = html;
+    })();
+  </script>
+</body>
+</html>

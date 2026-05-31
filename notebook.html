@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Notebook — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+          <span class="dlh-eyebrow">Your space</span>
+          <h1>📓 My Notebook</h1>
+          <p class="dlh-lead">Everything you’ve jotted down, gathered in one place. Notes save automatically in this browser.</p>
+
+          <div class="dlh-complete-row" style="margin:8px 0 18px">
+            <button class="dlh-btn primary" id="dlh-export">⬇️ Export all notes (.txt)</button>
+            <span class="dlh-muted" id="dlh-note-stats" style="font-size:.85rem"></span>
+          </div>
+
+          <h2 style="margin-top:8px">General notes</h2>
+          <div class="dlh-notes-box">
+            <label>A free space for anything <span class="saved-tag" id="dlh-global-saved">saved ✓</span></label>
+            <textarea id="dlh-global-note" placeholder="Big-picture takeaways, questions to ask, things to revisit…"></textarea>
+          </div>
+
+          <h2>Notes by module</h2>
+          <div id="dlh-note-entries"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/modules-data.js"></script>
+  <script src="assets/js/glossary-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/quiz.js"></script>
+  <script src="assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: null });
+    (function () {
+      // global note (stored under the special _global key)
+      var gArea = document.getElementById("dlh-global-note");
+      var gTag = document.getElementById("dlh-global-saved");
+      gArea.value = DLH.store.getNote("_global");
+      var t;
+      gArea.addEventListener("input", function () {
+        clearTimeout(t);
+        t = setTimeout(function () {
+          DLH.store.setNote("_global", gArea.value);
+          gTag.classList.add("show"); setTimeout(function () { gTag.classList.remove("show"); }, 1200);
+          renderEntries();
+        }, 450);
+      });
+
+      var entriesHost = document.getElementById("dlh-note-entries");
+      var stats = document.getElementById("dlh-note-stats");
+
+      function renderEntries() {
+        var notes = DLH.store.getNotes();
+        var html = "";
+        var withNotes = 0;
+        DLH.modules.forEach(function (m) {
+          var text = notes[m.id];
+          if (!text) return;
+          withNotes++;
+          html += '<div class="dlh-note-entry"><h3>' + m.num + '. ' + m.title + '</h3>' +
+            '<div class="note-text">' + escapeHtml(text) + '</div>' +
+            '<div class="meta"><a href="' + m.file + '">Open module →</a>' +
+            '<button class="clear-note" data-id="' + m.id + '">Clear this note</button></div></div>';
+        });
+        if (!withNotes) html = '<p class="dlh-muted">No module notes yet. As you work through the modules, anything you type in their notes box shows up here.</p>';
+        entriesHost.innerHTML = html;
+
+        var totalChars = Object.keys(notes).reduce(function (a, k) { return a + (notes[k] ? notes[k].length : 0); }, 0);
+        stats.textContent = withNotes + " module note" + (withNotes === 1 ? "" : "s") + " · " + totalChars + " characters saved";
+
+        entriesHost.querySelectorAll(".clear-note").forEach(function (b) {
+          b.addEventListener("click", function () {
+            DLH.store.setNote(b.getAttribute("data-id"), "");
+            renderEntries();
+          });
+        });
+      }
+
+      function escapeHtml(s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+
+      function exportNotes() {
+        var notes = DLH.store.getNotes();
+        var lines = ["DERIVATIVES LEARNING HUB — MY NOTES", "Exported " + new Date().toLocaleString(), "".padEnd(48, "="), ""];
+        if (notes._global) { lines.push("GENERAL NOTES", "-".padEnd(40, "-"), notes._global, ""); }
+        DLH.modules.forEach(function (m) {
+          if (notes[m.id]) { lines.push("MODULE " + m.num + " — " + m.title, "-".padEnd(40, "-"), notes[m.id], ""); }
+        });
+        var blob = new Blob([lines.join("\n")], { type: "text/plain" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "my-derivatives-notes.txt";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      }
+      document.getElementById("dlh-export").addEventListener("click", exportNotes);
+
+      renderEntries();
+    })();
+  </script>
+</body>
+</html>

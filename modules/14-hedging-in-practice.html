@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hedging in Practice — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <span class="dlh-eyebrow">Part 4 · Module 14</span>
+          <h1>Hedging in Practice</h1>
+          <p class="dlh-lead">Back in Module 7 you learned <em>what</em> a hedge is — a position that offsets a risk you already carry. This module is about doing it <em>well</em> in the real world, where hedges are never quite perfect, the price you wanted to lock in drifts a little, and the very thing that protects you on the downside also caps your upside.</p>
+
+          <!-- ====== MAIN CONTENT GOES HERE ====== -->
+
+          <h2>1. Quick recap: what a hedge actually does</h2>
+          <p>A <span class="dlh-term" data-term="hedger">hedger</span> already has a risk and wants rid of it. If you own a thing and fear its price falling, you take a position that <em>gains</em> when that price falls — so the two cancel out. A farmer with hogs to sell in two months shorts a <span class="dlh-term" data-term="future">futures</span> contract; if hog prices drop, the loss on the hogs is offset by a gain on the future. That's the whole idea: pair your existing exposure with an equal-and-opposite one so the net result barely moves.</p>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Think of a hedge like booking a fixed-price taxi to the airport instead of a metered one. The metered fare might come out cheaper — or it might spike in traffic. The fixed price gives up the chance of paying less in exchange for knowing the number now. A hedge buys you <strong>certainty</strong>, and you pay for it by giving up the lucky outcomes.</p>
+          </div>
+
+          <p>Hull's textbook opens Chapter 3 with exactly this. An oil producer who will sell 1 million barrels in three months shorts oil futures. Whatever oil does, the producer locks in roughly the futures price — a gain on one side cancels a loss on the other. Clean. Tidy. And, as we'll see, a little <em>too</em> tidy compared with real life.</p>
+
+          <h2>2. Should you even hedge? Arguments both ways</h2>
+          <p>It's tempting to think hedging is always the responsible thing to do. Hull is careful to argue both sides, and so should you — many real risks are deliberately left unhedged for good reasons.</p>
+
+          <div class="dlh-2col">
+            <div class="dlh-card">
+              <h3>For hedging</h3>
+              <ul>
+                <li>Most companies have no special skill at predicting oil, interest rates, or currencies — so why bet on them? Hedge, and focus on what you're actually good at.</li>
+                <li>It removes nasty surprises (a raw material suddenly costing far more).</li>
+                <li>A company can hedge more cheaply, per dollar, than individuals can — futures contracts are large.</li>
+              </ul>
+            </div>
+            <div class="dlh-card">
+              <h3>Against hedging</h3>
+              <ul>
+                <li><strong>Shareholders can diversify themselves.</strong> A shareholder holding a copper user <em>and</em> a copper producer already has little net copper exposure, so company-level hedging may be redundant. (<span class="dlh-term" data-term="diversification">Diversification</span> does the job for free.)</li>
+                <li><strong>Competitors may not hedge.</strong> If your industry's prices float with raw-material costs, hedging can make <em>your</em> profit margin swing while everyone else's stays steady.</li>
+                <li><strong>A hedge can lock you out of good moves.</strong> If the price moves your way, the hedge hands back that gain.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span>
+            Hull tells a memorable story: a treasurer hedges the company's oil, oil prices rise, and the futures position shows a $10 million loss — even though the business itself gained $10 million from the higher prices. The president is furious anyway. The lesson: a hedge can be perfectly logical and <em>still</em> look bad in hindsight, because people remember the leg that lost. Hedge decisions should be understood across the whole organisation before they're put on.</p>
+          </div>
+
+          <h2>3. The basis, and why hedges are never perfect</h2>
+          <p>The textbook hedges so far were "almost too good to be true" — the hedger knew the exact date and the future tracked the asset perfectly. Reality is messier, and the name for that messiness is the <em>basis</em>.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            The <span class="dlh-term" data-term="basis">basis</span> is the gap between the two prices in your hedge:<br>
+            <strong>Basis = (spot price of the thing you're hedging) − (futures price of the contract you're using).</strong><br>
+            If the asset and the future are identical, the basis shrinks to zero right at expiry. Before then it wanders up and down. <span class="dlh-term" data-term="basis-risk">Basis risk</span> is the risk that this gap moves between when you put the hedge on and when you take it off — which is what stops a hedge being exact.</p>
+          </div>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Imagine two boats tied loosely together. Most of the time they rise and fall on the same swell, so the rope barely matters. But the rope has slack — sometimes one boat lifts a little more than the other. The basis is that slack. A hedge assumes the boats move together; basis risk is the chance the rope stretches at the wrong moment.</p>
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            <p>(Adapted from Hull, ch. 3.) You put a short hedge on when the <span class="dlh-term" data-term="spot-price">spot price</span> is <strong>$2.50</strong> and the futures price is <strong>$2.20</strong>, so the basis is $2.50 − $2.20 = <strong>$0.30</strong>. You'll sell the asset later and close the future then.</p>
+            <p>When you close out, the spot has fallen to <strong>$2.00</strong> and the future to <strong>$1.90</strong> — so the basis has weakened to $2.00 − $1.90 = <strong>$0.10</strong>.</p>
+            <ul>
+              <li>You sell the asset for the spot price: <strong>$2.00</strong>.</li>
+              <li>Your short future gained $2.20 − $1.90 = <strong>$0.30</strong>.</li>
+              <li>Effective price received = $2.00 + $0.30 = <strong>$2.30</strong>.</li>
+            </ul>
+            <p>A handier way to see it: effective price = initial futures price + final basis = $2.20 + $0.10 = <strong>$2.30</strong>. Notice you did <em>not</em> lock in exactly $2.20. The hedge landed close, but the basis shifting from $0.30 to $0.10 nudged your outcome by $0.10. That ten-cent wobble is basis risk in the flesh — small here, but it's the reason no futures hedge is truly perfect.</p>
+          </div>
+
+          <figure class="dlh-fig">
+            <svg viewBox="0 0 640 240" role="img" aria-label="Spot and futures prices both fall over time, with the gap between them (the basis) narrowing from t1 to t2">
+              <!-- axes -->
+              <line x1="60" y1="30" x2="60" y2="200" stroke="var(--ink-faint)" stroke-width="1.5"/>
+              <line x1="60" y1="200" x2="600" y2="200" stroke="var(--ink-faint)" stroke-width="1.5"/>
+              <text x="30" y="120" text-anchor="middle" font-size="12" fill="var(--ink-soft)" transform="rotate(-90 30 120)">price</text>
+              <text x="330" y="228" text-anchor="middle" font-size="12" fill="var(--ink-soft)">time →</text>
+              <!-- spot line: 2.50 -> 2.00 -->
+              <line x1="120" y1="60" x2="540" y2="140" stroke="var(--brand)" stroke-width="2.5"/>
+              <!-- futures line: 2.20 -> 1.90 -->
+              <line x1="120" y1="108" x2="540" y2="156" stroke="var(--good)" stroke-width="2.5"/>
+              <!-- t1 marker -->
+              <line x1="120" y1="30" x2="120" y2="200" stroke="var(--ink-faint)" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="120" y="218" text-anchor="middle" font-size="11.5" fill="var(--ink-soft)">t₁ (hedge on)</text>
+              <!-- t2 marker -->
+              <line x1="540" y1="30" x2="540" y2="200" stroke="var(--ink-faint)" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="540" y="218" text-anchor="middle" font-size="11.5" fill="var(--ink-soft)">t₂ (close out)</text>
+              <!-- basis brackets -->
+              <line x1="120" y1="60" x2="120" y2="108" stroke="var(--ink)" stroke-width="1"/>
+              <text x="100" y="88" text-anchor="end" font-size="11" fill="var(--ink)">basis 0.30</text>
+              <line x1="540" y1="140" x2="540" y2="156" stroke="var(--ink)" stroke-width="1"/>
+              <text x="560" y="152" text-anchor="start" font-size="11" fill="var(--ink)">basis 0.10</text>
+              <!-- labels -->
+              <text x="128" y="52" font-size="11.5" font-weight="700" fill="var(--brand)">spot</text>
+              <text x="128" y="124" font-size="11.5" font-weight="700" fill="var(--good)">futures</text>
+            </svg>
+            <figcaption>The basis is the vertical gap between spot and futures. It narrows toward expiry but rarely lands exactly where you guessed — that uncertainty is basis risk.</figcaption>
+          </figure>
+
+          <h2>4. Cross hedging: when no perfect future exists</h2>
+          <p>Sometimes there's simply no futures contract on the exact thing you're exposed to. An airline burns jet fuel, but jet-fuel futures barely trade. So it hedges with a <em>related</em> contract — Hull's example is heating oil (crude-oil-family products move together). Hedging one asset with a future on a different-but-correlated asset is called <span class="dlh-term" data-term="cross-hedging">cross hedging</span>, and it adds basis risk, because now the two prices can drift apart more.</p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            The <span class="dlh-term" data-term="hedge-ratio">hedge ratio</span> is how many units of futures you hold per unit of the exposure you're protecting. When you hedge an asset with a future on the <em>same</em> asset, the natural ratio is 1.0 — one barrel of futures per barrel of oil. In a cross hedge it usually <em>isn't</em> 1.0: if jet fuel typically moves only about 80 cents for every dollar that heating-oil futures move, you'd want roughly 0.8 of a futures unit per unit of fuel, so the offset matches.</p>
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            An airline must buy <strong>2 million gallons</strong> of jet fuel next month and hedges with heating-oil futures. From past data, jet-fuel price changes track heating-oil futures changes with a hedge ratio of about <strong>0.78</strong>. Each heating-oil contract covers <strong>42,000 gallons</strong>. Number of contracts ≈ (0.78 × 2,000,000) ÷ 42,000 ≈ <strong>37 contracts</strong>. The 0.78 is doing real work: a plain 1-for-1 hedge would over-cover, because jet fuel doesn't move as much as the future it's standing in for.</p>
+          </div>
+
+          <h2>5. Hedging a stock portfolio with index futures and beta</h2>
+          <p>Here's the one most relevant to you as an ETF investor. Say you hold a basket of stocks and you're nervous about a market dip over the next few months — but you don't want to sell (taxes, fees, missing a rebound). You can short stock-index futures to neutralise the market exposure temporarily. The question is: <em>how many contracts?</em></p>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <span class="dlh-term" data-term="beta">Beta</span> measures how sensitive your portfolio is to the overall market. Beta = 1.0 means it moves roughly in step with the index; beta = 2.0 means it tends to move twice as much; beta = 0.5, half as much. To hedge, you scale the number of contracts by beta:<br>
+            <strong>Number of contracts ≈ beta × (portfolio value ÷ value of one futures contract).</strong></p>
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            <p>You hold a <strong>$5,000,000</strong> portfolio with a <strong>beta of 1.3</strong> and want to hedge it with an S&amp;P 500 future. The contract is worth about <strong>$250,000</strong> (the index level × the contract multiplier). Then:</p>
+            <p style="text-align:center"><strong>Contracts ≈ 1.3 × ($5,000,000 ÷ $250,000) = 1.3 × 20 = 26 contracts</strong></p>
+            <p>So you'd short about <strong>26</strong> S&amp;P 500 futures. What does beta = 1.3 mean here? Your portfolio tends to be <em>30% more reactive</em> than the index — when the S&amp;P falls 10%, this portfolio tends to fall about 13%. That's why you need more than the 20 contracts a beta-1.0 portfolio would use: 30% more punch to offset means 30% more contracts. Hold the index itself (beta 1.0) and it'd be 20; a sleepy beta-0.5 portfolio would need only 10.</p>
+          </div>
+
+          <div class="dlh-callout"><span class="dlh-block-tag">Good to know</span>
+            This is what "removing market risk" really looks like in practice. The hedge strips out the part of your return that comes from <em>the whole market</em> moving — leaving only how your specific picks do <em>relative</em> to the market. It doesn't make you bulletproof; it changes <em>which</em> risk you're carrying.</p>
+          </div>
+
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            Be honest about the limits. <strong>Hedges are imperfect</strong> — basis risk means even a textbook hedge lands a little off-target, and a cross hedge lands further off. <strong>Over-hedging adds risk instead of removing it</strong>: get the hedge ratio or beta wrong and you've stacked a fresh, opposite bet on top of your exposure. And the big one — <strong>a perfect hedge also kills your upside.</strong> If the market rises, your shorted index futures lose exactly as much as your portfolio gains; you flatten the bad outcomes <em>and</em> the good ones. Hedging is about buying <em>certainty</em>, not profit. If you actually want the upside, don't hedge it away.</p>
+          </div>
+
+          <!-- Recap -->
+          <div class="dlh-recap">
+            <h3>🎒 Recap — what to carry forward</h3>
+            <ul>
+              <li>A hedge pairs your existing risk with an equal-and-opposite position so the net barely moves — it buys certainty, not profit.</li>
+              <li>Hedging isn't automatically right: shareholders can diversify themselves, competitors may not hedge, and a hedge can lock you out of favourable moves. Weigh both sides.</li>
+              <li><strong>Basis = spot − futures.</strong> Basis risk is the chance that gap shifts before you close out — it's why no futures hedge is exact.</li>
+              <li><strong>Cross hedging</strong> uses a related future when none fits exactly (jet fuel via heating oil); the <strong>hedge ratio</strong> sets how many futures per unit of exposure, and it's usually not 1.0.</li>
+              <li>To hedge a stock portfolio: <strong>contracts ≈ beta × (portfolio value ÷ one contract's value)</strong>. Beta 1.3 means 30% more reactive than the market, so 30% more contracts.</li>
+              <li>Imperfect hedges, over-hedging, and giving up the upside are all real — hedging reshapes risk, it doesn't delete it.</li>
+            </ul>
+          </div>
+
+          <!-- Self-check -->
+          <div id="dlh-quiz"></div>
+
+          <!-- Module footer (injected by app.js) -->
+          <div id="dlh-module-foot"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/modules-data.js"></script>
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: "hedging-in-practice" });
+
+    DLH.quiz.mount("dlh-quiz", [
+      {
+        q: "What is the “basis” in a hedge?",
+        options: [
+          "The total profit from the futures position",
+          "The spot price of the asset being hedged minus the futures price of the contract used",
+          "The number of futures contracts you hold",
+          "The premium paid to enter the hedge"
+        ],
+        answer: 1,
+        explain: "Basis = spot price of the hedged asset − futures price of the contract used; basis risk is the risk that gap shifts before you close out."
+      },
+      {
+        q: "Why is a real futures hedge rarely perfect?",
+        options: [
+          "Futures contracts always expire worthless",
+          "The exchange charges a fee that eats the gain",
+          "The basis can move between putting the hedge on and taking it off",
+          "Spot prices never change once a hedge is placed"
+        ],
+        answer: 2,
+        explain: "If the basis shifts (as it did from $0.30 to $0.10 in the worked example), the locked-in price drifts slightly from what you expected — that's basis risk."
+      },
+      {
+        q: "An airline hedges jet fuel with heating-oil futures because no liquid jet-fuel future exists. This is an example of:",
+        options: [
+          "A perfect hedge",
+          "Cross hedging",
+          "Over-hedging on purpose",
+          "Arbitrage"
+        ],
+        answer: 1,
+        explain: "Cross hedging uses a future on a related (correlated) asset when none matches your exposure exactly — it adds basis risk."
+      },
+      {
+        q: "You hold a $5,000,000 portfolio with beta 1.3 and hedge with an S&P 500 future worth $250,000. Roughly how many contracts?",
+        options: [
+          "About 10",
+          "About 20",
+          "About 26",
+          "About 65"
+        ],
+        answer: 2,
+        explain: "Contracts ≈ beta × (portfolio ÷ contract value) = 1.3 × ($5,000,000 ÷ $250,000) = 1.3 × 20 ≈ 26."
+      },
+      {
+        q: "What does a perfect hedge do to your potential upside?",
+        options: [
+          "It doubles your upside",
+          "It leaves the upside untouched",
+          "It gives up the upside — gains on one side are cancelled by losses on the other",
+          "It guarantees a profit either way"
+        ],
+        answer: 2,
+        explain: "A hedge offsets moves in both directions, so flattening the bad outcomes also flattens the good ones — hedging buys certainty, not profit."
+      }
+    ]);
+  </script>
+</body>
+</html>

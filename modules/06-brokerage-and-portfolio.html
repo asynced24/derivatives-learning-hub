@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brokerage Accounts &amp; Building a Portfolio — Derivatives Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="dlh-app">
+    <nav id="dlh-sidebar"></nav>
+    <div>
+      <div id="dlh-topbar"></div>
+      <main id="dlh-content">
+        <div class="dlh-wrap">
+
+          <span class="dlh-eyebrow">Part 1 · Module 6</span>
+          <h1>Brokerage Accounts &amp; Building a Portfolio</h1>
+          <p class="dlh-lead">You now know what stocks, bonds, and ETFs are. This module shows you the doorway you actually walk through to buy them — your brokerage — and the simple, sane way to assemble them into a portfolio that fits your life. This closes Part 1.</p>
+
+          <!-- ====== MAIN CONTENT GOES HERE ====== -->
+
+          <h2>What a brokerage is</h2>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Think of a <span class="dlh-term" data-term="brokerage">brokerage</span> as the turnstile into a stadium. The market is the game happening inside; the brokerage is the gate that lets you in, takes your ticket, and keeps your seat (your shares) safe while you're there. You can't wander onto the field and trade with strangers directly — you go through the gate.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A brokerage is a company that does two jobs for you. First, <strong>custody</strong>: it holds your investments and cash in an account in your name, safely on record. Second, <strong>access</strong>: it routes your buy and sell instructions to the exchanges where trading actually happens. Most modern brokerage apps are <strong>commission-free</strong> for stocks and ETFs, meaning they don't charge a flat fee per trade — though, as you'll see, "free" never means "no cost."
+          </div>
+
+          <h2>The two account types you'll meet</h2>
+
+          <p>When you open an account, you'll usually choose between two broad flavors. A <strong>regular taxable brokerage account</strong> is the flexible, no-strings option: put money in or take it out whenever you like, but you generally owe tax on dividends and on gains when you sell at a profit. A <strong>tax-advantaged retirement account</strong> (the names and rules vary by country) offers tax perks designed to reward long-term saving — but in exchange it comes with restrictions, like limits on how much you can add each year and penalties for withdrawing early. Neither is "better"; they serve different goals, and many people use both. This is general information, not tax advice — the specifics depend on where you live.</p>
+
+          <h2>Order types — how you actually place a trade</h2>
+
+          <p>An "order" is just your instruction to the brokerage. The order <em>type</em> tells it how picky to be about price versus speed. Four types cover almost everything you'll do.</p>
+
+          <div class="dlh-table-wrap"><table class="dlh-table">
+            <thead><tr><th>Order type</th><th>What it does</th><th>Tiny example</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Market</strong></td><td>Buy or sell right now at the best available price. Fast, but the exact price isn't guaranteed.</td><td>"Buy 10 shares now" — fills instantly near the last price.</td></tr>
+              <tr><td><strong>Limit</strong></td><td>Buy or sell only at your price <em>or better</em>. You control price, but it may never fill.</td><td>"Buy only at $20.00 or less" — waits until the price drops there.</td></tr>
+              <tr><td><strong>Stop</strong></td><td>Sits dormant, then becomes a <em>market</em> order once a trigger price is hit. Often used to cap a loss.</td><td>"If it falls to $18, sell at market" — protects against a bigger drop.</td></tr>
+              <tr><td><strong>Stop-limit</strong></td><td>A stop that becomes a <em>limit</em> order, not a market order. More control over price, but more chance it won't fill.</td><td>"If it falls to $18, sell — but not below $17.50."</td></tr>
+            </tbody>
+          </table></div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            A <span class="dlh-term" data-term="market-order">market order</span> prioritizes <em>certainty of execution</em> — it will almost always fill, just maybe not at the exact price you saw. A <span class="dlh-term" data-term="limit-order">limit order</span> prioritizes <em>certainty of price</em> — it protects you from a bad fill, at the cost of possibly not trading at all. A <span class="dlh-term" data-term="stop-order">stop order</span> is a conditional trigger: nothing happens until the price reaches your stop level, at which point it fires as a market order. A stop-limit adds a price floor (or ceiling) to that trigger.
+          </div>
+
+          <h2>Bid, ask, and the spread</h2>
+
+          <div class="dlh-block dlh-analogy"><span class="dlh-block-tag">Analogy</span>
+            Picture a busy currency kiosk at an airport. It will <em>buy</em> your dollars at one rate and <em>sell</em> them at a slightly worse one. The gap between those two numbers is how the kiosk earns its keep — and it's a cost you quietly pay just for the convenience of swapping. The market works exactly the same way.
+          </div>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            At any moment a stock has two quoted prices. The <span class="dlh-term" data-term="bid-ask">bid</span> is the highest price a buyer is currently willing to pay; the ask (or "offer") is the lowest price a seller will accept. The <span class="dlh-term" data-term="spread">spread</span> is the gap between them. When you buy, you typically pay the ask; when you sell, you receive the bid — so crossing the spread is a small, built-in cost on every round trip.
+          </div>
+
+          <div class="dlh-block dlh-example"><span class="dlh-block-tag">Worked example</span>
+            Suppose a stock shows a bid of <strong>$19.98</strong> and an ask of <strong>$20.02</strong>. That's a <strong>4-cent spread</strong>. If you buy with a market order you pay $20.02, and if you turned around and sold immediately you'd get only $19.98 — losing 4 cents a share, or $0.40 on 10 shares, before the price has moved at all. On a heavily-traded ETF the spread might be a single penny; on a thinly-traded one it can be much wider. A limit order lets you sometimes buy <em>inside</em> the spread instead of paying the full ask.
+          </div>
+
+          <h2>Fees, or why "free isn't free"</h2>
+
+          <p>Commission-free trading is genuinely a great deal compared to the past — but a few real costs remain, and they're easy to miss precisely because no line item says "fee."</p>
+
+          <div class="dlh-card">
+            <ul>
+              <li><strong>The bid–ask spread.</strong> As above, you pay a little every time you cross it. Trade often, in wide-spread names, and it adds up.</li>
+              <li><strong>Fund expense ratios.</strong> Every ETF and fund quietly skims a small yearly <span class="dlh-term" data-term="expense-ratio">expense ratio</span> off your money. At 0.03% it's trivial; at 0.75% it's a meaningful, compounding drag over decades.</li>
+              <li><strong>Payment for order flow.</strong> Some commission-free brokers are paid by trading firms to route your orders to them. It can subtly affect the price you get — a hidden, indirect cost that funds the "free."</li>
+            </ul>
+          </div>
+
+          <h2>Settlement — the trade isn't instant</h2>
+
+          <div class="dlh-block dlh-technical"><span class="dlh-block-tag">Definition</span>
+            <span class="dlh-term" data-term="settlement">Settlement</span> is the short delay between agreeing to a trade and the cash and shares actually changing hands behind the scenes. You'll often see it written as <strong>T+1</strong>: the trade happens on day T, and ownership officially transfers one business day later. It rarely matters for buy-and-hold investing, but it's why, just after selling, your cash may briefly show as "unsettled" before you can withdraw it.
+          </div>
+
+          <h2>Building a sensible portfolio</h2>
+
+          <p>A <span class="dlh-term" data-term="portfolio">portfolio</span> is simply the full collection of investments you hold, taken together. Building a good one isn't about picking winners — it's about following a handful of durable principles in order. Here's a sane sequence.</p>
+
+          <div class="dlh-card">
+            <ol>
+              <li><strong>Define your goal.</strong> Retirement? A house in eight years? A rainy-day buffer? The goal shapes everything that follows.</li>
+              <li><strong>Set your time horizon.</strong> Money you need soon should take less risk than money you won't touch for decades.</li>
+              <li><strong>Gauge your risk tolerance.</strong> Honestly — how would you feel if this dropped 30% next year? Your real answer matters more than the math.</li>
+              <li><strong>Choose an <span class="dlh-term" data-term="asset-allocation">asset allocation</span>.</strong> Decide your mix of stocks (growth, bumpier) versus bonds (steadier, slower). This single decision drives most of your results.</li>
+              <li><strong>Build a low-cost, diversified core.</strong> A few broad index ETFs give you instant <span class="dlh-term" data-term="diversification">diversification</span> across hundreds or thousands of holdings, cheaply.</li>
+              <li><strong>Rebalance periodically.</strong> <span class="dlh-term" data-term="rebalancing">Rebalancing</span> means trimming what's grown and topping up what's lagged, once a year or so, to return to your target mix.</li>
+              <li><strong>Automate contributions.</strong> Set up steady, automatic deposits so good behavior runs on autopilot and you keep investing through every mood of the market.</li>
+            </ol>
+          </div>
+
+          <p>Notice what's <em>not</em> on the list: timing the market, chasing hot stocks, or reacting to headlines. The principles above are deliberately boring — and that's the point.</p>
+
+          <figure class="dlh-fig">
+            <svg viewBox="0 0 640 280" role="img" aria-label="Three sample asset allocations by time horizon, shown as stacked bars.">
+              <!-- title -->
+              <text x="20" y="28" fill="var(--ink)" font-size="17" font-weight="700">Sample asset mixes by time horizon</text>
+
+              <!-- legend -->
+              <rect x="360" y="16" width="14" height="14" rx="3" fill="var(--brand)"></rect>
+              <text x="380" y="28" fill="var(--ink-soft)" font-size="12">Stocks</text>
+              <rect x="440" y="16" width="14" height="14" rx="3" fill="var(--good)"></rect>
+              <text x="460" y="28" fill="var(--ink-soft)" font-size="12">Bonds / cash</text>
+
+              <!-- Bar geometry: track x 170..590 (width 420). Stocks from left, bonds remainder. -->
+
+              <!-- Long horizon: 90% stocks -->
+              <text x="20" y="84" fill="var(--ink)" font-size="13" font-weight="600">Long</text>
+              <text x="20" y="100" fill="var(--ink-soft)" font-size="11">20+ yrs</text>
+              <rect x="170" y="70" width="378" height="34" rx="6" fill="var(--brand)"></rect>
+              <rect x="548" y="70" width="42"  height="34" rx="6" fill="var(--good)"></rect>
+              <text x="180" y="92" fill="#fff" font-size="12" font-weight="600">90% stocks</text>
+              <text x="555" y="120" fill="var(--ink-soft)" font-size="11">10%</text>
+
+              <!-- Medium horizon: 60% stocks / 40% bonds -->
+              <text x="20" y="160" fill="var(--ink)" font-size="13" font-weight="600">Medium</text>
+              <text x="20" y="176" fill="var(--ink-soft)" font-size="11">~10 yrs</text>
+              <rect x="170" y="146" width="252" height="34" rx="6" fill="var(--brand)"></rect>
+              <rect x="422" y="146" width="168" height="34" rx="6" fill="var(--good)"></rect>
+              <text x="180" y="168" fill="#fff" font-size="12" font-weight="600">60% stocks</text>
+              <text x="500" y="168" fill="#fff" font-size="12" font-weight="600">40% bonds</text>
+
+              <!-- Short horizon: 25% stocks / 75% bonds-cash -->
+              <text x="20" y="236" fill="var(--ink)" font-size="13" font-weight="600">Short</text>
+              <text x="20" y="252" fill="var(--ink-soft)" font-size="11">&lt; 3 yrs</text>
+              <rect x="170" y="222" width="105" height="34" rx="6" fill="var(--brand)"></rect>
+              <rect x="275" y="222" width="315" height="34" rx="6" fill="var(--good)"></rect>
+              <text x="180" y="244" fill="#fff" font-size="12" font-weight="600">25%</text>
+              <text x="370" y="244" fill="#fff" font-size="12" font-weight="600">75% bonds / cash</text>
+            </svg>
+            <figcaption>Illustrative only: the longer your time horizon, the more of the bumpy-but-higher-growth stock slice you can usually carry. As the goal nears, the mix tilts toward steadier bonds and cash.</figcaption>
+          </figure>
+
+          <div class="dlh-reality"><span class="dlh-block-tag">Reality check</span>
+            Three honest warnings. <strong>(1)</strong> A market order in a thin or fast-moving market can fill at a surprising price — far from what you saw on screen. When in doubt, use a limit order to stay safe. <strong>(2)</strong> Chasing "free" trades can hide real costs; the spread, expense ratios, and order-flow payments are quietly doing their thing. <strong>(3)</strong> No allocation removes all risk. A "conservative" mix can still lose money, and diversification softens the blows — it doesn't abolish them. Investing always carries risk, and nothing here is financial advice.
+          </div>
+
+          <!-- Recap -->
+          <div class="dlh-recap">
+            <h3>🎒 Recap — what to carry forward</h3>
+            <ul>
+              <li>A <strong>brokerage</strong> does two things: holds your investments (custody) and gives you access to buy and sell. Most apps are commission-free — but never truly cost-free.</li>
+              <li>Know your <strong>order types</strong>: market (fast, price not guaranteed), limit (your price or better), stop (triggers a market order), and stop-limit (triggers a limit order).</li>
+              <li>The <strong>bid–ask spread</strong> is a hidden cost you pay every time you cross it — a few cents on a liquid ETF, more on thin names.</li>
+              <li>"Free" trading still has costs: the spread, fund <strong>expense ratios</strong>, and sometimes payment for order flow.</li>
+              <li>Build a portfolio by principle: goal → time horizon → risk tolerance → asset allocation → low-cost diversified core → rebalance → automate.</li>
+              <li>Longer horizons can carry more stocks; no mix removes all risk.</li>
+            </ul>
+          </div>
+
+          <!-- Self-check: a quiz container -->
+          <div id="dlh-quiz"></div>
+
+          <!-- Module footer (mark complete + notes + prev/next) is injected by app.js -->
+          <div id="dlh-module-foot"></div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/modules-data.js"></script>
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script>
+    DLH.init({ moduleId: "brokerage" });
+
+    DLH.quiz.mount("dlh-quiz", [
+      {
+        q: "What are the two core jobs a brokerage does for you?",
+        options: [
+          "Lending money and giving tax advice",
+          "Holding your investments (custody) and giving you access to buy and sell",
+          "Guaranteeing your returns and picking your stocks",
+          "Printing share certificates and paying your dividends directly"
+        ],
+        answer: 1,
+        explain: "A brokerage holds your investments in your name (custody) and routes your buy/sell orders to the markets (access)."
+      },
+      {
+        q: "You want to buy a stock only if you can get it at $20 or less. Which order type fits?",
+        options: ["Market order", "Limit order", "Stop order", "Stop-limit order"],
+        answer: 1,
+        explain: "A limit order buys only at your set price or better, so it will not pay more than $20 — though it might not fill at all."
+      },
+      {
+        q: "A stock is quoted bid $19.98 / ask $20.02. What is the spread, and who pays it?",
+        options: [
+          "$0.02; only sellers pay it",
+          "$0.04; you pay it when you cross from one side to the other",
+          "$40.00; the broker pays it for you",
+          "There is no cost as long as trading is commission-free"
+        ],
+        answer: 1,
+        explain: "The spread is the 4-cent gap between bid and ask, and you absorb it as a hidden cost each time you buy at the ask or sell at the bid."
+      },
+      {
+        q: "Why is commission-free trading not actually cost-free?",
+        options: [
+          "Because brokers secretly charge a monthly fee",
+          "Because of the bid–ask spread, fund expense ratios, and sometimes payment for order flow",
+          "Because you must pay tax on every single trade",
+          "Because settlement always takes a fee out of your cash"
+        ],
+        answer: 1,
+        explain: "Even with no commission, you still pay the spread, fund expense ratios, and possibly costs baked into payment-for-order-flow routing."
+      },
+      {
+        q: "What does T+1 settlement mean?",
+        options: [
+          "Your trade is cancelled after one day if it doesn't fill",
+          "Ownership of cash and shares officially transfers one business day after the trade",
+          "You owe one extra dollar in tax per trade",
+          "The price is locked for one full day after you buy"
+        ],
+        answer: 1,
+        explain: "Settlement is the short delay before cash and shares actually change hands; T+1 means that happens one business day after the trade date."
+      },
+      {
+        q: "Following the portfolio steps in order, what should guide your stock-versus-bond asset allocation the most?",
+        options: [
+          "Whichever stock is trending in the news this week",
+          "Your goal, time horizon, and risk tolerance",
+          "Always 100% stocks, since they grow fastest",
+          "Whatever your broker's app recommends by default"
+        ],
+        answer: 1,
+        explain: "Allocation flows from your goal, how long until you need the money, and how much volatility you can stomach — a longer horizon can usually carry more stocks."
+      }
+    ]);
+  </script>
+</body>
+</html>
